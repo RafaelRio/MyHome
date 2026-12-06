@@ -1,0 +1,59 @@
+# Arquitectura técnica propuesta
+
+**Estado:** arquitectura global aprobada como punto de partida el 05/12/2026, sujeta a validación en los PLAN de cada feature. No implica aprobación de versiones, contratos o proveedores concretos. La plantilla Android y las decisiones específicas de F001 se recogen en su PLAN aprobado.
+
+## Estilo
+
+Android nativo, Clean Architecture + MVVM + UDF y Local First. Organización por feature con separación de presentación, dominio y datos. Modularización Gradle progresiva: no crear un módulo por cada capa desde el inicio. El dominio no depende de Android, Room o Firebase; presentación y datos dependen de contratos de dominio.
+
+## Componentes candidatos
+
+| Componente | Tecnología propuesta |
+|---|---|
+| UI y diseño | Compose, Material 3 personalizado |
+| Estado | ViewModel, StateFlow, Coroutines, Flow |
+| DI | Hilt como opción global. F001 usa contratos y fábricas explícitas y aplaza Hilt hasta que el grafo lo justifique. |
+| Navegación | Navigation 3 aprobado para F001. La versión concreta queda sujeta a validación sobre la línea base. |
+| Persistencia | Room como fuente de verdad local, DataStore para preferencias |
+| Identidad | Credential Manager + Firebase Authentication con Google |
+| Nube | Cloud Firestore Spark, sin habilitar facturación |
+| Sincronización | WorkManager, cola persistente de cambios, reintentos y reconciliación |
+| Red | Retrofit, OkHttp, Kotlinx Serialization cuando se necesiten |
+| Cámara / OCR | CameraX y ML Kit local |
+| Códigos de barras | ML Kit y posible consulta Open Food Facts |
+| Alarmas | AlarmManager y notificaciones Android |
+| Pruebas | JUnit, Turbine, MockK, Compose UI Test según necesidad |
+| CI | GitHub Actions, dentro de cuota gratuita |
+
+Confirmado por usuario: Kotlin, Compose, Google, local+nube, 0 € y fotos solo locales. También confirmados: nombre MyHome, minSdk 29, acceso local sin cuenta inicial, español preparado para traducciones y temas claro/oscuro/sistema con elección de colores propios/dinámicos. El resto son propuestas técnicas que concretar y verificar en PLAN. No se garantiza disponibilidad indefinida de planes gratuitos ni cobertura de APIs.
+
+## Flujo de datos
+
+UI -> ViewModel -> casos de uso -> repositorios -> Room. Room emite cambios hacia UI. Un motor de sincronización independiente observa cambios persistidos y sincroniza con Firestore; los cambios remotos se aplican a Room. Definir IDs, versiones, conflictos, borrados, idempotencia, seguridad por usuario y recuperación antes de implementar sync. Evitar que la caché de Firestore sea una segunda fuente de verdad de UI. El trabajo en segundo plano no garantiza sincronización inmediata.
+
+## Límites funcionales propuestos
+
+- shopping: catálogo, listas y sesiones de compra; prices: observaciones, ofertas y cestas.
+- inventory: existencias, lotes y caducidades; recipes: catálogo, fuentes, normalización, disponibilidad y menús.
+- nutrition: diario y objetivos; household: temporizadores, tareas y guía de lavado.
+- core: diseño, persistencia, red, sincronización, notificaciones y utilidades según necesidad.
+
+Casos de uso transversales coordinan cambios de compra e inventario sin que una feature dependa de la presentación de otra. Una transacción local y una operación de sync idempotente se proponen para evitar duplicados. No diseñar aún entidades Room, índices ni esquema Firestore definitivos.
+
+## Integraciones y coste
+
+Firestore Spark como candidato: no activar Blaze ni vincular facturación. Revisar cuotas y condiciones antes de aprobar el PLAN de infraestructura. Si se agota cuota, conservar datos localmente y mostrar sync pendiente; política definitiva pendiente. Fotos de ticket en archivo temporal privado, OCR en dispositivo, confirmación, persistencia local, eliminación y sync de datos estructurados. No usar almacenamiento de fotos remoto.
+
+Recetas: catálogo propio y adaptadores sustituibles para proveedores remotos; comprobar licencias, condiciones, cobertura en español y cuota. TheMealDB es candidato, no dependencia aprobada; no asumir búsqueda multiingrediente gratuita ni permiso para publicación. Open Food Facts candidato para datos de producto/nutrición, no garantía de cobertura. Extracción web de recetas condicionada por disponibilidad, permisos y formatos; edición manual como alternativa.
+
+## Temporizadores
+
+Persistir instante/duración y estado; calcular cuenta atrás en lugar de depender de una corrutina viva. AlarmManager para finalización que requiera precisión, WorkManager no es sustituto de una alarma exacta. Diseñar restauración tras reinicio, permisos, cambios de hora y comportamiento en varios dispositivos. No garantizar aviso con móvil apagado, detención forzosa, restricciones del sistema o permisos denegados. Verificar en dispositivo real.
+
+## Validación
+
+Cada PLAN mapeará CA a pruebas unitarias, integración, UI o manuales. Validar duplicados, pérdida de proceso, persistencia, migraciones, sin conexión, conflictos, permisos y estados de error. No hay compilaciones ni pruebas ejecutadas en esta entrega documental.
+
+## Modalidad de desarrollo
+
+Desarrollo manual guiado confirmado por el cliente. El agente mantiene directamente SPEC, PLAN, TASKS y evidencias, guía un paso por turno y revisa los cambios del usuario. Ver AGENTS.md y MENTOR_WORKFLOW.md.

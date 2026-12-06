@@ -1,0 +1,27 @@
+# MyHome
+
+Aplicación Android personal de gestión doméstica, compras, alimentación y organización.
+
+**Estado:** Discovery consolidado. Plantilla Android creada en `:app`. F001 con SPEC revisión 2, PLAN y TASKS aprobados. Primer paso pendiente: F001-T02.7. Desarrollo manual guiado con autonomía documental.
+
+## Documentación
+
+- [Visión](docs/PRODUCT_VISION.md)
+- [Requisitos globales](docs/PRODUCT_REQUIREMENTS.md)
+- [Reglas de negocio](docs/BUSINESS_RULES.md)
+- [Arquitectura propuesta](docs/ARCHITECTURE.md)
+- [Glosario](docs/GLOSSARY.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Decisiones pendientes](docs/OPEN_DECISIONS.md)
+- [Instrucciones para agentes](AGENTS.md)
+- [Modo mentor y revisor](docs/MENTOR_WORKFLOW.md)
+
+- [F001 — SPEC aprobada](docs/features/F001-project-foundation/SPEC.md)
+
+## Metodología
+
+SDMD (Spec-Driven Mobile Development), según [Curso-SDD-Mobile de AristiDevs](https://github.com/ArisGuimera/Curso-SDD-Mobile). Cada feature tendrá `SPEC.md`, `PLAN.md` y `TASKS.md` en `docs/features/<feature>/`. Las plantillas originales no se incluyen en este paquete; sus enlaces están en AGENTS.md. La línea base de ejecución y las evidencias de F001 están pendientes.
+
+- [F001 — PLAN aprobado](docs/features/F001-project-foundation/PLAN.md)
+- [F001 — TASKS aprobadas](docs/features/F001-project-foundation/TASKS.md)
+- [Traspaso de MyHome](docs/CODEX_HANDOFF.md)

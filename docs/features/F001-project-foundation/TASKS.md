@@ -1,0 +1,172 @@
+# TASKS — F001 Project Foundation
+
+**Estado:** Aprobado  
+**Aprobación:** explícita, 06/12/2026.  
+**Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
+**Ejecución:** F001-T01 completada. F001-T02 en curso. Los 15 CA siguen pendientes.  
+**Primer paso pendiente:** F001-T02.7.
+
+El usuario realiza cada paso. El mentor presenta una sola acción con ubicación,
+justificación, resultado esperado y validación. Tras la confirmación del usuario,
+revisa el cambio y actualiza este registro antes de avanzar.
+
+## F001-T01 — Inicializar Git y revisar las exclusiones
+
+- **Estado:** Completada.
+- **Objetivo y alcance.** Preparar el repositorio local en la raíz y revisar los candidatos al primer commit.
+- **Depende de:** Aprobación de TASKS.
+- **Trazabilidad:** RF-01 · CA-01 como soporte de la línea base.
+- **Pasos.**
+  1. `F001-T01.1` Inicializar Git en la raíz que contiene settings.gradle.kts. **Verificada.**
+  2. `F001-T01.2` Revisar archivos candidatos y los .gitignore. Corregir exclusiones de rutas locales, salidas, datos privados del IDE o credenciales si aparecen. **Verificada.**
+- **Validación y evidencia esperada.** Raíz reconocida por Git y revisión de estado y exclusiones de archivos locales, generados y privados.
+
+## F001-T02 — Validar y registrar la plantilla original
+
+- **Estado:** En curso.
+- **Objetivo y alcance.** Obtener una línea base reproducible antes de añadir dependencias de F001.
+- **Depende de:** F001-T01.
+- **Trazabilidad:** RF-01 · CA-01 como comprobación previa.
+- **Pasos pendientes.**
+  1. `F001-T02.1` Comprobar el wrapper y la JVM utilizados. **Verificada la salida de versión y el criterio del daemon.**
+  2. `F001-T02.2` Ejecutar Gradle Sync en Android Studio. **Verificada según la salida aportada.**
+  3. `F001-T02.3` Enumerar tareas de :app. **Verificada según la salida aportada.**
+  4. `F001-T02.4` Compilar la variante debug de la plantilla. **Verificada.**
+  5. `F001-T02.5` Instalar y arrancar la plantilla en un entorno compatible. **Verificada según el resultado aportado.**
+  6. `F001-T02.6` Preparar y revisar el contenido del primer commit. **Verificada.**
+  7. `F001-T02.7` Crear el commit local de referencia.
+- **Validación y evidencia esperada.** Registrar distribución, JVM efectiva, SDK, Sync, compilación, API de ejecución, saludo de plantilla y hash. Revisar el contenido preparado antes del commit.
+
+## F001-T03 — Confirmar compatibilidad de Navigation 3
+
+- **Estado:** Pendiente.
+- **Objetivo y alcance.** Evaluar 1.2.2 primero y recurrir a 1.0.1 si hay un motivo de compatibilidad documentado.
+- **Depende de:** F001-T02.
+- **Trazabilidad:** RF-01, RF-03, RF-04 · CA-01, CA-03, CA-04, CA-14.
+- **Pasos pendientes.**
+  1. `F001-T03.1` Registrar el grafo debug de la línea base.
+  2. `F001-T03.2` Declarar navigation3-runtime y navigation3-ui con versión fija en el catálogo y conectarlos en :app.
+  3. `F001-T03.3` Resolver el grafo y comparar Compose, Lifecycle y NavigationEvent.
+  4. `F001-T03.4` Compilar debug y comprobar requisitos AAR y Kotlin.
+  5. `F001-T03.5` Arrancar en API 29 y registrar la decisión provisional. La prueba con NavDisplay corresponde a F001-T04.
+- **Validación y evidencia esperada.** Comparación de grafos debug, versiones declaradas y resueltas, cambios transitivos justificados, compilación y arranque. Si falla 1.2.2, documentar la causa y aplicar los mismos controles a 1.0.1. Si ninguna encaja, mantener abierta la tarea y revisar el PLAN antes de cambiar la línea base.
+
+## F001-T04 — Implementar Inicio, Ajustes y el ciclo de vida del destino
+
+- **Estado:** Pendiente.
+- **Objetivo y alcance.** Construir la navegación y la presentación de Inicio en :app. Integrar la apariencia en F001-T06 y F001-T07.
+- **Depende de:** F001-T03.
+- **Trazabilidad:** RF-01, RF-02, RF-03, RF-04, RF-08, RF-09 · CA-01, CA-02, CA-03, CA-04, CA-10, CA-11, CA-14.
+- **Pasos pendientes.**
+  1. `F001-T04.1` Incorporar Lifecycle para el estado de actividad y su recogida en Compose.
+  2. `F001-T04.2` Crear Inicio con recursos en español, las cuatro secciones y el acceso a Ajustes.
+  3. `F001-T04.3` Conectar NavDisplay con ambos destinos y la pila en memoria del ViewModel de actividad.
+  4. `F001-T04.4` Conectar Atrás del sistema y el control de volver a la misma transición.
+  5. `F001-T04.5` Añadir y ejecutar pruebas UI de las secciones, estados no disponibles y navegación.
+  6. `F001-T04.6` Comprobar recreación, regreso del fondo y apertura tras terminar el proceso.
+- **Validación y evidencia esperada.** Pruebas UI de CA-03 y CA-04, arranque de NavDisplay en API 29 y otra compatible, y secuencia de CA-14 con PID o equivalente. Confirmar la versión de Navigation 3 con los resultados y repetir las regresiones pertinentes en la app integrada.
+
+## F001-T05 — Definir y persistir las preferencias de apariencia
+
+- **Estado:** Pendiente.
+- **Objetivo y alcance.** Implementar modelo, contrato y Preferences DataStore con una instancia de aplicación.
+- **Depende de:** F001-T04.
+- **Trazabilidad:** RF-05, RF-06, RF-07 · CA-08, CA-09, CA-12, CA-13.
+- **Pasos pendientes.**
+  1. `F001-T05.1` Definir el modelo, valores iniciales y contrato.
+  2. `F001-T05.2` Incorporar Preferences DataStore mediante el catálogo.
+  3. `F001-T05.3` Implementar lectura y tratamiento de claves ausentes o valores desconocidos.
+  4. `F001-T05.4` Implementar escrituras por campo y comunicar fallos.
+  5. `F001-T05.5` Comprobar el contrato y almacenamiento con datos de prueba, incluida lectura después de escribir.
+- **Validación y evidencia esperada.** Revisar el contrato y reproducir los valores iniciales, la recuperación de valores escritos y la conservación del otro campo al actualizar. Validar ciclo de vida en la aplicación integrada.
+
+## F001-T06 — Conectar UDF, Ajustes y recuperación de errores
+
+- **Estado:** Pendiente.
+- **Objetivo y alcance.** Conectar el repositorio al ViewModel de actividad con fábrica explícita y completar las acciones de Ajustes.
+- **Depende de:** F001-T05.
+- **Trazabilidad:** RF-05 a RF-09 · CA-05 a CA-13.
+- **Pasos pendientes.**
+  1. `F001-T06.1` Conectar repositorio y lectura observable mediante fábrica y StateFlow.
+  2. `F001-T06.2` Presentar controles y estados de Ajustes con recursos en español y semántica.
+  3. `F001-T06.3` Conectar las acciones de guardado y el estado pendiente.
+  4. `F001-T06.4` Incorporar aviso y reintento de lectura.
+  5. `F001-T06.5` Incorporar aviso y reintento de escritura, manteniendo el último valor confirmado si falla.
+  6. `F001-T06.6` Ejecutar pruebas de fallo y recuperación con un repositorio de prueba y comprobar la salida de Ajustes durante el guardado.
+- **Validación y evidencia esperada.** Pruebas de ambos fallos y reintentos, navegación disponible, ausencia de falsa confirmación y evidencia de que se puede completar el guardado al volver desde Ajustes.
+
+## F001-T07 — Aplicar tema y fuente de color en Material 3
+
+- **Estado:** Pendiente.
+- **Objetivo y alcance.** Resolver la apariencia global con preferencias confirmadas, tema del sistema y soporte dinámico.
+- **Depende de:** F001-T06.
+- **Trazabilidad:** RF-05, RF-06, RF-08, RF-09 · CA-05, CA-06, CA-07, CA-08, CA-10, CA-11, CA-12.
+- **Pasos pendientes.**
+  1. `F001-T07.1` Conectar a la raíz los tres modos y las paletas propias provisionales.
+  2. `F001-T07.2` Aplicar la fuente dinámica cuando se elija y esté disponible.
+  3. `F001-T07.3` Conectar disponibilidad a Ajustes y comprobar un valor dinámico guardado en un entorno incompatible.
+  4. `F001-T07.4` Comprobar cambios del sistema, contraste y ausencia de recortes en Inicio y Ajustes.
+- **Validación y evidencia esperada.** Registro visual en API 29 y API 31+ compatible. Con Dynamic precargado en entorno incompatible, comprobar paleta propia efectiva y valor almacenado conservado.
+
+## F001-T08 — Validar la entrega integrada y revisar evidencias
+
+- **Estado:** Pendiente.
+- **Objetivo y alcance.** Ejecutar la matriz del PLAN con el APK integrado y registrar los 15 CA.
+- **Depende de:** F001-T07.
+- **Trazabilidad:** RF-01 a RF-09 · CA-01 a CA-15.
+- **Pasos pendientes.**
+  1. `F001-T08.1` Compilar debug final y revisar el manifiesto combinado.
+  2. `F001-T08.2` Ejecutar pruebas unitarias aplicables.
+  3. `F001-T08.3` Ejecutar lint.
+  4. `F001-T08.4` Ejecutar pruebas instrumentadas aplicables.
+  5. `F001-T08.5` Comprobar instalación y arranque en API 29.
+  6. `F001-T08.6` Comprobar instalación y arranque en Android posterior.
+  7. `F001-T08.7` Comprobar el primer inicio offline sin cuenta.
+  8. `F001-T08.8` Comprobar valores iniciales sin restauración previa.
+  9. `F001-T08.9` Recorrer los modos de tema con cambios del sistema.
+  10. `F001-T08.10` Recorrer las fuentes de color en ambas API.
+  11. `F001-T08.11` Comprobar conservación de preferencias con DataStore real.
+  12. `F001-T08.12` Comprobar el destino durante recreación, fondo y muerte del proceso.
+  13. `F001-T08.13` Cambiar el tema y reabrir sin red.
+  14. `F001-T08.14` Revisar interfaz en español y recursos traducibles.
+  15. `F001-T08.15` Recorrer Inicio y Ajustes con TalkBack y texto ampliado.
+  16. `F001-T08.16` Revisar la matriz con el mentor y registrar fallos y comprobaciones pendientes.
+- **Validación y evidencia esperada.** Resultados de build, lint y pruebas. Identidad de la revisión, API, condiciones, secuencia y resultado por CA. Capturas para aspectos visuales y procedimientos reproducibles para persistencia, accesibilidad y ciclo de vida.
+
+## Cobertura de aceptación
+
+| Criterio | RF | Tareas con evidencia prevista | Estado |
+| --- | --- | --- | --- |
+| CA-01 | RF-01 | F001-T08 | Pendiente |
+| CA-02 | RF-02 | F001-T08 | Pendiente |
+| CA-03 | RF-03 | F001-T04, F001-T08 | Pendiente |
+| CA-04 | RF-04 | F001-T04, F001-T08 | Pendiente |
+| CA-05 | RF-05 | F001-T07, F001-T08 | Pendiente |
+| CA-06 | RF-05 | F001-T07, F001-T08 | Pendiente |
+| CA-07 | RF-06 | F001-T07, F001-T08 | Pendiente |
+| CA-08 | RF-06 | F001-T07, F001-T08 | Pendiente |
+| CA-09 | RF-07 | F001-T08 | Pendiente |
+| CA-10 | RF-08 | F001-T08 | Pendiente |
+| CA-11 | RF-09 | F001-T08 | Pendiente |
+| CA-12 | RF-05, RF-06 | F001-T08 | Pendiente |
+| CA-13 | RF-07 | F001-T06, F001-T08 | Pendiente |
+| CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Pendiente |
+| CA-15 | RF-02 | F001-T08 | Pendiente |
+
+## Registro de evidencias
+
+| Tarea o CA | Paso o comprobación | Revisión y entorno | Resultado | Evidencia |
+| --- | --- | --- | --- | --- |
+| F001-T01.1 | Inicialización local de Git | Raíz de MyHome, repositorio recién inicializado | Verificada | El usuario compartió la salida de `git init`. El agente confirmó con `git rev-parse --show-toplevel` la ruta `/Users/rafaelrio/StudioProjects/MyHome`. |
+| F001-T01.2 | Revisión de candidatos y exclusiones | Raíz de MyHome, antes del primer commit | Verificada | El listado del usuario coincide con `git ls-files --others --exclude-standard` observado. `git check-ignore` confirma `local.properties`, `.gradle/`, `app/build/` y `.idea/workspace.xml`. De `.idea/` solo figura su `.gitignore`. |
+| F001-T02.1 | Versión del wrapper y criterio del daemon | macOS 27.2.1 aarch64 | Verificada según salida aportada por el usuario | `./gradlew --version` informa Gradle 9.5.0, Launcher JVM Homebrew 17.0.20.1 y criterio Java 25 para el daemon. La JVM efectiva del daemon queda pendiente de una ejecución con daemon. |
+| F001-T02.2 | Gradle Sync de la plantilla | Android Studio | Verificada según salida aportada por el usuario | `:prepareKotlinBuildScriptModel UP-TO-DATE` y `BUILD SUCCESSFUL in 273ms`. Compilación del APK y arranque pendientes. |
+| F001-T02.3 | Inventario de tareas Gradle | Módulo `:app`, plantilla | Verificada según salida aportada por el usuario | `./gradlew :app:tasks --all` terminó con `BUILD SUCCESSFUL in 894ms` y listó `assembleDebug`, `testDebugUnitTest`, `lintDebug` y `connectedDebugAndroidTest`. |
+| F001-T02.4 | Compilación debug de la plantilla | `:app:assembleDebug` | Verificada | El usuario aportó `BUILD SUCCESSFUL in 20s` y 36 tareas ejecutadas. El agente comprobó `app/build/outputs/apk/debug/app-debug.apk` y sus metadatos de variante e identificador. Gradle empaquetó `libandroidx.graphics.path.so` sin eliminar símbolos. |
+| F001-T02.5 | Arranque de la plantilla | Android 17 (37.1), declarado por el usuario | Verificada según el resultado aportado | El usuario confirmó el arranque correcto de la plantilla y la versión de su entorno. ADB no pudo verificar la API de forma independiente desde la sesión del agente. |
+| F001-T02.6 | Revisión del índice antes del commit | Raíz de MyHome | Verificada | 55 entradas preparadas. Sin archivos de configuración local ni salidas generadas entre las rutas revisadas. De `.idea/` solo figura `.idea/.gitignore`. `gradlew` conserva el modo ejecutable. |
+
+Registrar resultados observados y declarados por el usuario como tales.
+Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
+tarea tras revisar el cambio y su evidencia. F001 se cierra al verificar los
+15 CA.

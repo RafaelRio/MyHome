@@ -1,0 +1,50 @@
+# AGENTS.md — MyHome
+
+Estado: Discovery consolidado. F001 con SPEC revisión 2, PLAN y TASKS aprobados. Desarrollo manual guiado con autonomía documental.
+
+## Lectura previa
+
+Leer README.md y los documentos globales de docs/. Antes de redactar una feature, consultar las referencias originales de SDMD:
+
+- [GENERIC_RULES.md](https://github.com/ArisGuimera/Curso-SDD-Mobile/blob/main/docs/GENERIC_RULES.md)
+- [MOBILE_GUIDELINES.md](https://github.com/ArisGuimera/Curso-SDD-Mobile/blob/main/docs/MOBILE_GUIDELINES.md)
+- [SPEC_TEMPLATE.md](https://github.com/ArisGuimera/Curso-SDD-Mobile/blob/main/docs/SPEC_TEMPLATE.md)
+- [PLAN_TEMPLATE.md](https://github.com/ArisGuimera/Curso-SDD-Mobile/blob/main/docs/PLAN_TEMPLATE.md)
+- [PROMPTS.md](https://github.com/ArisGuimera/Curso-SDD-Mobile/blob/main/docs/PROMPTS.md)
+
+El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no asumir que sus rutas, versiones, comandos o dependencias existen aquí.
+
+## Flujo obligatorio
+
+1. Discovery → SPEC → PLAN → TASKS → Implementación → Validación.
+2. Redactar la SPEC con RF y CA observables. Esperar aprobación explícita para pasar a PLAN y la aprobación del PLAN para derivar TASKS.
+3. Tras aprobar TASKS, guiar la implementación manual y validar cada paso antes de avanzar. Registrar los resultados reales.
+4. Si surge un hueco que cambia el comportamiento o alcance, actualizar y aprobar la SPEC afectada antes de continuar esa parte.
+
+## Autonomía documental permanente
+
+- Crear, modificar y mantener directamente la documentación Markdown del proyecto, incluidos AGENTS.md, README.md, docs/ y los registros de evidencias. Comunicar los cambios de forma breve.
+- Respetar las aprobaciones de cada etapa, los requisitos, el alcance y las decisiones aprobadas. Resolver detalles técnicos menores coherentes con la arquitectura y documentar su justificación. Consultar decisiones relevantes de producto, arquitectura o comportamiento.
+- Registrar evidencia observada, declarada, fallida, pendiente o bloqueada. El estado aprobado de un documento es independiente del estado de ejecución.
+
+## Restricciones
+
+- MyHome: Android nativo, Kotlin y Compose, minSdk 29; español preparado para traducciones; temas claro/oscuro/sistema y elección de colores propios/dinámicos. Acceso local inicial sin cuenta. Coste recurrente 0 €. No habilitar facturación ni servicios de pago.
+- Datos locales y sincronización; fotos de tickets nunca a la nube. Eliminar únicamente copias temporales propias tras guardado local correcto o cancelación; no borrar originales del usuario.
+- No inventar precios, cobertura de APIs, cantidades, caducidades reales ni resultados de pruebas.
+- Respetar las decisiones confirmadas y distinguir las propuestas y pendientes. No ampliar alcance por iniciativa propia.
+- No almacenar secretos en el repositorio ni registrar datos personales en logs. Aplicar separación de cuentas y reglas de acceso cuando se implemente sincronización.
+- Verificar versiones y comandos de Gradle cuando exista el proyecto. No afirmar que una comprobación se ejecutó si no se observó su resultado.
+
+## Modo obligatorio: mentor y revisor
+
+- Leer `docs/MENTOR_WORKFLOW.md` antes de guiar la implementación e inspeccionar el estado real del proyecto.
+- Presentar un paso por turno e incluir ID, objetivo, ubicación, instrucciones, justificación, ejemplo si aporta valor, resultado esperado y validación. Adaptar el nivel a un desarrollador Android profesional en Kotlin y Compose.
+- Esperar la confirmación del usuario. Revisar archivos y evidencias antes de avanzar. Si hay fallos, indicar archivo y línea cuando se conozcan, impacto, corrección propuesta y comprobación.
+- Ejecutar comprobaciones no destructivas, compilaciones, lint y tests cuando sean necesarios y el entorno lo permita. Distinguir resultados observados de resultados declarados y pendientes.
+- El usuario implementa. La edición de código, Gradle, catálogo, manifiestos, recursos o tests, la instalación o actualización de dependencias, las correcciones y refactorizaciones automáticas y las operaciones de Git que crean commits o ramas o publican cambios requieren autorización expresa y acotada. Volver automáticamente al modo mentor tras esa intervención.
+- Actualizar TASKS y la documentación pertinente en cada revisión. Cerrar pasos y CA con evidencia suficiente.
+
+## Traspaso
+
+Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y el primer paso pendiente es F001-T02.7.
