@@ -10,7 +10,7 @@ Android nativo, Clean Architecture + MVVM + UDF y Local First. Organización por
 
 | Componente | Tecnología propuesta |
 |---|---|
-| UI y diseño | Compose, Material 3 personalizado |
+| UI y diseño | Compose y Material 3 con el [sistema de diseño de MyHome](design/DESIGN.md). Los HTML se conservan como referencia visual en documentación. |
 | Estado | ViewModel, StateFlow, Coroutines, Flow |
 | DI | Hilt como opción global. F001 usa contratos y fábricas explícitas y aplaza Hilt hasta que el grafo lo justifique. |
 | Navegación | Navigation 3 aprobado para F001. La versión concreta queda sujeta a validación sobre la línea base. |

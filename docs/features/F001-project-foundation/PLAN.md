@@ -59,7 +59,7 @@ app/src/main/java/com/rafario/myhome/. -->
 | `MainActivity.kt` y raíz Compose | Modificar | Fábrica, estado, host Navigation 3 y tema. Sustituir el saludo. | RF-01 a RF-07 |
 | `feature/home/` | Crear | Inicio, secciones futuras y acceso a Ajustes mediante callbacks. | RF-02 a RF-04, RF-08, RF-09 |
 | `feature/settings/` | Crear | Opciones, estados y recuperación. Contrato y almacenamiento próximos a la funcionalidad, con responsabilidades separadas. | RF-04 a RF-09 |
-| `ui/theme/` | Reutilizar y modificar | Apariencia efectiva y paletas propias provisionales. | RF-05, RF-06, RF-09 |
+| `ui/theme/` | Reutilizar y modificar | Apariencia efectiva y paletas propias aprobadas en [DESIGN.md](../../design/DESIGN.md). | RF-05, RF-06, RF-09 |
 | `app/src/main/res/values/strings.xml` | Ampliar | Textos, avisos y etiquetas traducibles. | RF-01, RF-08, RF-09 |
 | `gradle/libs.versions.toml`, `app/build.gradle.kts` | Ampliar tras comprobar la línea base | Dependencias de navegación, estado y preferencias. | RF-03 a RF-07 |
 
@@ -147,9 +147,11 @@ Cada criterio requiere evidencia adecuada a su comportamiento. -->
 
 1. Inicializar Git localmente y revisar exclusiones y archivos candidatos.
 2. Sincronizar, compilar, instalar y ejecutar la plantilla. Registrar entorno y resultados y crear el commit de referencia.
-3. Evaluar Navigation 3 sobre la línea base. Registrar la versión elegida, construir Inicio, Ajustes y Atrás y comprobar la política de destino.
-4. Integrar contrato, DataStore, estado, Ajustes y tema. Comprobar persistencia, recuperación y paletas.
+3. Evaluar Navigation 3 sobre la línea base. Antes de completar Inicio, establecer los tokens visuales de la [identidad aprobada](../../design/DESIGN.md) en el tema existente. Construir Inicio, Ajustes y Atrás y comprobar la política de destino.
+4. Integrar contrato, DataStore, estado, Ajustes y selección de apariencia en el tema. Comprobar persistencia, recuperación y paletas.
 5. Ejecutar la matriz de aceptación y registrar resultados con el usuario.
+
+La identidad visual fue aprobada por el usuario tras el PLAN inicial. Se adelanta la base visual para reutilizarla desde Inicio. Es un ajuste de orden dentro de F001. Las preferencias, el comportamiento y los 15 CA de la SPEC siguen siendo los aprobados.
 
 ## Riesgos y decisiones pendientes
 
@@ -157,7 +159,7 @@ Cada criterio requiere evidencia adecuada a su comportamiento. -->
 funcionales de las verificaciones técnicas pendientes. -->
 
 - **Riesgos y medidas acordadas.** La línea base permite atribuir fallos a la plantilla o una dependencia. Comparar la resolución antes de adoptar Navigation 3. Distinguir recreación y muerte del proceso. Usar instalaciones sin restauración y simular fallos mediante el contrato.
-- **Decisiones pendientes.** La SPEC tiene cerradas sus decisiones funcionales. Versión concreta de Navigation 3 condicionada a la validación. Política de copias y transferencia aplazada a la estrategia global. Paletas propias provisionales y contraste comprobable en ambos modos.
+- **Decisiones pendientes.** La SPEC tiene cerradas sus decisiones funcionales. Versión concreta de Navigation 3 condicionada a la validación. Política de copias y transferencia aplazada a la estrategia global. Paletas propias de la identidad aprobada. Contraste y adaptación a validar en Compose, también con colores dinámicos.
 
 <!-- Tras la aprobación explícita se derivan TASKS con IDs, dependencias
 y comprobaciones. El usuario realiza la implementación manual. -->

@@ -33,4 +33,4 @@ Los IDs F001–F013 conservan las propuestas previas; el orden de filas no exige
 
 ## Próximo paso
 
-F001 tiene [SPEC revisión 2](features/F001-project-foundation/SPEC.md), [PLAN](features/F001-project-foundation/PLAN.md) y [TASKS](features/F001-project-foundation/TASKS.md) aprobados. Git local inicializado y verificado. El siguiente paso es F001-T02.7. La línea base y los 15 CA están pendientes de evidencia.
+F001 tiene [SPEC revisión 2](features/F001-project-foundation/SPEC.md), [PLAN](features/F001-project-foundation/PLAN.md) y [TASKS](features/F001-project-foundation/TASKS.md) aprobados. Git local inicializado y verificado. La línea base ejecutable se registró en el commit local `75e8c05`. El siguiente paso es F001-T04.2c. Los 15 CA siguen pendientes.

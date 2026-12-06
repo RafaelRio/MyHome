@@ -3,8 +3,9 @@
 **Estado:** Aprobado  
 **Aprobación:** explícita, 06/12/2026.  
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
-**Ejecución:** F001-T01 completada. F001-T02 en curso. Los 15 CA siguen pendientes.  
-**Primer paso pendiente:** F001-T02.7.
+**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 en curso. Los 15 CA siguen pendientes.
+
+**Primer paso pendiente:** F001-T04.2c (dentro de F001-T04.2).
 
 El usuario realiza cada paso. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -23,7 +24,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
 
 ## F001-T02 — Validar y registrar la plantilla original
 
-- **Estado:** En curso.
+- **Estado:** Completada.
 - **Objetivo y alcance.** Obtener una línea base reproducible antes de añadir dependencias de F001.
 - **Depende de:** F001-T01.
 - **Trazabilidad:** RF-01 · CA-01 como comprobación previa.
@@ -34,32 +35,35 @@ revisa el cambio y actualiza este registro antes de avanzar.
   4. `F001-T02.4` Compilar la variante debug de la plantilla. **Verificada.**
   5. `F001-T02.5` Instalar y arrancar la plantilla en un entorno compatible. **Verificada según el resultado aportado.**
   6. `F001-T02.6` Preparar y revisar el contenido del primer commit. **Verificada.**
-  7. `F001-T02.7` Crear el commit local de referencia.
+  7. `F001-T02.7` Crear el commit local de referencia. **Verificada.**
 - **Validación y evidencia esperada.** Registrar distribución, JVM efectiva, SDK, Sync, compilación, API de ejecución, saludo de plantilla y hash. Revisar el contenido preparado antes del commit.
 
 ## F001-T03 — Confirmar compatibilidad de Navigation 3
 
-- **Estado:** Pendiente.
+- **Estado:** Completada.
 - **Objetivo y alcance.** Evaluar 1.2.2 primero y recurrir a 1.0.1 si hay un motivo de compatibilidad documentado.
 - **Depende de:** F001-T02.
 - **Trazabilidad:** RF-01, RF-03, RF-04 · CA-01, CA-03, CA-04, CA-14.
 - **Pasos pendientes.**
-  1. `F001-T03.1` Registrar el grafo debug de la línea base.
-  2. `F001-T03.2` Declarar navigation3-runtime y navigation3-ui con versión fija en el catálogo y conectarlos en :app.
-  3. `F001-T03.3` Resolver el grafo y comparar Compose, Lifecycle y NavigationEvent.
-  4. `F001-T03.4` Compilar debug y comprobar requisitos AAR y Kotlin.
-  5. `F001-T03.5` Arrancar en API 29 y registrar la decisión provisional. La prueba con NavDisplay corresponde a F001-T04.
+  1. `F001-T03.1` Registrar el grafo debug de la línea base. **Verificada.**
+  2. `F001-T03.2` Declarar navigation3-runtime y navigation3-ui con versión fija en el catálogo y conectarlos en :app. **Verificada por revisión del diff.**
+  3. `F001-T03.3` Resolver el grafo y comparar Compose, Lifecycle y NavigationEvent. **Verificada con 1.0.1.**
+  4. `F001-T03.4` Compilar debug y comprobar requisitos AAR y Kotlin. **Verificada.**
+  5. `F001-T03.5` Arrancar en API 29 y registrar la decisión provisional. La prueba con NavDisplay corresponde a F001-T04. **Verificada según el resultado aportado.**
 - **Validación y evidencia esperada.** Comparación de grafos debug, versiones declaradas y resueltas, cambios transitivos justificados, compilación y arranque. Si falla 1.2.2, documentar la causa y aplicar los mismos controles a 1.0.1. Si ninguna encaja, mantener abierta la tarea y revisar el PLAN antes de cambiar la línea base.
 
 ## F001-T04 — Implementar Inicio, Ajustes y el ciclo de vida del destino
 
-- **Estado:** Pendiente.
+- **Estado:** En curso.
 - **Objetivo y alcance.** Construir la navegación y la presentación de Inicio en :app. Integrar la apariencia en F001-T06 y F001-T07.
 - **Depende de:** F001-T03.
 - **Trazabilidad:** RF-01, RF-02, RF-03, RF-04, RF-08, RF-09 · CA-01, CA-02, CA-03, CA-04, CA-10, CA-11, CA-14.
 - **Pasos pendientes.**
-  1. `F001-T04.1` Incorporar Lifecycle para el estado de actividad y su recogida en Compose.
+  1. `F001-T04.1` Incorporar Lifecycle para el estado de actividad y su recogida en Compose. **Verificada.**
   2. `F001-T04.2` Crear Inicio con recursos en español, las cuatro secciones y el acceso a Ajustes.
+     - `F001-T04.2a` Definir las paletas propias de [DESIGN.md](../../design/DESIGN.md) en el tema existente y comprobar la selección inicial. **Verificada por revisión y compilación.**
+     - `F001-T04.2b` Incorporar los tokens tipográficos y de forma usados por Inicio. **Verificada por revisión y compilación.**
+     - `F001-T04.2c` Completar Inicio con los componentes y recursos documentados, respetando los insets del Scaffold.
   3. `F001-T04.3` Conectar NavDisplay con ambos destinos y la pila en memoria del ViewModel de actividad.
   4. `F001-T04.4` Conectar Atrás del sistema y el control de volver a la misma transición.
   5. `F001-T04.5` Añadir y ejecutar pruebas UI de las secciones, estados no disponibles y navegación.
@@ -102,7 +106,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
 - **Depende de:** F001-T06.
 - **Trazabilidad:** RF-05, RF-06, RF-08, RF-09 · CA-05, CA-06, CA-07, CA-08, CA-10, CA-11, CA-12.
 - **Pasos pendientes.**
-  1. `F001-T07.1` Conectar a la raíz los tres modos y las paletas propias provisionales.
+  1. `F001-T07.1` Conectar a la raíz los tres modos usando las paletas propias de F001-T04.2a.
   2. `F001-T07.2` Aplicar la fuente dinámica cuando se elija y esté disponible.
   3. `F001-T07.3` Conectar disponibilidad a Ajustes y comprobar un valor dinámico guardado en un entorno incompatible.
   4. `F001-T07.4` Comprobar cambios del sistema, contraste y ausencia de recortes en Inicio y Ajustes.
@@ -165,6 +169,19 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T02.4 | Compilación debug de la plantilla | `:app:assembleDebug` | Verificada | El usuario aportó `BUILD SUCCESSFUL in 20s` y 36 tareas ejecutadas. El agente comprobó `app/build/outputs/apk/debug/app-debug.apk` y sus metadatos de variante e identificador. Gradle empaquetó `libandroidx.graphics.path.so` sin eliminar símbolos. |
 | F001-T02.5 | Arranque de la plantilla | Android 17 (37.1), declarado por el usuario | Verificada según el resultado aportado | El usuario confirmó el arranque correcto de la plantilla y la versión de su entorno. ADB no pudo verificar la API de forma independiente desde la sesión del agente. |
 | F001-T02.6 | Revisión del índice antes del commit | Raíz de MyHome | Verificada | 55 entradas preparadas. Sin archivos de configuración local ni salidas generadas entre las rutas revisadas. De `.idea/` solo figura `.idea/.gitignore`. `gradlew` conserva el modo ejecutable. |
+| F001-T02.7 | Commit local de referencia | Rama `main` | Verificada | `75e8c05` · `chore: establish MyHome Android baseline`. Usuario y agente observaron un árbol limpio antes de registrar la evidencia documental. |
+| F001-T03.1 | Grafos debug de la línea base | Commit `75e8c05`, Gradle 9.5.0 | Verificada | Informes en `/tmp/myhome-f001-baseline-debug-compile.txt` y `/tmp/myhome-f001-baseline-debug-runtime.txt`. Ambas configuraciones se listaron correctamente. Referencia para la comparación: Compose UI 1.10.4, BOM 2026.02.01, Lifecycle Runtime KTX 2.11.0 y NavigationEvent 1.0.0. |
+| F001-T03.2 | Declaración de Navigation 3 1.2.2 | Catálogo de versiones y módulo `:app` | Verificada por revisión del diff | Los dos alias comparten la versión fija y coinciden con las dependencias de `:app`. La BOM y las demás versiones declaradas se mantienen. `git diff --check` pasó en ambos archivos. Resolución pendiente. |
+| F001-T03.3 | Comparación con Navigation 3 1.2.2 | Classpaths debug de compilación y ejecución | En curso. Candidata descartada para la línea base | Ambos informes resolvieron Navigation 3 Runtime y UI 1.2.2 sin FAILED. Compose UI permanece en 1.10.4 al compilar y sube a 1.11.0-rc01 en ejecución. La ruta transitiva incluye NavigationEvent Compose 1.1.1, que solicita esa RC. Lifecycle se mantiene en 2.11.0. Se aplica la alternativa 1.0.1 prevista en el PLAN. |
+| F001-T03.3 | Ajuste a la candidata alternativa | Catálogo de versiones y módulo `:app` | Cambio verificado por revisión del diff | Los dos alias apuntan a Navigation 3 1.0.1. La BOM y las demás versiones declaradas se mantienen. Queda pendiente comparar la resolución. |
+| F001-T03.3 | Comparación con Navigation 3 1.0.1 | Classpaths debug de compilación y ejecución | Verificada | Ambos informes terminaron con BUILD SUCCESSFUL y sin FAILED. Navigation 3 Runtime y UI resuelven 1.0.1. Compose UI y Animation conservan 1.10.4, Compose Runtime 1.11.0 y Lifecycle Runtime 2.11.0. NavigationEvent y NavigationEvent Compose pasan de 1.0.0 a 1.0.2 en ambos grafos. Compilación y arranque pendientes. |
+| F001-T03.4 | Compilación debug con Navigation 3 1.0.1 | `:app:assembleDebug` | Verificada | El usuario comunicó el resultado satisfactorio y el agente comprobó el APK debug actualizado con 1.0.1 declarada. Arranque en API 29 pendiente. |
+| F001-T03.5 | Arranque debug con Navigation 3 1.0.1 | Android 10 (API 29) | Verificada según el resultado aportado | El usuario confirmó el arranque correcto. Se mantiene 1.0.1 como elección provisional hasta probar NavDisplay en F001-T04. |
+| F001-T04.1 | Dependencias directas de Lifecycle | Catálogo de versiones y módulo `:app` | En curso. Declaración verificada, compilación pendiente | El agente añadió Lifecycle ViewModel y Runtime Compose 2.11.0 con autorización puntual y comprobó los alias y referencias. El wrapper no pudo abrir el archivo de bloqueo de su distribución desde el entorno del agente. |
+| F001-T04.1 | Compilación con Lifecycle 2.11.0 | `:app:assembleDebug` | Verificada | El usuario comunicó el resultado satisfactorio y el agente comprobó la actualización del APK debug. |
+| F001-T04.2 | Revisión previa de identidad visual y de implementación | Referencias Stitch claro/oscuro y fuentes Android | En curso | Identidad aprobada documentada en `docs/design/DESIGN.md`. `HomeScreen` ya tiene la firma acordada y el cuerpo vacío. La llamada de `MainActivity` aún no aplica el padding del Scaffold. Se adelantan color, tipografía y formas antes de completar Inicio. |
+| F001-T04.2a | Paletas propias y selección de esquema | Color.kt y Theme.kt | Verificada por revisión y compilación | 72 valores coinciden con DESIGN.md y los 70 roles aplicables están conectados a ColorScheme. No se hallaron colores de plantilla en las fuentes Kotlin. Automático y propios por defecto, dinámicos condicionados a selección y API 31+. `./gradlew :app:assembleDebug` terminó con `BUILD SUCCESSFUL in 1s` (9 tareas ejecutadas, 27 al día). La comprobación visual en dispositivo y los CA de apariencia quedan pendientes. |
+| F001-T04.2b | Tipografía y formas de MyHome | Type.kt, Shape.kt y Theme.kt | Verificada | Los 13 estilos Material y los siete tokens de forma coinciden con DESIGN.md. display-sm-mobile queda como variante de referencia sin uso en Inicio. MaterialTheme recibe la tipografía y las formas. `./gradlew :app:assembleDebug --rerun-tasks` terminó con BUILD SUCCESSFUL, 36 tareas ejecutadas, incluido compileDebugKotlin. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada

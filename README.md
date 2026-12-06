@@ -2,7 +2,7 @@
 
 Aplicación Android personal de gestión doméstica, compras, alimentación y organización.
 
-**Estado:** Discovery consolidado. Plantilla Android creada en `:app`. F001 con SPEC revisión 2, PLAN y TASKS aprobados. Primer paso pendiente: F001-T02.7. Desarrollo manual guiado con autonomía documental.
+**Estado:** Discovery consolidado. Plantilla Android creada en `:app`. F001 con SPEC revisión 2, PLAN y TASKS aprobados. Primer paso pendiente: F001-T04.2c. Desarrollo manual guiado con autonomía documental.
 
 ## Documentación
 
@@ -17,6 +17,8 @@ Aplicación Android personal de gestión doméstica, compras, alimentación y or
 - [Modo mentor y revisor](docs/MENTOR_WORKFLOW.md)
 
 - [F001 — SPEC aprobada](docs/features/F001-project-foundation/SPEC.md)
+
+- [Sistema de diseño de MyHome](docs/design/DESIGN.md)
 
 ## Metodología
 

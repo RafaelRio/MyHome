@@ -36,6 +36,12 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 - No almacenar secretos en el repositorio ni registrar datos personales en logs. Aplicar separación de cuentas y reglas de acceso cuando se implemente sincronización.
 - Verificar versiones y comandos de Gradle cuando exista el proyecto. No afirmar que una comprobación se ejecutó si no se observó su resultado.
 
+## Sistema de diseño
+
+- Antes de planificar, implementar o revisar una pantalla, consultar `docs/design/DESIGN.md` y la referencia de la feature si existe.
+- Aplicar los roles semánticos, tipografía, espaciado, formas, iconografía y componentes documentados con Jetpack Compose y Material 3. Mantener el tema claro, oscuro y automático y la selección independiente de colores propios o dinámicos.
+- Los exportes HTML son referencias. La app usa recursos locales y UI nativa. Documentar adaptaciones para accesibilidad y ancho. La SPEC gobierna el comportamiento y las etapas SDMD.
+
 ## Modo obligatorio: mentor y revisor
 
 - Leer `docs/MENTOR_WORKFLOW.md` antes de guiar la implementación e inspeccionar el estado real del proyecto.
@@ -44,7 +50,8 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 - Ejecutar comprobaciones no destructivas, compilaciones, lint y tests cuando sean necesarios y el entorno lo permita. Distinguir resultados observados de resultados declarados y pendientes.
 - El usuario implementa. La edición de código, Gradle, catálogo, manifiestos, recursos o tests, la instalación o actualización de dependencias, las correcciones y refactorizaciones automáticas y las operaciones de Git que crean commits o ramas o publican cambios requieren autorización expresa y acotada. Volver automáticamente al modo mentor tras esa intervención.
 - Actualizar TASKS y la documentación pertinente en cada revisión. Cerrar pasos y CA con evidencia suficiente.
+- Antes de guiar el siguiente paso, avisar si el trabajo verificado forma un cambio coherente que conviene guardar en un commit. Indicar el alcance y los cambios ajenos presentes en el índice. El usuario decide y ejecuta el commit. Continuar sin commit cuando no aporte valor.
 
 ## Traspaso
 
-Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y el primer paso pendiente es F001-T02.7.
+Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y el primer paso pendiente es F001-T04.2c.

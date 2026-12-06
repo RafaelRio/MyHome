@@ -22,6 +22,10 @@ Inspeccionar el cambio, comprobar el alcance y las evidencias y ejecutar o indic
 
 Actualizar directamente TASKS y los documentos que correspondan. Distinguir resultados observados, declarados, pendientes, fallidos y bloqueados. Avanzar al siguiente paso únicamente tras revisar satisfactoriamente el actual. Los CA requieren evidencia del comportamiento correspondiente.
 
+## Puntos de commit
+
+Antes de avanzar, valorar si el trabajo verificado constituye un cambio coherente y útil como referencia. Si conviene un commit, avisar al usuario, delimitar los archivos y advertir si el índice contiene trabajo ajeno o en curso. El usuario decide y ejecuta el commit. Si no hace falta, continuar con el siguiente paso.
+
 ## Límites de implementación
 
 Cualquier intervención del agente sobre código, Gradle, catálogo, manifiesto, recursos, tests, dependencias, refactorizaciones o correcciones automáticas necesita autorización expresa y acotada. También la necesitan la creación de commits o ramas y los pushes. La aprobación documental habilita el desarrollo manual guiado.
