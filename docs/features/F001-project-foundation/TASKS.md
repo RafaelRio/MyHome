@@ -3,11 +3,11 @@
 **Estado:** Aprobado  
 **Aprobación:** explícita, 06/12/2026.  
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
-**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 en curso. CA-04 verificado manualmente según el usuario, con test UI pendiente. Los demás CA siguen pendientes.
+**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 en curso. CA-03 y CA-04 verificados en pruebas UI del emulador Android 17. La regresión final y los demás CA siguen pendientes.
 
-**Punto actual:** revisión y decisión del commit de navegación. F001-T04.5 queda pendiente de inicio.
+**Punto actual:** F001-T04.5 completada. Revisar el commit de pruebas antes de iniciar F001-T04.6.
 
-El usuario realiza cada paso. El mentor presenta una sola acción con ubicación,
+El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
 revisa el cambio y actualiza este registro antes de avanzar.
 
@@ -66,7 +66,11 @@ revisa el cambio y actualiza este registro antes de avanzar.
      - `F001-T04.2c` Completar Inicio con los componentes y recursos documentados, respetando los insets del Scaffold. **Verificada y cerrada.**
   3. `F001-T04.3` Conectar NavDisplay con ambos destinos y la pila en memoria del ViewModel de actividad. **Verificada por revisión y compilación.**
   4. `F001-T04.4` Conectar Atrás del sistema y el control de volver a la misma transición. **Cerrada por revisión, compilación y prueba manual declarada.**
-  5. `F001-T04.5` Añadir y ejecutar pruebas UI de las secciones, estados no disponibles y navegación.
+  5. `F001-T04.5` Añadir y ejecutar pruebas UI instrumentadas con la actividad real.
+     - `F001-T04.5a` Cubrir CA-03 con una prueba de Inicio seleccionado y de los tres destinos futuros visibles, no disponibles y sin acción semántica de clic. **Verificada.**
+     - `F001-T04.5b` Cubrir CA-04 con dos casos independientes: apertura de Ajustes y vuelta por el control visible, y apertura y vuelta por Atrás del sistema. **Verificadas.**
+     - `F001-T04.5c` Ejecutar las pruebas instrumentadas y registrar dispositivo, API, casos y resultados. La restauración del destino se conserva en F001-T04.6. **Verificada la ejecución de los tres casos.**
+     - Usar la infraestructura de `app/src/androidTest`, AndroidJUnitRunner y Compose UI Test JUnit4 ya declarados. Consultar las etiquetas desde recursos y distinguir la barra de las tarjetas por semántica.
   6. `F001-T04.6` Comprobar recreación, regreso del fondo y apertura tras terminar el proceso.
 - **Validación y evidencia esperada.** Pruebas UI de CA-03 y CA-04, arranque de NavDisplay en API 29 y otra compatible, y secuencia de CA-14 con PID o equivalente. Confirmar la versión de Navigation 3 con los resultados y repetir las regresiones pertinentes en la app integrada.
 
@@ -143,8 +147,8 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | --- | --- | --- | --- |
 | CA-01 | RF-01 | F001-T08 | Pendiente |
 | CA-02 | RF-02 | F001-T08 | Pendiente |
-| CA-03 | RF-03 | F001-T04, F001-T08 | Pendiente |
-| CA-04 | RF-04 | F001-T04, F001-T08 | Comportamiento verificado en prueba manual declarada por el usuario. Test UI y regresión integrada pendientes. |
+| CA-03 | RF-03 | F001-T04, F001-T08 | Verificado en prueba UI en Android 17. Regresión final pendiente. |
+| CA-04 | RF-04 | F001-T04, F001-T08 | Verificado en las dos pruebas UI en Android 17. Prueba manual previa declarada por el usuario. Regresión final pendiente. |
 | CA-05 | RF-05 | F001-T07, F001-T08 | Pendiente |
 | CA-06 | RF-05 | F001-T07, F001-T08 | Pendiente |
 | CA-07 | RF-06 | F001-T07, F001-T08 | Pendiente |
@@ -193,6 +197,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T04.3 y F001-T04.4 | Revisión de navegación y compilación debug | MainActivity, MyHomeDestination, MyHomeNavigationViewModel y strings.xml | Verificadas por el agente | Claves Home y Settings, ViewModel ligado a la actividad, pila en memoria sin duplicados. NavDisplay y el botón Volver invocan goBack, que retira Settings y conserva Home. HomeScreen permanece desacoplada y Ajustes aplica safeDrawingPadding. Los textos usan common_settings y common_back_action. assembleDebug terminó con BUILD SUCCESSFUL en 839 ms (8 tareas ejecutadas, 28 al día). |
 | F001-T04.3 y F001-T04.4 · CA-04 | Ida y vuelta entre pantallas | Dispositivo del usuario, API sin registrar | Satisfactoria según prueba manual declarada | Arranque en Inicio, apertura de Ajustes y vuelta a Inicio por Atrás del sistema y por el botón Volver. Pendiente el test UI previsto. |
 | CA-14 | Ciclo de vida y arranque tras detención forzada | Dispositivo del usuario, API sin registrar | Evidencia parcial declarada | Ajustes se conservó tras rotar y regresar de segundo plano. Tras forzar la detención, la app abrió Inicio. Queda pendiente comprobar la reanudación desde la tarea previa tras perder el proceso y registrar PID o equivalente, además de la recreación instrumentada. |
+| F001-T04.3 y F001-T04.4 | Commit de navegación | `734d114` · `feat: connect Home and Settings navigation` | Verificado por el agente | Incluye MainActivity.kt, las dos clases de navigation, strings.xml y documentación de seguimiento. |
+| F001-T04.5 | Tres pruebas de HomeNavigationTest | androidTest con la actividad real | Implementadas, ejecución bloqueada | CA-03 comprueba selección, visibilidad, estado y ausencia de acción de clic. Dos pruebas de CA-04 cubren Volver y Atrás del sistema. El wrapper no pudo abrir su lock local. El intento con caché temporal falló al abrir el socket de Gradle. ADB tampoco pudo iniciar su servidor por permisos. Quedan pendientes la compilación instrumentada y los resultados en dispositivo. |
+| F001-T04.5 · CA-03 y CA-04 | Ejecución instrumentada de HomeNavigationTest | Pixel_10 (AVD), Android 17, 07/12/2026 | Verificada por el agente | `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.rafario.myhome.HomeNavigationTest` compiló el APK de pruebas y terminó con BUILD SUCCESSFUL en 26 s. El XML de `app/build/outputs/androidTest-results/connected/debug/` registra 3 pruebas, 0 fallos, 0 errores y 0 omitidas. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada

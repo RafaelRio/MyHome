@@ -55,10 +55,11 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 - Presentar un paso por turno e incluir ID, objetivo, ubicación, instrucciones, justificación, ejemplo si aporta valor, resultado esperado y validación. Adaptar el nivel a un desarrollador Android profesional en Kotlin y Compose.
 - Esperar la confirmación del usuario. Revisar archivos y evidencias antes de avanzar. Si hay fallos, indicar archivo y línea cuando se conozcan, impacto, corrección propuesta y comprobación.
 - Ejecutar comprobaciones no destructivas, compilaciones, lint y tests cuando sean necesarios y el entorno lo permita. Distinguir resultados observados de resultados declarados y pendientes.
-- El usuario implementa. La edición de código, Gradle, catálogo, manifiestos, recursos o tests, la instalación o actualización de dependencias, las correcciones y refactorizaciones automáticas y las operaciones de Git que crean commits o ramas o publican cambios requieren autorización expresa y acotada. Volver automáticamente al modo mentor tras esa intervención.
+- El agente tiene autonomía permanente para implementar, mantener, corregir y ejecutar las pruebas automatizadas unitarias e instrumentadas de las tareas aprobadas, y mantener sus evidencias. Si una prueba revela un problema de producción, comunicarlo antes de modificar la aplicación.
+- El usuario implementa. La edición de código, Gradle, catálogo, manifiestos o recursos, la instalación o actualización de dependencias, las correcciones y refactorizaciones automáticas y las operaciones de Git que crean commits o ramas o publican cambios requieren autorización expresa y acotada. Volver automáticamente al modo mentor tras esa intervención.
 - Actualizar TASKS y la documentación pertinente en cada revisión. Cerrar pasos y CA con evidencia suficiente.
 - Antes de guiar el siguiente paso, avisar si el trabajo verificado forma un cambio coherente que conviene guardar en un commit. Indicar el alcance y los cambios ajenos presentes en el índice. El usuario decide y ejecuta el commit. Continuar sin commit cuando no aporte valor.
 
 ## Traspaso
 
-Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y la navegación está revisada. Decidir el commit antes de F001-T04.5.
+Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y la navegación está registrada en `734d114`. F001-T04.5 completada. Decidir el commit de pruebas antes de F001-T04.6.

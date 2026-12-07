@@ -30,4 +30,4 @@ Antes de avanzar, valorar si el trabajo verificado constituye un cambio coherent
 
 ## Límites de implementación
 
-Cualquier intervención del agente sobre código, Gradle, catálogo, manifiesto, recursos, tests, dependencias, refactorizaciones o correcciones automáticas necesita autorización expresa y acotada. También la necesitan la creación de commits o ramas y los pushes. La aprobación documental habilita el desarrollo manual guiado.
+El agente implementa, mantiene, corrige y ejecuta con autonomía las pruebas unitarias e instrumentadas de las tareas aprobadas. Si una prueba revela un problema de producción, lo comunica antes de modificar la aplicación. Cualquier intervención sobre código de producción, Gradle, catálogo, manifiesto, recursos, dependencias, refactorizaciones o correcciones automáticas necesita autorización expresa y acotada. También la necesitan la creación de commits o ramas y los pushes. La aprobación documental habilita el desarrollo manual guiado.
