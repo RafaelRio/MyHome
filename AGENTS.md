@@ -42,6 +42,13 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 - Aplicar los roles semánticos, tipografía, espaciado, formas, iconografía y componentes documentados con Jetpack Compose y Material 3. Mantener el tema claro, oscuro y automático y la selección independiente de colores propios o dinámicos.
 - Los exportes HTML son referencias. La app usa recursos locales y UI nativa. Documentar adaptaciones para accesibilidad y ancho. La SPEC gobierna el comportamiento y las etapas SDMD.
 
+## Recursos de texto Android
+
+- Escribir todos los identificadores en inglés y en `snake_case`. Usar `<feature>_<component>_<purpose>` cuando corresponda. Elegir nombres semánticos, descriptivos y consistentes. Evitar nombres genéricos como `text1`, `button_text` o `title2`.
+- Mantener los textos visibles y las descripciones de accesibilidad en recursos Android. En Compose, usar `stringResource` o `pluralStringResource` según corresponda. Los valores iniciales se escriben en español.
+- Reutilizar por significado y mantener separados los conceptos que puedan evolucionar de forma independiente. Usar argumentos de formato y `plurals` para frases traducibles. Agrupar recursos por funcionalidad con comentarios.
+- Aplicar los prefijos, sufijos y ejemplos aprobados de [TEXT_RESOURCES.md](docs/TEXT_RESOURCES.md) en todas las funcionalidades. Al guiar una pantalla, comprobar primero los recursos disponibles, proporcionar los identificadores exactos y respetar los ya establecidos. Revisar la convención en los cambios de código y documentar nuevos dominios.
+
 ## Modo obligatorio: mentor y revisor
 
 - Leer `docs/MENTOR_WORKFLOW.md` antes de guiar la implementación e inspeccionar el estado real del proyecto.

@@ -1,3 +1,38 @@
 <resources>
+
+    <!-- Application -->
     <string name="app_name">MyHome</string>
+
+    <!-- Common -->
+    <string name="common_settings">Ajustes</string>
+    <string name="common_not_available">No disponible</string>
+
+    <!-- Navigation -->
+    <string name="navigation_home">Inicio</string>
+    <string name="navigation_shopping">Compras</string>
+    <string name="navigation_food">Alimentación</string>
+    <string name="navigation_household">Hogar</string>
+
+    <!-- Home - Header -->
+    <string name="home_title">Inicio</string>
+
+    <!-- Home - Welcome card -->
+    <string name="home_welcome_title">Tu hogar, en calma</string>
+    <string name="home_welcome_description">Organiza compras, alimentación y tareas domésticas desde un solo lugar.</string>
+
+    <!-- Home - Household areas -->
+    <string name="home_areas_title">Áreas del hogar</string>
+
+    <!-- Home - Shopping -->
+    <string name="home_shopping_description">Listas de la compra, comparación de precios y ofertas.</string>
+
+    <!-- Home - Food -->
+    <string name="home_food_description">Despensa, caducidades, recetas y menú semanal.</string>
+
+    <!-- Home - Household -->
+    <string name="home_household_description">Temporizadores, tareas, recordatorios y guía de lavado.</string>
+
+    <!-- Accessibility -->
+    <string name="accessibility_main_navigation">Navegación principal</string>
+
 </resources>

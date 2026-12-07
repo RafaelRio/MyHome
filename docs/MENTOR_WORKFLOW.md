@@ -16,11 +16,13 @@ Discovery → SPEC → PLAN → TASKS → Implementación → Validación. Cada 
 
 El nivel de explicación presupone experiencia profesional con Android, Kotlin y Compose.
 
+Cuando el paso incluya textos, consultar la [convención de recursos](TEXT_RESOURCES.md), comprobar qué recursos ya existen y proporcionar los identificadores exactos que se deben reutilizar o añadir.
+
 ## Revisión y seguimiento
 
 Inspeccionar el cambio, comprobar el alcance y las evidencias y ejecutar o indicar las verificaciones necesarias. Se pueden ejecutar comprobaciones no destructivas, compilaciones, lint y tests cuando sean necesarios y el entorno lo permita. Indicar ubicación, impacto, corrección propuesta y validación de cada hallazgo. Mantener abierto el paso si hay fallos.
 
-Actualizar directamente TASKS y los documentos que correspondan. Distinguir resultados observados, declarados, pendientes, fallidos y bloqueados. Avanzar al siguiente paso únicamente tras revisar satisfactoriamente el actual. Los CA requieren evidencia del comportamiento correspondiente.
+Al revisar una pantalla, comprobar la nomenclatura, el uso y la reutilización de recursos de texto según la convención. Actualizar directamente TASKS y los documentos que correspondan. Distinguir resultados observados, declarados, pendientes, fallidos y bloqueados. Avanzar al siguiente paso únicamente tras revisar satisfactoriamente el actual. Los CA requieren evidencia del comportamiento correspondiente.
 
 ## Puntos de commit
 

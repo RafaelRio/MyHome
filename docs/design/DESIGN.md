@@ -59,7 +59,7 @@ La referencia no define roles fijos ni valores separados para `surfaceTint`. Usa
 
 ## Tipografía
 
-Roboto en todos los roles. Usar la familia del sistema y recursos de texto traducibles. Tamaño, altura de línea y tracking pasan a `sp`. Los pesos de los estilos son 400 y 500. La fuente web ofrece también 700, aunque ningún token tipográfico lo asigna. El nombre MyHome aplica además un tracking más estrecho en el encabezado web. Mantener esa excepción local si se reproduce.
+Roboto en todos los roles. Usar la familia del sistema y recursos de texto traducibles según la [convención de nomenclatura](../TEXT_RESOURCES.md). Tamaño, altura de línea y tracking pasan a `sp`. Los pesos de los estilos son 400 y 500. La fuente web ofrece también 700, aunque ningún token tipográfico lo asigna. El nombre MyHome aplica además un tracking más estrecho en el encabezado web. Mantener esa excepción local si se reproduce.
 
 | Token | Tamaño | Interlínea | Tracking | Peso |
 | --- | ---: | ---: | ---: | ---: |
@@ -91,6 +91,8 @@ El token `display-sm-mobile` es una variante de referencia. El título Inicio de
 | Agrupación | Margen horizontal 16 dp, separación principal 24 dp, separación entre tarjetas 12 dp |
 
 La referencia web usa un lienzo mínimo de 884 px, un ancho máximo `max-w-3xl` y pasa de una a dos o tres columnas con `sm` y `lg`. En Compose, esos valores orientan la composición. Adaptar columnas al ancho disponible y al tamaño de texto, mantener desplazamiento vertical y permitir saltos de línea. La barra inferior debe adaptarse si sus cuatro etiquetas dejan de caber. Aplicar los insets de las barras del sistema una vez. Los paddings visuales se suman al área segura según corresponda.
+
+Inicio adapta el encabezado a dos líneas de contenido y puede omitir iconos decorativos cuando falta espacio. La versión revisada usa tarjetas en una columna y una barra que cambia a dos filas cuando hay altura suficiente o permite desplazamiento horizontal cuando es necesario. Son adaptaciones del diseño de referencia. Para validar el ancho de la barra, contar también la separación entre elementos y probar las etiquetas completas con letra ampliada. Inicio posee su propio Scaffold. La actividad conserva edge-to-edge y el tema, y el contenedor de la barra aplica sus insets una sola vez.
 
 ## Iconografía
 
