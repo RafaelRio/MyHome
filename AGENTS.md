@@ -61,4 +61,4 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 
 ## Traspaso
 
-Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y el primer paso pendiente es F001-T04.2c.
+Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y la navegación está revisada. Decidir el commit antes de F001-T04.5.

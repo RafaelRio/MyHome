@@ -3,9 +3,9 @@
 **Estado:** Aprobado  
 **Aprobación:** explícita, 06/12/2026.  
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
-**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 en curso. Los 15 CA siguen pendientes.
+**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 en curso. CA-04 verificado manualmente según el usuario, con test UI pendiente. Los demás CA siguen pendientes.
 
-**Primer paso pendiente:** F001-T04.2c (dentro de F001-T04.2).
+**Punto actual:** revisión y decisión del commit de navegación. F001-T04.5 queda pendiente de inicio.
 
 El usuario realiza cada paso. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -63,9 +63,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
   2. `F001-T04.2` Crear Inicio con recursos en español, las cuatro secciones y el acceso a Ajustes.
      - `F001-T04.2a` Definir las paletas propias de [DESIGN.md](../../design/DESIGN.md) en el tema existente y comprobar la selección inicial. **Verificada por revisión y compilación.**
      - `F001-T04.2b` Incorporar los tokens tipográficos y de forma usados por Inicio. **Verificada por revisión y compilación.**
-     - `F001-T04.2c` Completar Inicio con los componentes y recursos documentados, respetando los insets del Scaffold.
-  3. `F001-T04.3` Conectar NavDisplay con ambos destinos y la pila en memoria del ViewModel de actividad.
-  4. `F001-T04.4` Conectar Atrás del sistema y el control de volver a la misma transición.
+     - `F001-T04.2c` Completar Inicio con los componentes y recursos documentados, respetando los insets del Scaffold. **Verificada y cerrada.**
+  3. `F001-T04.3` Conectar NavDisplay con ambos destinos y la pila en memoria del ViewModel de actividad. **Verificada por revisión y compilación.**
+  4. `F001-T04.4` Conectar Atrás del sistema y el control de volver a la misma transición. **Cerrada por revisión, compilación y prueba manual declarada.**
   5. `F001-T04.5` Añadir y ejecutar pruebas UI de las secciones, estados no disponibles y navegación.
   6. `F001-T04.6` Comprobar recreación, regreso del fondo y apertura tras terminar el proceso.
 - **Validación y evidencia esperada.** Pruebas UI de CA-03 y CA-04, arranque de NavDisplay en API 29 y otra compatible, y secuencia de CA-14 con PID o equivalente. Confirmar la versión de Navigation 3 con los resultados y repetir las regresiones pertinentes en la app integrada.
@@ -144,7 +144,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | CA-01 | RF-01 | F001-T08 | Pendiente |
 | CA-02 | RF-02 | F001-T08 | Pendiente |
 | CA-03 | RF-03 | F001-T04, F001-T08 | Pendiente |
-| CA-04 | RF-04 | F001-T04, F001-T08 | Pendiente |
+| CA-04 | RF-04 | F001-T04, F001-T08 | Comportamiento verificado en prueba manual declarada por el usuario. Test UI y regresión integrada pendientes. |
 | CA-05 | RF-05 | F001-T07, F001-T08 | Pendiente |
 | CA-06 | RF-05 | F001-T07, F001-T08 | Pendiente |
 | CA-07 | RF-06 | F001-T07, F001-T08 | Pendiente |
@@ -154,7 +154,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | CA-11 | RF-09 | F001-T08 | Pendiente |
 | CA-12 | RF-05, RF-06 | F001-T08 | Pendiente |
 | CA-13 | RF-07 | F001-T06, F001-T08 | Pendiente |
-| CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Pendiente |
+| CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Evidencia manual parcial declarada. Pendientes recreación instrumentada y reapertura desde la tarea previa tras muerte de proceso con PID o equivalente. |
 | CA-15 | RF-02 | F001-T08 | Pendiente |
 
 ## Registro de evidencias
@@ -186,6 +186,13 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T04.2c | Compilación durante la construcción de Inicio | `:app:compileDebugKotlin` | Fallida, corrección pendiente | `HomeScreen.kt:33`: la llamada con `painter` no coincide con el parámetro `ImageVector` y el compilador señala el constructor del `Icon` de Android. Corregir el import y usar la sobrecarga Material 3 adecuada. |
 | F001-T04.2c | Revisión de Inicio y compilación debug | HomeScreen, MainActivity, strings.xml y siete vectores locales | Compilación verificada, revisión abierta | `./gradlew :app:assembleDebug` terminó con `BUILD SUCCESSFUL in 1s` (7 tareas ejecutadas, 29 al día). Se resolvió el fallo anterior de Icon. Inicio está desacoplado de Navigation 3, usa recursos traducibles y tiene un único Scaffold. Las tarjetas futuras son estáticas y las entradas de barra deshabilitan la pulsación normal, pero conservan OnClick en la semántica de Compose. La estimación de ancho de la barra omite 8 dp entre elementos y el recurso accessibility_main_navigation queda sin uso. Pendientes: corregir la semántica de las entradas futuras y comprobar en dispositivo el claro/oscuro, texto ampliado y ventana estrecha, TalkBack e insets con gestos y tres botones. Ningún CA se cierra con esta compilación. |
 | F001-T04.2c | Segunda revisión de la barra inferior | HomeScreen y recursos de Inicio | Correcciones verificadas por lectura y compilación | Las entradas futuras son informativas y conservan la etiqueta de estado, sin OnClick en su implementación. La decisión de filas y el ancho usan 8 dp entre destinos. El usuario declara cuatro destinos en una fila con letra normal. El agente observó BUILD SUCCESSFUL en 856 ms con assembleDebug (7 tareas ejecutadas, 29 al día). accessibility_main_navigation está definido pero no se consume. Pendientes: etiqueta semántica del grupo y validación visual y con TalkBack de escalado, temas e insets. Sin cierre de CA ni avance de subtarea. |
+| F001-T04.2c | Commit de Inicio y revisión final | `28f9d8809e9cf6a9873fdb539244d97cccd74367` | Verificados por el agente | Incluye HomeScreen.kt, MainActivity.kt, strings.xml, siete vectores, documentación y .gitignore. Ningún archivo de .idea fue incluido. El grupo usa accessibility_main_navigation, contentDescription e isTraversalGroup sin fusionar descendientes. Las entradas futuras siguen siendo informativas. `./gradlew :app:assembleDebug` terminó con BUILD SUCCESSFUL en 745 ms (7 tareas ejecutadas, 29 al día). |
+| F001-T04.2c | TalkBack en Inicio | Dispositivo o emulador sin detalle de entorno | Satisfactoria según el usuario | El usuario declara funcionamiento correcto de TalkBack tras añadir la semántica del grupo. No se repitió la prueba en la sesión del agente. |
+| F001-T04.2c | Validación integrada pendiente | API 29 y versión posterior, según PLAN | Pendiente | Confirmar temas, texto ampliado y ventana estrecha, insets con gestos y tres botones y recorrido completo con TalkBack. Mantener los CA pendientes según la matriz de F001. |
+| F001-T04.3 | Integración de NavDisplay y pila en memoria | MainActivity, MyHomeDestination y MyHomeNavigationViewModel | Verificada por revisión y compilación | ViewModelProvider de MainActivity da alcance de actividad. El StateFlow se inicializa en Home para una instancia nueva y openSettings actualiza la pila sin duplicados. HomeScreen recibe un callback y carece de dependencias de Navigation 3. assembleDebug terminó con BUILD SUCCESSFUL en 1 s (7 tareas ejecutadas, 29 al día, compileDebugKotlin al día). Pendientes en dispositivo: apertura de Ajustes, recreación, fondo y muerte del proceso. Atrás se conecta en F001-T04.4. |
+| F001-T04.3 y F001-T04.4 | Revisión de navegación y compilación debug | MainActivity, MyHomeDestination, MyHomeNavigationViewModel y strings.xml | Verificadas por el agente | Claves Home y Settings, ViewModel ligado a la actividad, pila en memoria sin duplicados. NavDisplay y el botón Volver invocan goBack, que retira Settings y conserva Home. HomeScreen permanece desacoplada y Ajustes aplica safeDrawingPadding. Los textos usan common_settings y common_back_action. assembleDebug terminó con BUILD SUCCESSFUL en 839 ms (8 tareas ejecutadas, 28 al día). |
+| F001-T04.3 y F001-T04.4 · CA-04 | Ida y vuelta entre pantallas | Dispositivo del usuario, API sin registrar | Satisfactoria según prueba manual declarada | Arranque en Inicio, apertura de Ajustes y vuelta a Inicio por Atrás del sistema y por el botón Volver. Pendiente el test UI previsto. |
+| CA-14 | Ciclo de vida y arranque tras detención forzada | Dispositivo del usuario, API sin registrar | Evidencia parcial declarada | Ajustes se conservó tras rotar y regresar de segundo plano. Tras forzar la detención, la app abrió Inicio. Queda pendiente comprobar la reanudación desde la tarea previa tras perder el proceso y registrar PID o equivalente, además de la recreación instrumentada. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada

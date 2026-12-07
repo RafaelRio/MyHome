@@ -6,6 +6,7 @@
     <!-- Common -->
     <string name="common_settings">Ajustes</string>
     <string name="common_not_available">No disponible</string>
+    <string name="common_back_action">Volver</string>
 
     <!-- Navigation -->
     <string name="navigation_home">Inicio</string>
@@ -34,5 +35,6 @@
 
     <!-- Accessibility -->
     <string name="accessibility_main_navigation">Navegación principal</string>
+
 
 </resources>
