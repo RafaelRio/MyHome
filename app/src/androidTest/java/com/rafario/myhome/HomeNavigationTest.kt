@@ -70,6 +70,18 @@ class HomeNavigationTest {
         assertHomeIsDisplayed()
     }
 
+    @Test
+    fun settingsRemainsVisibleAfterActivityRecreation() {
+        openSettings()
+
+        composeRule.activityRule.scenario.recreate()
+
+        val back = composeRule.activity.getString(R.string.common_back_action)
+        composeRule.onNodeWithText(back).assertIsDisplayed()
+        val settings = composeRule.activity.getString(R.string.common_settings)
+        composeRule.onNodeWithText(settings).assertIsDisplayed()
+    }
+
     private fun openSettings() {
         val settings = composeRule.activity.getString(R.string.common_settings)
         composeRule.onNodeWithText(settings).assertIsDisplayed().performClick()

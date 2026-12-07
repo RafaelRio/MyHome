@@ -3,9 +3,9 @@
 **Estado:** Aprobado  
 **Aprobación:** explícita, 06/12/2026.  
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
-**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 en curso. CA-03 y CA-04 verificados en pruebas UI del emulador Android 17. La regresión final y los demás CA siguen pendientes.
+**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Punto actual:** F001-T04.5 completada. Revisar el commit de pruebas antes de iniciar F001-T04.6.
+**Punto actual:** F001-T04.6 completada. Revisar el commit de cobertura de ciclo de vida antes de avanzar.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -54,7 +54,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
 
 ## F001-T04 — Implementar Inicio, Ajustes y el ciclo de vida del destino
 
-- **Estado:** En curso.
+- **Estado:** Completada. Validación integrada y arranque de NavDisplay en API 29 pendientes en F001-T08.
 - **Objetivo y alcance.** Construir la navegación y la presentación de Inicio en :app. Integrar la apariencia en F001-T06 y F001-T07.
 - **Depende de:** F001-T03.
 - **Trazabilidad:** RF-01, RF-02, RF-03, RF-04, RF-08, RF-09 · CA-01, CA-02, CA-03, CA-04, CA-10, CA-11, CA-14.
@@ -71,7 +71,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
      - `F001-T04.5b` Cubrir CA-04 con dos casos independientes: apertura de Ajustes y vuelta por el control visible, y apertura y vuelta por Atrás del sistema. **Verificadas.**
      - `F001-T04.5c` Ejecutar las pruebas instrumentadas y registrar dispositivo, API, casos y resultados. La restauración del destino se conserva en F001-T04.6. **Verificada la ejecución de los tres casos.**
      - Usar la infraestructura de `app/src/androidTest`, AndroidJUnitRunner y Compose UI Test JUnit4 ya declarados. Consultar las etiquetas desde recursos y distinguir la barra de las tarjetas por semántica.
-  6. `F001-T04.6` Comprobar recreación, regreso del fondo y apertura tras terminar el proceso.
+  6. `F001-T04.6` Comprobar recreación, regreso del fondo y apertura tras terminar el proceso. **Verificada en Android 17.**
 - **Validación y evidencia esperada.** Pruebas UI de CA-03 y CA-04, arranque de NavDisplay en API 29 y otra compatible, y secuencia de CA-14 con PID o equivalente. Confirmar la versión de Navigation 3 con los resultados y repetir las regresiones pertinentes en la app integrada.
 
 ## F001-T05 — Definir y persistir las preferencias de apariencia
@@ -158,7 +158,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | CA-11 | RF-09 | F001-T08 | Pendiente |
 | CA-12 | RF-05, RF-06 | F001-T08 | Pendiente |
 | CA-13 | RF-07 | F001-T06, F001-T08 | Pendiente |
-| CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Evidencia manual parcial declarada. Pendientes recreación instrumentada y reapertura desde la tarea previa tras muerte de proceso con PID o equivalente. |
+| CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Verificado en Android 17 mediante recreación instrumentada, regreso desde Recientes con el mismo PID y reapertura de la tarea previa con PID nuevo. Regresión final pendiente. |
 | CA-15 | RF-02 | F001-T08 | Pendiente |
 
 ## Registro de evidencias
@@ -200,6 +200,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T04.3 y F001-T04.4 | Commit de navegación | `734d114` · `feat: connect Home and Settings navigation` | Verificado por el agente | Incluye MainActivity.kt, las dos clases de navigation, strings.xml y documentación de seguimiento. |
 | F001-T04.5 | Tres pruebas de HomeNavigationTest | androidTest con la actividad real | Implementadas, ejecución bloqueada | CA-03 comprueba selección, visibilidad, estado y ausencia de acción de clic. Dos pruebas de CA-04 cubren Volver y Atrás del sistema. El wrapper no pudo abrir su lock local. El intento con caché temporal falló al abrir el socket de Gradle. ADB tampoco pudo iniciar su servidor por permisos. Quedan pendientes la compilación instrumentada y los resultados en dispositivo. |
 | F001-T04.5 · CA-03 y CA-04 | Ejecución instrumentada de HomeNavigationTest | Pixel_10 (AVD), Android 17, 07/12/2026 | Verificada por el agente | `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.rafario.myhome.HomeNavigationTest` compiló el APK de pruebas y terminó con BUILD SUCCESSFUL en 26 s. El XML de `app/build/outputs/androidTest-results/connected/debug/` registra 3 pruebas, 0 fallos, 0 errores y 0 omitidas. |
+| F001-T04.5 | Commit de pruebas UI | `12ac7d1` · `test: cover Home navigation and unavailable destinations` | Verificado por el agente | Incluye HomeNavigationTest, retirada de ExampleInstrumentedTest y documentación de seguimiento y mentoría. |
+| F001-T04.6 · CA-14 | Recreación instrumentada de Ajustes y regresión de navegación | Pixel_10 (AVD), Android 17, API 37 | Verificada por el agente | `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.rafario.myhome.HomeNavigationTest` terminó con BUILD SUCCESSFUL en 8 s. XML: 4 pruebas, 0 fallos, 0 errores y 0 omitidas. settingsRemainsVisibleAfterActivityRecreation verifica Ajustes después de ActivityScenario.recreate(). |
+| F001-T04.6 · CA-14 | Segundo plano y reapertura desde la tarea previa | Pixel_10 (AVD), Android 17, API 37 | Verificada por el agente | Desde Ajustes, pulsar Inicio del sistema y volver desde la tarjeta MyHome de Recientes conservó Ajustes y PID 30319. Con Ajustes abierto, enviar al fondo y ejecutar `adb shell am kill com.rafario.myhome`. `pidof` dejó de devolver un PID. La tarea MyHome seguía en Recientes. Al abrir su tarjeta se observó Inicio y un nuevo PID 30573. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
