@@ -2,7 +2,7 @@
 
 Aplicación Android personal de gestión doméstica, compras, alimentación y organización.
 
-**Estado:** Discovery consolidado. Plantilla Android creada en `:app`. F001 con SPEC revisión 2, PLAN y TASKS aprobados. Punto actual: F001-T04.6 completada en Android 17 y registrada en `5082c06`. F001-T05 registrada en `31da210`. F001-T06.1 completada. Revisar el commit y diseñar Ajustes antes de F001-T06.2. Desarrollo manual guiado con autonomía documental.
+**Estado:** Discovery consolidado. Plantilla Android creada en `:app`. F001 con SPEC revisión 2, PLAN y TASKS aprobados. Punto actual: F001-T04.6 completada en Android 17 y registrada en `5082c06`. F001-T05 registrada en `31da210`. F001-T06.1 completada. Diseño de Ajustes aprobado. Revisar el commit de diseño antes de F001-T06.2a. Desarrollo manual guiado con autonomía documental.
 
 ## Documentación
 

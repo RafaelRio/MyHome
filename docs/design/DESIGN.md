@@ -126,6 +126,59 @@ Movimiento de referencia: respuesta de estado 100 ms con ease-out, entrada de su
 
 Contraste nominal calculado a partir de los colores de los dos exportes. En claro y oscuro, respectivamente: texto principal sobre superficie 12,11:1 y 15,30:1, texto del hero 6,06:1 y 6,10:1, texto de áreas sobre tarjeta 5,81:1 y 8,07:1, y texto de estado sobre cápsula 4,97:1 y 6,63:1. Son medidas de pares sólidos, sin render ni prueba de accesibilidad. Los bordes al 40 % son decorativos y no sustituyen un indicador de foco o estado. Verificar también los colores dinámicos efectivos.
 
+## Ajustes de apariencia — F001-T06.2
+
+**Aprobación visual:** el usuario confirmó que las siete composiciones se revisaron y aprobaron y que se exportaron al proyecto Figma de MyHome. La revisión del agente abarca los HTML locales. No se verificó el archivo de Figma ni una implementación en Compose.
+
+Referencias: [claro](references/F001/settings-light.html) · [oscuro](references/F001/settings-dark.html) · [carga](references/F001/settings-loading.html) · [guardado](references/F001/settings-saving.html) · [fallo de lectura](references/F001/settings-read-error.html) · [fallo de escritura](references/F001/settings-write-error.html) · [dinámicos no disponibles](references/F001/settings-dynamic-unavailable.html). Las siete comparten exactamente la configuración de tokens de Inicio. Consultar el [brief](F001-SETTINGS-BRIEF.md) para el comportamiento y la trazabilidad.
+
+### Composición y componentes compartidos
+
+Usar una sola pantalla en Compose y parametrizar selección, disponibilidad y estado de operación. Claro y oscuro aplican el esquema vigente sobre la misma estructura. Las variantes de carga, guardado, error y compatibilidad componen los mismos grupos, filas o avisos según corresponda. Ajustes reutiliza la navegación de vuelta a Inicio y presenta su propio encabezado.
+
+| Componente | Tokens y anatomía de referencia |
+| --- | --- |
+| Encabezado | Fondo surface. Botón Volver a Inicio de 48 × 48 dp como mínimo, cápsula surfaceContainerLow/onSurface con borde outlineVariant al 40 % y glifo Rounded arrow_back de 22 dp. Título Ajustes en headline-lg/onSurface y descripción en body-md/onSurfaceVariant. Margen horizontal 16 dp, espacio visual superior 24 dp, inferior 8 dp y separación 12 dp. |
+| Sección Apariencia | Encabezado title-lg/onSurface, con margen horizontal local de 4 dp. Contenido con margen horizontal 16 dp, superior 16 dp e inferior 32 dp, separación principal 24 dp y separación de grupos 12 dp. |
+| Tarjeta de grupo | Reutilizar para Tema de la aplicación y Fuente de color. Radio 24 dp, padding 16 dp, gap interno 12 dp, surfaceContainerLow y borde outlineVariant al 40 %. Título de grupo en title-md/onSurface. Filas separadas 8 dp. |
+| Fila de opción única | Radio 16 dp, alto mínimo 48 dp, padding 12 dp y gap 12 dp. Etiqueta title-md, descripción body-md. Glifo Rounded de 22 dp en una caja de 40 dp con radio de 8 dp. Indicador de radio de 22 dp, relleno al seleccionar. Permitir que el texto crezca y que la muestra pase a otra línea. |
+| Muestra de colores propios | Tres círculos de 12 dp en cápsula, gap 4 dp, padding de 8 dp horizontal y 4 dp vertical. Puntos de la paleta propia en primary, primaryContainer y surfaceContainerHighest. Cápsula clara surfaceContainerLowest al 80 % con borde outlineVariant al 30 %, oscura surfaceContainerLow al 80 % con borde al 40 %. El guardado de referencia usa borde al 40 %. |
+| Carga y guardado | Estado junto a Apariencia, con progreso de 20 dp en primary, pista surfaceContainerHighest, separación 8 dp y texto body-md/onSurfaceVariant. En carga, reutilizar la estructura de grupos con esqueletos decorativos, radio 16 dp para las filas y radio 8 dp para bloques. La referencia clara usa surfaceContainerLowest en la fila, contorno outlineVariant al 25 % y bloques en surfaceContainerHigh/Highest. |
+| Aviso con reintento | Misma tarjeta para ambos fallos. Radio 24 dp, surfaceContainerLow con borde outlineVariant al 40 %. Lectura usa padding 20 dp y gap 16 dp. Escritura usa padding 16 dp y gap 12 dp. Icono error_outline de 22 dp en bloque de 48 dp con radio 16 dp, errorContainer/onErrorContainer. Título title-md/onSurface y descripción body-md/onSurfaceVariant. Botón cápsula primary/onPrimary, altura mínima 48 dp, padding horizontal 20 dp, gap 8 dp, refresh de 16 dp y label-lg. |
+| Compatibilidad | Fila dinámica no disponible en surfaceContainer/onSurfaceVariant, borde outlineVariant al 30 %. Etiqueta No disponible con la cápsula de Inicio. Explicación body-sm/onSurfaceVariant con icono info de 16 dp, separación 8 dp y borde superior outlineVariant al 30 %. |
+
+Iconos de opción Material Symbols Rounded en vectores locales: brightness_auto, light_mode, dark_mode, palette y wallpaper. El glifo radio_button_checked se muestra relleno y radio_button_unchecked en contorno. El indicador, el borde y los textos acompañan al color para comunicar el estado. Las animaciones usan los tokens de movimiento existentes cuando corresponda.
+
+### Roles de color por estado de fila
+
+| Estado | Fondo y borde | Contenido |
+| --- | --- | --- |
+| Seleccionada editable, claro y oscuro | secondaryContainer con borde primary al 40 % | Etiqueta y descripción onSecondaryContainer, caja primaryContainer/onPrimaryContainer, radio primary. |
+| No seleccionada editable, claro | **surfaceContainerLowest** (`#FFFFFF`) con borde outlineVariant al 30 % | Etiqueta onSurface. Descripción, radio y glifo en onSurfaceVariant. Caja del glifo en surfaceContainerHigh. |
+| No seleccionada editable, oscuro | **surfaceContainer** (`#1C1914`) con borde outlineVariant al 30 % | Los mismos roles de contenido y caja. Conserva la separación tonal de la tarjeta oscura. |
+| Seleccionada durante guardado | surfaceContainerHigh con borde outlineVariant y caja surfaceContainerHighest | Etiqueta, descripción y radio seleccionado en onSurfaceVariant. Se mantiene la última selección confirmada. |
+| No seleccionada durante guardado | surfaceContainer con borde outlineVariant al 30 % | Caja surfaceContainerHigh. Etiqueta, descripción, radio y glifo en onSurfaceVariant. |
+
+La diferencia entre fondos de filas no seleccionadas sigue el modo claro u oscuro efectivo, también al usar un esquema dinámico. Los roles del contenedor, del texto y de los iconos se leen del esquema activo. **Los tres puntos de la muestra son la excepción.** Siempre se toman de la paleta propia de MyHome correspondiente al modo efectivo: claro `#3A6945`, `#BBEFC2`, `#E9E1D7`; oscuro `#A9D0AD`, `#375A3F`, `#29251F`. La cápsula forma parte de la interfaz y usa los roles del esquema activo.
+
+### Reglas de estado y caso de incompatibilidad
+
+- **Normal.** Grupos independientes de selección única. Tema: Automático, Claro u Oscuro. Fuente: Colores propios o Colores dinámicos. Las filas representan las preferencias confirmadas. La selección inicia guardado sin un botón adicional.
+- **Carga.** «Cargando preferencias…» con progreso contextual y esqueletos sin semántica interactiva. Volver disponible. Habilitar la edición tras una lectura válida.
+- **Guardado.** «Guardando…» con las cinco opciones temporalmente deshabilitadas y las últimas selecciones confirmadas visibles. Una escritura cada vez. Volver sigue disponible y salir de Ajustes no cancela el guardado. Aplicar la nueva selección tras confirmarla.
+- **Fallo de lectura.** Sustituir los grupos editables por el aviso «No se han podido cargar las preferencias» y «Reintentar lectura». La apariencia predeterminada es temporal. Volver está disponible.
+- **Fallo de escritura.** Mostrar «No se ha podido guardar el cambio» y «Reintentar cambio», manteniendo visibles los grupos y la apariencia confirmada. Rehabilitar las opciones permitidas. Una selección nueva sustituye al reintento pendiente.
+- **Dinámicos no disponibles.** La referencia muestra colores propios efectivos y la fila dinámica deshabilitada, con «No disponible» y la explicación de que se requiere Android 12 o posterior y un dispositivo compatible. Aplicar la misma regla en API 29–30 y cuando falte soporte.
+- **Dinámicos guardados en un dispositivo incompatible.** La referencia HTML ejemplifica el resultado efectivo. En Compose, si el valor persistido es Dynamic, acompañar la selección efectiva de Colores propios con una indicación textual y semántica de que Colores dinámicos sigue guardado y no se puede aplicar en ese dispositivo. La fila dinámica permanece deshabilitada. Conservar el valor persistido y distinguirlo de los colores efectivos. Solo una elección explícita del usuario cambia la preferencia. Este requisito se cubre dentro de la misma variante.
+
+### Adaptación y accesibilidad
+
+Usar desplazamiento vertical para alcanzar ambos grupos, explicaciones y reintentos. Aplicar los insets de las barras del sistema una vez y añadir después los márgenes visuales. Permitir etiquetas y descripciones multilínea, estado contextual en una línea adicional, y envolver la cápsula del estado y la muestra de color cuando falte ancho. Preservar el control Volver y las acciones con áreas de al menos 48 × 48 dp.
+
+Exponer encabezados, grupos de selección única, opciones seleccionadas y disponibilidad a TalkBack. Mantener el orden de lectura de la pantalla y anunciar cambios de estado relevantes sin que el progreso o los esqueletos se conviertan en controles. Los iconos decorativos y las muestras quedan fuera de la lectura. Vincular el motivo de incompatibilidad a la opción correspondiente. Comprobar contraste con las paletas propias y con el esquema dinámico efectivo.
+
+Los HTML son evidencia estática de composición. Los scripts de selección y atributos ARIA sirven de referencia. El diseño nativo deriva los roles de selección y disponibilidad del estado confirmado. La revisión detecta que los scripts web actualizan la fila y el radio, pero dejan colores de texto y caja del icono fijos en sus hijos. Compose debe aplicar la tabla completa al cambiar el estado. La accesibilidad, la persistencia, la navegación y las interacciones reales quedan pendientes de validación.
+
 ## Uso en futuras pantallas
 
 Reutilizar estos tokens y los componentes existentes cuando encajen. Añadir componentes Compose compartidos cuando exista un uso real, dentro de `:app`. Adelantar en F001 la base de color propia, tipografía y formas antes de completar Inicio. Conectar persistencia y selección del usuario en el orden previsto por el PLAN. Si una nueva pantalla necesita un token o variante, documentar su justificación. Cuando cambie producto o comportamiento, seguir las aprobaciones SDMD antes de implementarlo.

@@ -5,7 +5,7 @@
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
 **Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Punto actual:** F001-T06.1 completada. Revisar el commit y diseñar Ajustes antes de implementar F001-T06.2.
+**Punto actual:** Diseño de Ajustes aprobado. Revisar el commit de diseño antes de iniciar F001-T06.2a.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -100,6 +100,11 @@ revisa el cambio y actualiza este registro antes de avanzar.
      - `F001-T06.1b` Crear el ViewModel de apariencia con el repositorio inyectado y exponer los estados de lectura mediante StateFlow. **Verificada por revisión y pruebas instrumentadas.**
      - `F001-T06.1c` Crear la fábrica explícita e integrar el ViewModel de apariencia con alcance de actividad usando el DataStore de aplicación. **Verificada por revisión y pruebas.**
   2. `F001-T06.2` Presentar controles y estados de Ajustes con recursos en español y semántica.
+     - `F001-T06.2a` Construir la estructura de Ajustes con encabezado, Volver, sección Apariencia, desplazamiento e insets. Comprobar el contenedor en claro y oscuro.
+     - `F001-T06.2b` Componer la tarjeta de grupo y la fila reutilizable para las opciones de Tema. Verificar roles, selección única y semántica con estado de muestra controlado.
+     - `F001-T06.2c` Reutilizar esos componentes para Fuente de color. Añadir la muestra fija de MyHome y la fila dinámica no disponible. Verificar contraste, distinción entre preferencia guardada y paleta efectiva y ausencia de acción en la opción incompatible.
+     - `F001-T06.2d` Componer los estados visuales de carga, guardado y fallo con progreso, esqueletos y aviso reutilizable. Comprobar presentación con estados controlados. La ejecución de guardado y reintentos corresponde a F001-T06.3 a T06.5.
+     - `F001-T06.2e` Integrar la pantalla en el destino Ajustes y presentar los estados de lectura disponibles. Revisar recursos en español, texto ampliado, ventanas estrechas, insets, TalkBack y navegación. Registrar por separado las interacciones y la persistencia que dependan de tareas posteriores.
   3. `F001-T06.3` Conectar las acciones de guardado y el estado pendiente.
   4. `F001-T06.4` Incorporar aviso y reintento de lectura.
   5. `F001-T06.5` Incorporar aviso y reintento de escritura, manteniendo el último valor confirmado si falla.
@@ -217,6 +222,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T06.1a | Proveedor de DataStore de apariencia | AppearanceDataStore.kt y delegado de Preferences DataStore 1.2.1 | Verificada por el agente | Única declaración de nivel superior para appearance_preferences en producción. El delegado usa applicationContext y cachea una instancia por delegado y proceso. assembleDebug terminó con BUILD SUCCESSFUL en 231 ms, 36 tareas al día. La conexión a la actividad queda pendiente. |
 | F001-T06.1b | Estados de lectura y cancelación del ViewModel | AppearanceViewModelTest en Pixel_10 (AVD), Android 17 | Verificada por el agente | Cinco pruebas instrumentadas con repositorio controlado cubren Loading, lectura válida, actualización de preferencias, identidad del error y cancelación al limpiar ViewModelStore sin pasar a Error. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest terminaron con BUILD SUCCESSFUL: 15 unitarias y 9 instrumentadas sin fallos, errores ni omisiones. La conexión de producción y la validación de CA siguen pendientes. |
 | F001-T06.1c | Fábrica explícita y alcance de actividad | MainActivity, AppearanceViewModelFactory y Pixel_10 (AVD), Android 17 | Verificada por el agente | MainActivity obtiene DataStore con applicationContext y crea el ViewModel con ViewModelProvider y propietario de actividad. Una prueba unitaria verifica rechazo de clases no admitidas. La suite de estado usa la fábrica real con repositorio controlado. AppearanceActivityScopeTest confirma que la actividad ya tiene el ViewModel y que conserva la misma instancia al recrearse. assembleDebug, assembleDebugAndroidTest, testDebugUnitTest y connectedDebugAndroidTest correctas: 16 unitarias y 10 instrumentadas sin fallos, errores ni omisiones. La interfaz y las validaciones de apariencia integradas quedan pendientes. |
+| F001-T06.1 | Commit de ensamblaje de apariencia | `49ef261` · `feat: wire appearance preferences into MainActivity` | Verificado por el agente | HEAD al iniciar la revisión de diseño. |
+| F001-T06.2 | Aprobación visual y exportación | Siete variantes de Ajustes en Stitch y proyecto MyHome en Figma | Aportada por el usuario | El usuario confirmó revisión visual, aprobación y exportación de las siete variantes. |
+| F001-T06.2 | Revisión estática de los HTML | `docs/design/references/F001/settings-*.html` | Verificada por el agente | Los siete archivos existen y comparten exactamente la configuración de tokens de Inicio. Se cotejaron estructura, roles claros y oscuros, carga, guardado, avisos y opción incompatible con el brief, SPEC y PLAN. DESIGN.md aclara la muestra de marca, el fallback sin sobrescribir preferencias y la aplicación de roles desde el estado nativo. Accesibilidad, persistencia e interacciones de Ajustes en Compose pendientes. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
