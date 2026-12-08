@@ -62,4 +62,4 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 
 ## Traspaso
 
-Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y la navegación está registrada en `734d114`. F001-T04.6 completada en Android 17. Revisar el commit de ciclo de vida antes de avanzar.
+Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y la navegación está registrada en `734d114`. F001-T04.6 completada en Android 17 y registrada en `5082c06`. F001-T05 completada. Revisar el commit de persistencia antes de F001-T06.1.

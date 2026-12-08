@@ -3,9 +3,9 @@
 **Estado:** Aprobado  
 **Aprobación:** explícita, 06/12/2026.  
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
-**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
+**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Punto actual:** F001-T04.6 completada. Revisar el commit de cobertura de ciclo de vida antes de avanzar.
+**Punto actual:** F001-T05 completada. Revisar el commit de persistencia antes de F001-T06.1.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -76,16 +76,16 @@ revisa el cambio y actualiza este registro antes de avanzar.
 
 ## F001-T05 — Definir y persistir las preferencias de apariencia
 
-- **Estado:** Pendiente.
+- **Estado:** Completada. La creación con ámbito de aplicación y la conexión al ViewModel se verifican en F001-T06.1.
 - **Objetivo y alcance.** Implementar modelo, contrato y Preferences DataStore con una instancia de aplicación.
 - **Depende de:** F001-T04.
 - **Trazabilidad:** RF-05, RF-06, RF-07 · CA-08, CA-09, CA-12, CA-13.
 - **Pasos pendientes.**
-  1. `F001-T05.1` Definir el modelo, valores iniciales y contrato.
-  2. `F001-T05.2` Incorporar Preferences DataStore mediante el catálogo.
-  3. `F001-T05.3` Implementar lectura y tratamiento de claves ausentes o valores desconocidos.
-  4. `F001-T05.4` Implementar escrituras por campo y comunicar fallos.
-  5. `F001-T05.5` Comprobar el contrato y almacenamiento con datos de prueba, incluida lectura después de escribir.
+  1. `F001-T05.1` Definir el modelo, valores iniciales y contrato. **Verificada por revisión, compilación y pruebas unitarias.**
+  2. `F001-T05.2` Incorporar Preferences DataStore mediante el catálogo. **Verificada por revisión y resolución de Gradle.**
+  3. `F001-T05.3` Implementar lectura y tratamiento de claves ausentes o valores desconocidos. **Verificada por revisión y pruebas unitarias.**
+  4. `F001-T05.4` Implementar escrituras por campo y comunicar fallos. **Verificada por revisión y pruebas unitarias.**
+  5. `F001-T05.5` Comprobar el contrato y almacenamiento con datos de prueba, incluida lectura después de escribir. **Verificada con DataStore real.**
 - **Validación y evidencia esperada.** Revisar el contrato y reproducir los valores iniciales, la recuperación de valores escritos y la conservación del otro campo al actualizar. Validar ciclo de vida en la aplicación integrada.
 
 ## F001-T06 — Conectar UDF, Ajustes y recuperación de errores
@@ -203,6 +203,13 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T04.5 | Commit de pruebas UI | `12ac7d1` · `test: cover Home navigation and unavailable destinations` | Verificado por el agente | Incluye HomeNavigationTest, retirada de ExampleInstrumentedTest y documentación de seguimiento y mentoría. |
 | F001-T04.6 · CA-14 | Recreación instrumentada de Ajustes y regresión de navegación | Pixel_10 (AVD), Android 17, API 37 | Verificada por el agente | `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.rafario.myhome.HomeNavigationTest` terminó con BUILD SUCCESSFUL en 8 s. XML: 4 pruebas, 0 fallos, 0 errores y 0 omitidas. settingsRemainsVisibleAfterActivityRecreation verifica Ajustes después de ActivityScenario.recreate(). |
 | F001-T04.6 · CA-14 | Segundo plano y reapertura desde la tarea previa | Pixel_10 (AVD), Android 17, API 37 | Verificada por el agente | Desde Ajustes, pulsar Inicio del sistema y volver desde la tarjeta MyHome de Recientes conservó Ajustes y PID 30319. Con Ajustes abierto, enviar al fondo y ejecutar `adb shell am kill com.rafario.myhome`. `pidof` dejó de devolver un PID. La tarea MyHome seguía en Recientes. Al abrir su tarjeta se observó Inicio y un nuevo PID 30573. |
+| F001-T04.6 | Commit de pruebas de ciclo de vida | `5082c06` · `test: verify navigation across activity recreation` | Verificado por el agente | Incluye el caso de recreación de Ajustes en HomeNavigationTest y la documentación de seguimiento. El árbol de trabajo estaba limpio antes de registrar el commit. |
+| F001-T05.1 | Modelo y contrato de preferencias | AppearancePreferences.kt, AppearancePreferencesRepository.kt y AppearancePreferencesTest.kt | Verificada por el agente | Modelo Kotlin con System y Own por defecto. Lectura mediante Flow<Result<AppearancePreferences>> y escrituras suspendidas por campo con Result<Unit>. assembleDebug y testDebugUnitTest finalizaron con BUILD SUCCESSFUL. Dos tests nuevos comprobaron los valores iniciales y las seis combinaciones. La persistencia y recuperación reales quedan pendientes. |
+| F001-T05.2 | Incorporación de Preferences DataStore | Catálogo de versiones y módulo `:app` | Verificada | El agente revisó el alias y su uso con implementation. `./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency androidx.datastore:datastore-preferences` confirmó el artefacto y su variante Android en 1.2.1, con BUILD SUCCESSFUL. El usuario comunicó que assembleDebug terminó correctamente. |
+| F001-T05.3 | Revisión y pruebas de lectura de DataStore | DataStoreAppearancePreferencesRepository y su suite unitaria | En curso. 6 de 7 pruebas de lectura correctas | assembleDebug llegó a completarse; la ejecución combinada con testDebugUnitTest terminó con 10 pruebas y 1 fallo. Pasan valores válidos, predeterminados independientes ante ausencias y valores desconocidos, fallo de E/S y cancelación del colector. Una CancellationException explícita del flujo de origen se convierte en Result.failure con el Job recolector activo. Pendiente propagar también esa cancelación. |
+| F001-T05.3 | Reejecución tras corregir la cancelación | DataStoreAppearancePreferencesRepositoryTest | Verificada por el agente | El catch propaga CancellationException y emite Result.failure para otros fallos. testDebugUnitTest filtrado a la clase terminó con BUILD SUCCESSFUL. El XML confirma 7 pruebas, 0 fallos, 0 errores y 0 omitidas. Persistencia real pendiente. |
+| F001-T05.4 | Escrituras por campo, fallos y cancelaciones | DataStoreAppearancePreferencesRepository y DataStoreAppearancePreferencesWriteTest | Verificada por el agente | updateKey modifica una sola clave dentro de edit y confirma éxito al terminar. Cuatro pruebas con un DataStore de prueba verificaron ambas escrituras, conservación de las demás claves, fallo de confirmación y propagación de cancelación para ambas operaciones. assembleDebug y testDebugUnitTest finalizaron con BUILD SUCCESSFUL. Los XML registraron 14 pruebas sin fallos, errores ni omisiones. La validación en archivo real queda en F001-T05.5. |
+| F001-T05.5 | Persistencia de ambas preferencias con DataStore real | JVM, archivo temporal appearance.preferences_pb | Verificada por el agente | DataStore nuevo leyó System y Own. Tras escribir Dark y Dynamic, la prueba canceló y esperó el cierre del ámbito de la primera instancia y reabrió el mismo archivo con un ámbito nuevo. Ambas preferencias se recuperaron. assembleDebug y testDebugUnitTest terminaron con BUILD SUCCESSFUL, 15 pruebas sin fallos, errores ni omisiones. Aviso de sun.misc.Unsafe en protobuf de DataStore. Validación de CA-09 y CA-12 en la app integrada pendiente. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
