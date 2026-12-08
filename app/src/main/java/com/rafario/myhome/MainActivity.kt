@@ -24,6 +24,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.rafario.myhome.feature.home.HomeScreen
+import com.rafario.myhome.feature.settings.AppearancePreferencesRepository
+import com.rafario.myhome.feature.settings.AppearanceViewModel
+import com.rafario.myhome.feature.settings.AppearanceViewModelFactory
+import com.rafario.myhome.feature.settings.data.DataStoreAppearancePreferencesRepository
+import com.rafario.myhome.feature.settings.data.appearanceDataStore
 import com.rafario.myhome.navigation.MyHomeDestination
 import com.rafario.myhome.navigation.MyHomeNavigationViewModel
 import com.rafario.myhome.ui.theme.MyHomeTheme
@@ -37,6 +42,15 @@ class MainActivity : ComponentActivity() {
         val navigationViewModel =
             ViewModelProvider(this)[
                 MyHomeNavigationViewModel::class.java
+            ]
+
+        val preferences = applicationContext.appearanceDataStore
+        val repo = DataStoreAppearancePreferencesRepository(preferences)
+        val factory = AppearanceViewModelFactory(repo)
+
+        val appearanceViewModel =
+            ViewModelProvider(this, factory)[
+                AppearanceViewModel::class.java
             ]
 
         setContent {

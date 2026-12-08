@@ -12,7 +12,7 @@ Android nativo, Clean Architecture + MVVM + UDF y Local First. Organización por
 |---|---|
 | UI y diseño | Compose y Material 3 con el [sistema de diseño de MyHome](design/DESIGN.md). Los HTML se conservan como referencia visual en documentación. |
 | Estado | ViewModel, StateFlow, Coroutines, Flow |
-| DI | Hilt como opción global. F001 usa contratos y fábricas explícitas y aplaza Hilt hasta que el grafo lo justifique. |
+| DI | Inyección manual con contratos y fábricas explícitas hasta cerrar F001. Migración a Hilt con KSP2 aprobada como tarea técnica independiente entre F001 y F002. |
 | Navegación | Navigation 3 aprobado para F001. La versión concreta queda sujeta a validación sobre la línea base. |
 | Persistencia | Room como fuente de verdad local, DataStore para preferencias |
 | Identidad | Credential Manager + Firebase Authentication con Google |
@@ -26,6 +26,12 @@ Android nativo, Clean Architecture + MVVM + UDF y Local First. Organización por
 | CI | GitHub Actions, dentro de cuota gratuita |
 
 Confirmado por usuario: Kotlin, Compose, Google, local+nube, 0 € y fotos solo locales. También confirmados: nombre MyHome, minSdk 29, acceso local sin cuenta inicial, español preparado para traducciones y temas claro/oscuro/sistema con elección de colores propios/dinámicos. El resto son propuestas técnicas que concretar y verificar en PLAN. No se garantiza disponibilidad indefinida de planes gratuitos ni cobertura de APIs.
+
+## Transición de inyección de dependencias
+
+F001 se completa con inyección manual. Tras su cierre y antes de iniciar F002 (Autenticación Google), se incorpora Hilt con KSP2 mediante la [tarea técnica del roadmap](ROADMAP.md#migración-a-hilt-con-ksp2). La migración conserva la inyección por constructor y los contratos existentes.
+
+Mantener el comportamiento de F001, las preferencias ya escritas en el mismo archivo y el DataStore único con ámbito de aplicación. Conservar el alcance de actividad de los ViewModel y la política de navegación de F001, incluida la conservación del destino al recrear la actividad y el regreso a Inicio tras perder el proceso. Verificar la compatibilidad de las versiones de Hilt y KSP2 con Gradle, AGP y Kotlin integrado antes de fijarlas, y ejecutar las regresiones de F001 antes de iniciar F002.
 
 ## Flujo de datos
 

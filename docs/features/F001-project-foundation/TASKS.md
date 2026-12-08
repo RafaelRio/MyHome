@@ -5,7 +5,7 @@
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
 **Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Punto actual:** F001-T05 completada. Revisar el commit de persistencia antes de F001-T06.1.
+**Punto actual:** F001-T06.1 completada. Revisar el commit y diseñar Ajustes antes de implementar F001-T06.2.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -90,12 +90,15 @@ revisa el cambio y actualiza este registro antes de avanzar.
 
 ## F001-T06 — Conectar UDF, Ajustes y recuperación de errores
 
-- **Estado:** Pendiente.
+- **Estado:** En curso.
 - **Objetivo y alcance.** Conectar el repositorio al ViewModel de actividad con fábrica explícita y completar las acciones de Ajustes.
 - **Depende de:** F001-T05.
 - **Trazabilidad:** RF-05 a RF-09 · CA-05 a CA-13.
 - **Pasos pendientes.**
   1. `F001-T06.1` Conectar repositorio y lectura observable mediante fábrica y StateFlow.
+     - `F001-T06.1a` Proveer el DataStore de apariencia con ámbito de aplicación y un nombre de archivo estable. Verificar una única instancia por archivo. **Verificada por revisión y compilación.**
+     - `F001-T06.1b` Crear el ViewModel de apariencia con el repositorio inyectado y exponer los estados de lectura mediante StateFlow. **Verificada por revisión y pruebas instrumentadas.**
+     - `F001-T06.1c` Crear la fábrica explícita e integrar el ViewModel de apariencia con alcance de actividad usando el DataStore de aplicación. **Verificada por revisión y pruebas.**
   2. `F001-T06.2` Presentar controles y estados de Ajustes con recursos en español y semántica.
   3. `F001-T06.3` Conectar las acciones de guardado y el estado pendiente.
   4. `F001-T06.4` Incorporar aviso y reintento de lectura.
@@ -210,6 +213,10 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T05.3 | Reejecución tras corregir la cancelación | DataStoreAppearancePreferencesRepositoryTest | Verificada por el agente | El catch propaga CancellationException y emite Result.failure para otros fallos. testDebugUnitTest filtrado a la clase terminó con BUILD SUCCESSFUL. El XML confirma 7 pruebas, 0 fallos, 0 errores y 0 omitidas. Persistencia real pendiente. |
 | F001-T05.4 | Escrituras por campo, fallos y cancelaciones | DataStoreAppearancePreferencesRepository y DataStoreAppearancePreferencesWriteTest | Verificada por el agente | updateKey modifica una sola clave dentro de edit y confirma éxito al terminar. Cuatro pruebas con un DataStore de prueba verificaron ambas escrituras, conservación de las demás claves, fallo de confirmación y propagación de cancelación para ambas operaciones. assembleDebug y testDebugUnitTest finalizaron con BUILD SUCCESSFUL. Los XML registraron 14 pruebas sin fallos, errores ni omisiones. La validación en archivo real queda en F001-T05.5. |
 | F001-T05.5 | Persistencia de ambas preferencias con DataStore real | JVM, archivo temporal appearance.preferences_pb | Verificada por el agente | DataStore nuevo leyó System y Own. Tras escribir Dark y Dynamic, la prueba canceló y esperó el cierre del ámbito de la primera instancia y reabrió el mismo archivo con un ámbito nuevo. Ambas preferencias se recuperaron. assembleDebug y testDebugUnitTest terminaron con BUILD SUCCESSFUL, 15 pruebas sin fallos, errores ni omisiones. Aviso de sun.misc.Unsafe en protobuf de DataStore. Validación de CA-09 y CA-12 en la app integrada pendiente. |
+| F001-T05 | Commit de persistencia | `31da210` · `feat: persist appearance preferences with DataStore` | Verificado por el agente | Incluye el modelo, contrato y repositorio, declaraciones Gradle, cuatro clases de pruebas y documentación. El árbol estaba limpio antes de registrar la evidencia. |
+| F001-T06.1a | Proveedor de DataStore de apariencia | AppearanceDataStore.kt y delegado de Preferences DataStore 1.2.1 | Verificada por el agente | Única declaración de nivel superior para appearance_preferences en producción. El delegado usa applicationContext y cachea una instancia por delegado y proceso. assembleDebug terminó con BUILD SUCCESSFUL en 231 ms, 36 tareas al día. La conexión a la actividad queda pendiente. |
+| F001-T06.1b | Estados de lectura y cancelación del ViewModel | AppearanceViewModelTest en Pixel_10 (AVD), Android 17 | Verificada por el agente | Cinco pruebas instrumentadas con repositorio controlado cubren Loading, lectura válida, actualización de preferencias, identidad del error y cancelación al limpiar ViewModelStore sin pasar a Error. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest terminaron con BUILD SUCCESSFUL: 15 unitarias y 9 instrumentadas sin fallos, errores ni omisiones. La conexión de producción y la validación de CA siguen pendientes. |
+| F001-T06.1c | Fábrica explícita y alcance de actividad | MainActivity, AppearanceViewModelFactory y Pixel_10 (AVD), Android 17 | Verificada por el agente | MainActivity obtiene DataStore con applicationContext y crea el ViewModel con ViewModelProvider y propietario de actividad. Una prueba unitaria verifica rechazo de clases no admitidas. La suite de estado usa la fábrica real con repositorio controlado. AppearanceActivityScopeTest confirma que la actividad ya tiene el ViewModel y que conserva la misma instancia al recrearse. assembleDebug, assembleDebugAndroidTest, testDebugUnitTest y connectedDebugAndroidTest correctas: 16 unitarias y 10 instrumentadas sin fallos, errores ni omisiones. La interfaz y las validaciones de apariencia integradas quedan pendientes. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
