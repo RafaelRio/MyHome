@@ -40,6 +40,7 @@
     <string name="settings_appearance_description">Personaliza la apariencia de MyHome</string>
     <string name="settings_appearance_title">Apariencia</string>
     <string name="accessibility_back_to_home_content_description">Volver al inicio</string>
+    <string name="settings_theme_title">Tema de la aplicación</string>
 
 
 </resources>
