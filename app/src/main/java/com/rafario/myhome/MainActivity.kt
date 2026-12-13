@@ -27,6 +27,7 @@ import com.rafario.myhome.feature.home.HomeScreen
 import com.rafario.myhome.feature.settings.AppearancePreferencesRepository
 import com.rafario.myhome.feature.settings.AppearanceViewModel
 import com.rafario.myhome.feature.settings.AppearanceViewModelFactory
+import com.rafario.myhome.feature.settings.SettingsScreen
 import com.rafario.myhome.feature.settings.data.DataStoreAppearancePreferencesRepository
 import com.rafario.myhome.feature.settings.data.appearanceDataStore
 import com.rafario.myhome.navigation.MyHomeDestination
@@ -72,29 +73,10 @@ class MainActivity : ComponentActivity() {
                         }
 
                         entry<MyHomeDestination.Settings> {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .safeDrawingPadding(),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.common_settings),
-                                    style = MaterialTheme.typography.headlineLarge,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-
-                                Spacer(modifier = Modifier.height(16.dp))
-
-                                Button(
-                                    onClick = navigationViewModel::goBack
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.common_back_action)
-                                    )
-                                }
-                            }
+                            SettingsScreen(
+                                modifier = Modifier.fillMaxSize(),
+                                onBack = navigationViewModel::goBack
+                            )
                         }
                     }
                 )

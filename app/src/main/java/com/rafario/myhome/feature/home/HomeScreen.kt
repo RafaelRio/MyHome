@@ -364,30 +364,46 @@ private fun HomeHeader(
     adaptiveLayout: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.padding(horizontal = 16.dp)) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+    ) {
         if (adaptiveLayout) {
-            // En tamaños grandes, Ajustes dispone de su propia línea.
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                HomeBrand()
-                HomeSettingsButton(onOpenSettings = onOpenSettings)
+                HomeBrand(
+                    modifier = Modifier.heightIn(min = 48.dp)
+                )
+
+                HomeSettingsButton(
+                    onOpenSettings = onOpenSettings
+                )
             }
         } else {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                HomeBrand(modifier = Modifier.weight(1f))
-                HomeSettingsButton(onOpenSettings = onOpenSettings)
+                HomeBrand(
+                    modifier = Modifier.weight(1f)
+                )
+
+                HomeSettingsButton(
+                    onOpenSettings = onOpenSettings
+                )
             }
         }
 
         Text(
             text = stringResource(R.string.home_title),
             style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .padding(top = 16.dp)
                 .semantics { heading() }

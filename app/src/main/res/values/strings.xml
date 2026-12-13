@@ -35,6 +35,11 @@
 
     <!-- Accessibility -->
     <string name="accessibility_main_navigation">Navegación principal</string>
+    
+    <!-- Settings -->
+    <string name="settings_appearance_description">Personaliza la apariencia de MyHome</string>
+    <string name="settings_appearance_title">Apariencia</string>
+    <string name="accessibility_back_to_home_content_description">Volver al inicio</string>
 
 
 </resources>

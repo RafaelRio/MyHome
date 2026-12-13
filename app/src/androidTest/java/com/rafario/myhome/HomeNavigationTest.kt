@@ -3,16 +3,22 @@ package com.rafario.myhome
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
+import androidx.compose.ui.test.assertTouchWidthIsEqualTo
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -55,8 +61,12 @@ class HomeNavigationTest {
     fun settingsReturnsHomeWithVisibleBackButton() {
         openSettings()
 
-        val back = composeRule.activity.getString(R.string.common_back_action)
-        composeRule.onNodeWithText(back).assertIsDisplayed().performClick()
+        backToHomeButton()
+            .assertIsDisplayed()
+            .assertHasClickAction()
+            .assertTouchWidthIsEqualTo(48.dp)
+            .assertTouchHeightIsEqualTo(48.dp)
+            .performClick()
 
         assertHomeIsDisplayed()
     }
@@ -76,26 +86,35 @@ class HomeNavigationTest {
 
         composeRule.activityRule.scenario.recreate()
 
-        val back = composeRule.activity.getString(R.string.common_back_action)
-        composeRule.onNodeWithText(back).assertIsDisplayed()
-        val settings = composeRule.activity.getString(R.string.common_settings)
-        composeRule.onNodeWithText(settings).assertIsDisplayed()
+        assertSettingsIsDisplayed()
     }
 
     private fun openSettings() {
         val settings = composeRule.activity.getString(R.string.common_settings)
         composeRule.onNodeWithText(settings).assertIsDisplayed().performClick()
 
-        val back = composeRule.activity.getString(R.string.common_back_action)
-        composeRule.onNodeWithText(back).assertIsDisplayed()
-        composeRule.onNodeWithText(settings).assertIsDisplayed()
+        assertSettingsIsDisplayed()
     }
 
     private fun assertHomeIsDisplayed() {
         val homeWelcome = composeRule.activity.getString(R.string.home_welcome_title)
         composeRule.onNodeWithText(homeWelcome).assertIsDisplayed()
 
-        val back = composeRule.activity.getString(R.string.common_back_action)
-        composeRule.onNodeWithText(back).assertDoesNotExist()
+        backToHomeButton().assertDoesNotExist()
     }
+
+    private fun assertSettingsIsDisplayed() {
+        val settings = composeRule.activity.getString(R.string.common_settings)
+        val appearance = composeRule.activity.getString(R.string.settings_appearance_title)
+        val description = composeRule.activity.getString(R.string.settings_appearance_description)
+
+        composeRule.onNode(hasText(settings) and isHeading()).assertIsDisplayed()
+        composeRule.onNode(hasText(appearance) and isHeading()).assertIsDisplayed()
+        composeRule.onNodeWithText(description).assertIsDisplayed()
+        backToHomeButton().assertIsDisplayed()
+    }
+
+    private fun backToHomeButton() = composeRule.onNodeWithContentDescription(
+        composeRule.activity.getString(R.string.accessibility_back_to_home_content_description),
+    )
 }

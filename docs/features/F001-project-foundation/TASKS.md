@@ -5,7 +5,7 @@
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
 **Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Punto actual:** Diseño de Ajustes aprobado. Revisar el commit de diseño antes de iniciar F001-T06.2a.
+**Punto actual:** F001-T06.2a verificada. Revisar el commit antes de iniciar F001-T06.2b.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -100,7 +100,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
      - `F001-T06.1b` Crear el ViewModel de apariencia con el repositorio inyectado y exponer los estados de lectura mediante StateFlow. **Verificada por revisión y pruebas instrumentadas.**
      - `F001-T06.1c` Crear la fábrica explícita e integrar el ViewModel de apariencia con alcance de actividad usando el DataStore de aplicación. **Verificada por revisión y pruebas.**
   2. `F001-T06.2` Presentar controles y estados de Ajustes con recursos en español y semántica.
-     - `F001-T06.2a` Construir la estructura de Ajustes con encabezado, Volver, sección Apariencia, desplazamiento e insets. Comprobar el contenedor en claro y oscuro.
+     - `F001-T06.2a` Construir la estructura de Ajustes con encabezado, Volver, sección Apariencia, desplazamiento e insets. Comprobar el contenedor en claro y oscuro. **Verificada por revisión, pruebas instrumentadas y previews declaradas.**
      - `F001-T06.2b` Componer la tarjeta de grupo y la fila reutilizable para las opciones de Tema. Verificar roles, selección única y semántica con estado de muestra controlado.
      - `F001-T06.2c` Reutilizar esos componentes para Fuente de color. Añadir la muestra fija de MyHome y la fila dinámica no disponible. Verificar contraste, distinción entre preferencia guardada y paleta efectiva y ausencia de acción en la opción incompatible.
      - `F001-T06.2d` Componer los estados visuales de carga, guardado y fallo con progreso, esqueletos y aviso reutilizable. Comprobar presentación con estados controlados. La ejecución de guardado y reintentos corresponde a F001-T06.3 a T06.5.
@@ -225,6 +225,10 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T06.1 | Commit de ensamblaje de apariencia | `49ef261` · `feat: wire appearance preferences into MainActivity` | Verificado por el agente | HEAD al iniciar la revisión de diseño. |
 | F001-T06.2 | Aprobación visual y exportación | Siete variantes de Ajustes en Stitch y proyecto MyHome en Figma | Aportada por el usuario | El usuario confirmó revisión visual, aprobación y exportación de las siete variantes. |
 | F001-T06.2 | Revisión estática de los HTML | `docs/design/references/F001/settings-*.html` | Verificada por el agente | Los siete archivos existen y comparten exactamente la configuración de tokens de Inicio. Se cotejaron estructura, roles claros y oscuros, carga, guardado, avisos y opción incompatible con el brief, SPEC y PLAN. DESIGN.md aclara la muestra de marca, el fallback sin sobrescribir preferencias y la aplicación de roles desde el estado nativo. Accesibilidad, persistencia e interacciones de Ajustes en Compose pendientes. |
+| F001-T06.2 | Commit de diseño de Ajustes | `725c622` · `docs: approve MyHome settings design` | Verificado por el agente | Incluye los siete HTML, el brief, DESIGN.md y documentación de seguimiento. El árbol de trabajo estaba limpio antes de registrar la evidencia. |
+| F001-T06.2a | Estructura de Ajustes y alineación con Inicio | SettingsScreen, MainActivity, HomeHeader y recursos | Revisada por el agente | Pantalla conectada anticipadamente al destino con el mismo goBack del sistema. Desplazamiento vertical, safeDrawingPadding aplicado una vez, encabezados semánticos y textos de recursos. Se documentaron la flecha Rounded arrow_back_ios_new, cápsula de 40 dp con área táctil de 48 dp, alineación, retirada del padding superior adicional y separación de 16 dp. |
+| F001-T06.2a | Compilación y regresión de navegación y semántica | Pixel_10 (AVD), Android 17 | Verificada por el agente | assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en una ejecución. XML: 16 unitarias y 10 instrumentadas, sin fallos, errores ni omisiones. HomeNavigationTest comprueba Inicio y destinos futuros, Ajustes y Apariencia como encabezados, descripción, botón de vuelta accesible con acción y área táctil de 48 × 48 dp, retorno por ambos caminos y recreación. CA-04 cubierto en esta revisión. |
+| F001-T06.2a | Previews de la estructura | Tema claro, oscuro y ventana estrecha con fontScale 2f | Aportada por el usuario | El usuario confirmó que las tres vistas se muestran correctamente. Pendientes: TalkBack, texto ampliado e insets en dispositivo con gestos y tres botones, comparación visual de cabeceras en dispositivo, arranque en API 29 y regresión final. CA-10 y CA-11 siguen pendientes para la pantalla completa. Reaplicar al completar la sección el margen local de 4 dp de Apariencia y el espacio inferior de 32 dp de DESIGN.md. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
