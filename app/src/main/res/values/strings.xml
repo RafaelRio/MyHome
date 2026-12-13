@@ -35,12 +35,16 @@
 
     <!-- Accessibility -->
     <string name="accessibility_main_navigation">Navegación principal</string>
-    
+
     <!-- Settings -->
     <string name="settings_appearance_description">Personaliza la apariencia de MyHome</string>
     <string name="settings_appearance_title">Apariencia</string>
     <string name="accessibility_back_to_home_content_description">Volver al inicio</string>
     <string name="settings_theme_title">Tema de la aplicación</string>
-
-
+    <string name="settings_theme_system_label">Automático</string>
+    <string name="settings_theme_system_description">Sigue el tema del dispositivo.</string>
+    <string name="settings_theme_light_label">Claro</string>
+    <string name="settings_theme_light_description">Utiliza siempre el tema claro.</string>
+    <string name="settings_theme_dark_label">Oscuro</string>
+    <string name="settings_theme_dark_description">Utiliza siempre el tema oscuro.</string>
 </resources>

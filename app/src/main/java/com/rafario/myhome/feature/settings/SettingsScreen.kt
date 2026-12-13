@@ -2,6 +2,7 @@ package com.rafario.myhome.feature.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +20,10 @@ import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -32,6 +37,11 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
     onBack: () -> Unit
 ) {
+    var selectedThemeMode by rememberSaveable {
+        mutableStateOf(ThemeMode.System)
+    }
+
+    val darkTheme = isSystemInDarkTheme()
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -40,7 +50,13 @@ fun SettingsScreen(
             .verticalScroll(rememberScrollState())
     ) {
         SettingsHeader(onBack = onBack)
-        SettingsAppearanceSection()
+        SettingsAppearanceSection(
+            selectedThemeMode = selectedThemeMode,
+            darkTheme = darkTheme,
+            onThemeModeSelected = {
+                selectedThemeMode = it
+            }
+        )
     }
 }
 
@@ -108,19 +124,30 @@ private fun SettingsHeader(
 }
 
 @Composable
-private fun SettingsAppearanceSection(modifier: Modifier = Modifier) {
+private fun SettingsAppearanceSection(
+    modifier: Modifier = Modifier,
+    selectedThemeMode: ThemeMode,
+    darkTheme: Boolean,
+    onThemeModeSelected: (ThemeMode) -> Unit
+) {
     Column(
         modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .padding(top = 16.dp),
+            .padding(top = 16.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
             text = stringResource(R.string.settings_appearance_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.semantics { heading() }
+            modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() }
+        )
+
+        ThemePreferenceGroup(
+            selectedThemeMode = selectedThemeMode,
+            darkTheme = darkTheme,
+            onThemeModeSelected = onThemeModeSelected
         )
     }
 }
