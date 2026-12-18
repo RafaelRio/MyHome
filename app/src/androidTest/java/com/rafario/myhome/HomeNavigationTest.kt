@@ -1,5 +1,6 @@
 package com.rafario.myhome
 
+import android.os.Build
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.assertTouchWidthIsEqualTo
@@ -99,7 +101,7 @@ class HomeNavigationTest {
     }
 
     @Test
-    fun temporaryThemeSelectionSurvivesRecreationWithoutChangingStoredPreferences() {
+    fun temporaryAppearanceSelectionsStayIndependentAcrossRecreationWithoutChangingStoredPreferences() {
         val dataStore = composeRule.activity.applicationContext.appearanceDataStore
         val initialPreferences = runBlocking { withTimeout(5_000) { dataStore.data.first() } }
         openSettings()
@@ -107,24 +109,50 @@ class HomeNavigationTest {
         val radioRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
         val automatic = composeRule.activity.getString(R.string.settings_theme_system_label)
         val dark = composeRule.activity.getString(R.string.settings_theme_dark_label)
+        val own = composeRule.activity.getString(R.string.settings_color_source_own_label)
+        val dynamic = composeRule.activity.getString(R.string.settings_color_source_dynamic_label)
         val darkRow = composeRule.onNode(radioRole and hasText(dark))
+        val ownRow = composeRule.onNode(radioRole and hasText(own))
+        val dynamicRow = composeRule.onNode(radioRole and hasText(dynamic))
 
-        composeRule.onAllNodes(radioRole).assertCountEquals(3)
+        composeRule.onAllNodes(radioRole).assertCountEquals(5)
         composeRule.onNode(radioRole and hasText(automatic)).assertIsSelected()
+        ownRow.assertIsSelected()
         darkRow.performScrollTo().assertIsDisplayed().performClick()
         darkRow.assertIsSelected()
-        composeRule.onAllNodes(radioRole and isSelected()).assertCountEquals(1)
+        ownRow.assertIsSelected()
+
+        dynamicRow.performScrollTo().assertIsDisplayed()
+        val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        val expectedSource = if (dynamicAvailable) {
+            dynamicRow.assertHasClickAction().performClick()
+            ownRow.assertIsNotSelected()
+            dynamicRow
+        } else {
+            val reason = composeRule.activity.getString(
+                R.string.settings_color_source_dynamic_unavailable_description
+            )
+            dynamicRow.assertIsNotEnabled().assertHasNoClickAction()
+                .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, reason))
+            composeRule.onNodeWithText(reason).performScrollTo().assertIsDisplayed()
+            ownRow
+        }
+        expectedSource.assertIsSelected()
+        darkRow.assertIsSelected()
+        composeRule.onAllNodes(radioRole and isSelected()).assertCountEquals(2)
 
         composeRule.activityRule.scenario.recreate()
 
         darkRow.assertIsSelected()
-        composeRule.onAllNodes(radioRole and isSelected()).assertCountEquals(1)
+        expectedSource.assertIsSelected()
+        composeRule.onAllNodes(radioRole and isSelected()).assertCountEquals(2)
         assertEquals(initialPreferences, runBlocking { withTimeout(5_000) { dataStore.data.first() } })
 
         backToHomeButton().performScrollTo().performClick()
         assertHomeIsDisplayed()
         openSettings()
         composeRule.onNode(radioRole and hasText(automatic)).assertIsSelected()
+        ownRow.assertIsSelected()
     }
 
     private fun openSettings() {

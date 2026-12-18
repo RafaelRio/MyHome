@@ -1,5 +1,6 @@
 package com.rafario.myhome.feature.settings
 
+import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -40,6 +41,8 @@ fun SettingsScreen(
     var selectedThemeMode by rememberSaveable {
         mutableStateOf(ThemeMode.System)
     }
+    var selectedColorSource by rememberSaveable { mutableStateOf(ColorSource.Own) }
+    val dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     val darkTheme = isSystemInDarkTheme()
     Column(
@@ -55,6 +58,11 @@ fun SettingsScreen(
             darkTheme = darkTheme,
             onThemeModeSelected = {
                 selectedThemeMode = it
+            },
+            selectedColorSource = selectedColorSource,
+            dynamicColorAvailable = dynamicColorAvailable,
+            onColorSourceSelected = {
+                selectedColorSource = it
             }
         )
     }
@@ -128,7 +136,10 @@ private fun SettingsAppearanceSection(
     modifier: Modifier = Modifier,
     selectedThemeMode: ThemeMode,
     darkTheme: Boolean,
-    onThemeModeSelected: (ThemeMode) -> Unit
+    onThemeModeSelected: (ThemeMode) -> Unit,
+    selectedColorSource: ColorSource,
+    dynamicColorAvailable: Boolean,
+    onColorSourceSelected: (ColorSource) -> Unit
 ) {
     Column(
         modifier
@@ -148,6 +159,13 @@ private fun SettingsAppearanceSection(
             selectedThemeMode = selectedThemeMode,
             darkTheme = darkTheme,
             onThemeModeSelected = onThemeModeSelected
+        )
+
+        ColorSourcePreferenceGroup(
+            selectedColorSource = selectedColorSource,
+            dynamicColorAvailable = dynamicColorAvailable,
+            onColorSourceSelected = onColorSourceSelected,
+            darkTheme = darkTheme
         )
     }
 }

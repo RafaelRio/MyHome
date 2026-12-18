@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -22,13 +23,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.rafario.myhome.R
 import com.rafario.myhome.ui.theme.MyHomeShapes
+import com.rafario.myhome.ui.theme.MyHomeTheme
 
 @Composable
 fun PreferenceOptionRow(
@@ -39,7 +44,8 @@ fun PreferenceOptionRow(
     unselectedContainerColor: Color,
     modifier: Modifier = Modifier,
     description: String? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    titleAccessory: (@Composable () -> Unit)? = null
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val colors = when {
@@ -115,11 +121,33 @@ fun PreferenceOptionRow(
         }
 
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.titleColor
-            )
+            if (titleAccessory == null) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.titleColor
+                )
+            } else {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colors.titleColor,
+                        modifier = Modifier.align(Alignment.CenterVertically)
+                    )
+
+                    Box(
+                        modifier = Modifier.align(Alignment.CenterVertically)
+                    ) {
+                        titleAccessory()
+                    }
+                }
+            }
+
             description?.let {
                 Text(
                     text = it,
@@ -143,6 +171,24 @@ fun PreferenceOptionRow(
     }
 }
 
+@Preview(name = "Ancho normal", widthDp = 360, showBackground = true)
+@Preview(name = "Texto ampliado", widthDp = 240, fontScale = 2f, showBackground = true)
+@Composable
+private fun PreferenceOptionRowAccessoryPreview() {
+    MyHomeTheme(darkTheme = true, dynamicColor = true) {
+        PreferenceOptionRow(
+            title = "Colores propios",
+            description = "Utiliza la paleta original de MyHome.",
+            icon = painterResource(R.drawable.ic_light_mode),
+            selected = true,
+            onClick = {},
+            unselectedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            titleAccessory = {
+                OwnColorPaletteSwatch(darkTheme = true)
+            }
+        )
+    }
+}
 private data class PreferenceOptionColors(
     val containerColor: Color,
     val borderColor: Color,

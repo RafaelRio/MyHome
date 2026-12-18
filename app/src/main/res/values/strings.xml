@@ -47,4 +47,11 @@
     <string name="settings_theme_light_description">Utiliza siempre el tema claro.</string>
     <string name="settings_theme_dark_label">Oscuro</string>
     <string name="settings_theme_dark_description">Utiliza siempre el tema oscuro.</string>
+    <string name="settings_color_source_title">Fuente de color</string>
+    <string name="settings_color_source_own_label">Colores propios</string>
+    <string name="settings_color_source_own_description">Utiliza los colores originales de MyHome.</string>
+    <string name="settings_color_source_dynamic_label">Colores dinámicos</string>
+    <string name="settings_color_source_dynamic_description">Adapta los colores a los de tu dispositivo.</string>
+    <string name="settings_color_source_dynamic_unavailable_description">Los colores dinámicos requieren Android 12 o posterior y un dispositivo compatible.</string>
+    <string name="settings_color_source_dynamic_saved_message">La preferencia de colores dinámicos sigue guardada. En este dispositivo se aplican los colores propios de MyHome.</string>
 </resources>
