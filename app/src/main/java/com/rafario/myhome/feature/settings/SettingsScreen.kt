@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -63,7 +65,10 @@ fun SettingsScreen(
             dynamicColorAvailable = dynamicColorAvailable,
             onColorSourceSelected = {
                 selectedColorSource = it
-            }
+            },
+            state = AppearancePresentationState.Normal,
+            onRetryRead = {},
+            onRetryWrite = {}
         )
     }
 }
@@ -139,8 +144,21 @@ private fun SettingsAppearanceSection(
     onThemeModeSelected: (ThemeMode) -> Unit,
     selectedColorSource: ColorSource,
     dynamicColorAvailable: Boolean,
-    onColorSourceSelected: (ColorSource) -> Unit
+    onColorSourceSelected: (ColorSource) -> Unit,
+    state: AppearancePresentationState,
+    onRetryRead: () -> Unit,
+    onRetryWrite: () -> Unit
 ) {
+    val progressMessage = when (state) {
+        AppearancePresentationState.Loading ->
+            stringResource(R.string.settings_appearance_loading_message)
+
+        AppearancePresentationState.Saving ->
+            stringResource(R.string.settings_appearance_saving_message)
+
+        else -> null
+    }
+
     Column(
         modifier
             .fillMaxWidth()
@@ -148,24 +166,81 @@ private fun SettingsAppearanceSection(
             .padding(top = 16.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = stringResource(R.string.settings_appearance_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() }
-        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.settings_appearance_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier
+                    .align(Alignment.CenterVertically)
+                    .padding(horizontal = 4.dp)
+                    .semantics { heading() }
+            )
 
-        ThemePreferenceGroup(
-            selectedThemeMode = selectedThemeMode,
-            darkTheme = darkTheme,
-            onThemeModeSelected = onThemeModeSelected
-        )
+            progressMessage?.let { message ->
+                AppearanceProgressIndicator(
+                    message = message,
+                    modifier = Modifier.align(Alignment.CenterVertically)
+                )
+            }
+        }
 
-        ColorSourcePreferenceGroup(
-            selectedColorSource = selectedColorSource,
-            dynamicColorAvailable = dynamicColorAvailable,
-            onColorSourceSelected = onColorSourceSelected,
-            darkTheme = darkTheme
-        )
+        when (state) {
+            AppearancePresentationState.Loading -> {
+                AppearanceLoadingSkeleton(
+                    darkTheme = darkTheme
+                )
+            }
+
+            AppearancePresentationState.ReadError -> {
+                AppearanceErrorCard(
+                    title = stringResource(R.string.settings_appearance_read_error_title),
+                    description = stringResource(R.string.settings_appearance_read_error_description),
+                    retryLabel = stringResource(R.string.settings_appearance_read_retry_action),
+                    variant = AppearanceErrorVariant.Read, onRetry = onRetryRead
+                )
+            }
+
+            AppearancePresentationState.Normal,
+            AppearancePresentationState.Saving,
+            AppearancePresentationState.WriteError -> {
+
+                if (state == AppearancePresentationState.WriteError) {
+                    AppearanceErrorCard(
+                        title = stringResource(R.string.settings_appearance_write_error_title),
+                        description = stringResource(R.string.settings_appearance_write_error_description),
+                        retryLabel = stringResource(R.string.settings_appearance_write_retry_action),
+                        variant = AppearanceErrorVariant.Write, onRetry = onRetryWrite
+                    )
+                }
+
+                ThemePreferenceGroup(
+                    selectedThemeMode = selectedThemeMode,
+                    darkTheme = darkTheme,
+                    onThemeModeSelected = onThemeModeSelected,
+                    enabled = state != AppearancePresentationState.Saving
+                )
+
+                ColorSourcePreferenceGroup(
+                    selectedColorSource = selectedColorSource,
+                    dynamicColorAvailable = dynamicColorAvailable,
+                    onColorSourceSelected = onColorSourceSelected,
+                    darkTheme = darkTheme,
+                    enabled = state != AppearancePresentationState.Saving
+                )
+            }
+        }
     }
+}
+
+private enum class AppearancePresentationState {
+    Loading,
+    Normal,
+    Saving,
+    ReadError,
+    WriteError
 }

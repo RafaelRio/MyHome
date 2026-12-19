@@ -54,4 +54,12 @@
     <string name="settings_color_source_dynamic_description">Adapta los colores a los de tu dispositivo.</string>
     <string name="settings_color_source_dynamic_unavailable_description">Los colores dinámicos requieren Android 12 o posterior y un dispositivo compatible.</string>
     <string name="settings_color_source_dynamic_saved_message">La preferencia de colores dinámicos sigue guardada. En este dispositivo se aplican los colores propios de MyHome.</string>
+    <string name="settings_appearance_loading_message">Cargando preferencias…</string>
+    <string name="settings_appearance_saving_message">Guardando…</string>
+    <string name="settings_appearance_read_error_title">No se han podido cargar las preferencias</string>
+    <string name="settings_appearance_read_error_description">MyHome está utilizando temporalmente la apariencia predeterminada. Vuelve a intentarlo para recuperar tus preferencias.</string>
+    <string name="settings_appearance_read_retry_action">Reintentar lectura</string>
+    <string name="settings_appearance_write_error_title">No se ha podido guardar el cambio</string>
+    <string name="settings_appearance_write_error_description">Se ha mantenido tu apariencia anterior. Puedes volver a intentarlo.</string>
+    <string name="settings_appearance_write_retry_action">Reintentar cambio</string>
 </resources>
