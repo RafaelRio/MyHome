@@ -20,6 +20,7 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -159,6 +160,7 @@ class AppearanceViewModelTest {
 
             repository.writeCancelled.await()
             viewModel.isSaving.first { !it }
+            assertNull(viewModel.writeError.value)
             assertPreferences(initial)
         }
     }
@@ -214,6 +216,158 @@ class AppearanceViewModelTest {
             val state = viewModel.appearanceUiState.first { it is AppearanceUiState.Error }
                 as AppearanceUiState.Error
             assertSame(secondFailure, state.cause)
+        }
+    }
+
+    @Test
+    fun writeFailuresKeepTheOriginalRequestAndCauseUntilAnotherWriteIsAccepted() = runBlocking {
+        withTimeout(5_000) {
+            val confirmed = AppearancePreferences()
+            repository.reads.send(Result.success(confirmed))
+            assertPreferences(confirmed)
+
+            instrumentation.runOnMainSync { viewModel.updateThemeMode(ThemeMode.Dark) }
+            assertEquals(ThemeMode.Dark, repository.writes.receive())
+            val themeFailure = IOException("Theme write failed")
+            repository.writeResults.send(Result.failure(themeFailure))
+            viewModel.isSaving.first { !it }
+            val themeError = checkNotNull(viewModel.writeError.value)
+            assertEquals(AppearanceWriteRequest.ChangeThemeMode(ThemeMode.Dark), themeError.request)
+            assertSame(themeFailure, themeError.cause)
+            assertPreferences(confirmed)
+
+            repository.reads.send(Result.failure(IOException("Read failed")))
+            viewModel.appearanceUiState.first { it is AppearanceUiState.Error }
+            instrumentation.runOnMainSync { viewModel.updateColorSource(ColorSource.Dynamic) }
+            assertSame(themeError, viewModel.writeError.value)
+            assertFalse(viewModel.isSaving.value)
+            assertTrue(repository.writes.tryReceive().isFailure)
+
+            repository.reads.send(Result.success(confirmed))
+            assertPreferences(confirmed)
+            instrumentation.runOnMainSync {
+                viewModel.updateColorSource(ColorSource.Dynamic)
+                assertTrue(viewModel.isSaving.value)
+                assertNull(viewModel.writeError.value)
+                viewModel.updateThemeMode(ThemeMode.Light)
+                assertTrue(viewModel.isSaving.value)
+                assertNull(viewModel.writeError.value)
+            }
+            assertEquals(ColorSource.Dynamic, repository.writes.receive())
+            assertTrue(repository.writes.tryReceive().isFailure)
+            val colorFailure = IOException("Color source write failed")
+            repository.writeResults.send(Result.failure(colorFailure))
+            viewModel.isSaving.first { !it }
+            val colorError = checkNotNull(viewModel.writeError.value)
+            assertEquals(AppearanceWriteRequest.ChangeColorSource(ColorSource.Dynamic), colorError.request)
+            assertSame(colorFailure, colorError.cause)
+            assertPreferences(confirmed)
+
+            instrumentation.runOnMainSync { viewModel.updateThemeMode(ThemeMode.Light) }
+            assertEquals(ThemeMode.Light, repository.writes.receive())
+            assertNull(viewModel.writeError.value)
+            repository.writeResults.send(Result.success(Unit))
+            viewModel.isSaving.first { !it }
+            assertNull(viewModel.writeError.value)
+            assertPreferences(confirmed)
+        }
+    }
+
+    @Test
+    fun cancellationReturnedAsFailureReleasesSavingWithoutPublishingWriteError() = runBlocking {
+        withTimeout(5_000) {
+            val confirmed = AppearancePreferences()
+            repository.reads.send(Result.success(confirmed))
+            assertPreferences(confirmed)
+            instrumentation.runOnMainSync { viewModel.updateColorSource(ColorSource.Dynamic) }
+            assertEquals(ColorSource.Dynamic, repository.writes.receive())
+
+            repository.writeResults.send(Result.failure(CancellationException("Write cancelled")))
+
+            viewModel.isSaving.first { !it }
+            assertNull(viewModel.writeError.value)
+            assertPreferences(confirmed)
+        }
+    }
+
+    @Test
+    fun retryWithoutPendingErrorDoesNotWrite() = runBlocking {
+        repository.reads.send(Result.success(AppearancePreferences()))
+        assertPreferences(AppearancePreferences())
+        instrumentation.runOnMainSync { viewModel.retryWrite() }
+        assertTrue(repository.writes.tryReceive().isFailure)
+        assertFalse(viewModel.isSaving.value)
+        assertNull(viewModel.writeError.value)
+    }
+
+    @Test
+    fun themeRetryPreservesTheRequestOnRepeatedFailureAndWaitsForReadConfirmation() = runBlocking {
+        withTimeout(5_000) {
+            val initial = AppearancePreferences()
+            val request = AppearanceWriteRequest.ChangeThemeMode(ThemeMode.Dark)
+            repository.reads.send(Result.success(initial))
+            assertPreferences(initial)
+            instrumentation.runOnMainSync { viewModel.updateThemeMode(ThemeMode.Dark) }
+            assertEquals(ThemeMode.Dark, repository.writes.receive())
+            repository.writeResults.send(Result.failure(IOException("First write failed")))
+            viewModel.isSaving.first { !it }
+
+            instrumentation.runOnMainSync {
+                viewModel.retryWrite()
+                assertTrue(viewModel.isSaving.value)
+                assertNull(viewModel.writeError.value)
+                viewModel.retryWrite()
+                viewModel.updateColorSource(ColorSource.Dynamic)
+            }
+            assertEquals(ThemeMode.Dark, repository.writes.receive())
+            assertTrue(repository.writes.tryReceive().isFailure)
+            val retryFailure = IOException("Retry failed")
+            repository.writeResults.send(Result.failure(retryFailure))
+            viewModel.isSaving.first { !it }
+            val error = checkNotNull(viewModel.writeError.value)
+            assertEquals(request, error.request)
+            assertSame(retryFailure, error.cause)
+            assertPreferences(initial)
+
+            instrumentation.runOnMainSync { viewModel.retryWrite() }
+            assertEquals(ThemeMode.Dark, repository.writes.receive())
+            repository.writeResults.send(Result.success(Unit))
+            viewModel.isSaving.first { !it }
+            assertNull(viewModel.writeError.value)
+            assertEquals(AppearanceUiState.Success(initial), viewModel.appearanceUiState.value)
+            val confirmed = initial.copy(themeMode = ThemeMode.Dark)
+            repository.reads.send(Result.success(confirmed))
+            assertPreferences(confirmed)
+        }
+    }
+
+    @Test
+    fun colorSourceRetryRejectedDuringReadErrorKeepsThePendingChange() = runBlocking {
+        withTimeout(5_000) {
+            val initial = AppearancePreferences()
+            repository.reads.send(Result.success(initial))
+            assertPreferences(initial)
+            instrumentation.runOnMainSync { viewModel.updateColorSource(ColorSource.Dynamic) }
+            assertEquals(ColorSource.Dynamic, repository.writes.receive())
+            repository.writeResults.send(Result.failure(IOException("Color write failed")))
+            viewModel.isSaving.first { !it }
+            val error = checkNotNull(viewModel.writeError.value)
+
+            repository.reads.send(Result.failure(IOException("Read failed")))
+            viewModel.appearanceUiState.first { it is AppearanceUiState.Error }
+            instrumentation.runOnMainSync { viewModel.retryWrite() }
+            assertSame(error, viewModel.writeError.value)
+            assertTrue(repository.writes.tryReceive().isFailure)
+            assertFalse(viewModel.isSaving.value)
+
+            repository.reads.send(Result.success(initial))
+            assertPreferences(initial)
+            instrumentation.runOnMainSync { viewModel.retryWrite() }
+            assertEquals(ColorSource.Dynamic, repository.writes.receive())
+            repository.writeResults.send(Result.success(Unit))
+            viewModel.isSaving.first { !it }
+            assertNull(viewModel.writeError.value)
+            assertEquals(AppearanceUiState.Success(initial), viewModel.appearanceUiState.value)
         }
     }
 

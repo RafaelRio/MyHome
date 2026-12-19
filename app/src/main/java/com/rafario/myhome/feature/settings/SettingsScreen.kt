@@ -39,7 +39,9 @@ fun SettingsScreen(
     isSaving: Boolean,
     onThemeModeSelected: (ThemeMode) -> Unit,
     onColorSourceSelected: (ColorSource) -> Unit,
-    onRetryRead: () -> Unit
+    onRetryRead: () -> Unit,
+    hasWriteError: Boolean,
+    onRetryWrite: () -> Unit
 ) {
     val appearancePreferences =
         if (appearanceUiState is AppearanceUiState.Success) {
@@ -51,10 +53,15 @@ fun SettingsScreen(
     val dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val presentationState = when (appearanceUiState) {
         is AppearanceUiState.Error -> AppearancePresentationState.ReadError
+
         AppearanceUiState.Loading -> AppearancePresentationState.Loading
+
         is AppearanceUiState.Success -> {
-            if (isSaving) AppearancePresentationState.Saving
-            else AppearancePresentationState.Normal
+            when {
+                isSaving -> AppearancePresentationState.Saving
+                hasWriteError -> AppearancePresentationState.WriteError
+                else -> AppearancePresentationState.Normal
+            }
         }
     }
 
@@ -80,7 +87,7 @@ fun SettingsScreen(
             },
             state = presentationState,
             onRetryRead = onRetryRead,
-            onRetryWrite = {}
+            onRetryWrite = onRetryWrite
         )
     }
 }

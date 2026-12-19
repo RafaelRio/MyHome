@@ -7,6 +7,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 class AppearanceViewModel(
     private val repository: AppearancePreferencesRepository
@@ -18,6 +19,9 @@ class AppearanceViewModel(
     private val _isSaving = MutableStateFlow(false)
     val isSaving = _isSaving.asStateFlow()
 
+    private val _writeError = MutableStateFlow<AppearanceWriteError?>(null)
+    val writeError = _writeError.asStateFlow()
+
     private var readJob: Job? = null
 
     init {
@@ -27,14 +31,30 @@ class AppearanceViewModel(
     }
 
     private fun savePreference(
-        operation: suspend () -> Result<Unit>
+        request: AppearanceWriteRequest
     ) {
         if (_appearanceUiState.value !is AppearanceUiState.Success) return
         if (!_isSaving.compareAndSet(expect = false, update = true)) return
 
+        _writeError.value = null
+
         viewModelScope.launch {
             try {
-                operation()
+                val result = when (request) {
+                    is AppearanceWriteRequest.ChangeThemeMode ->
+                        repository.updateThemeMode(request.themeMode)
+
+                    is AppearanceWriteRequest.ChangeColorSource ->
+                        repository.updateColorSource(request.colorSource)
+                }
+                result.onFailure { throwable ->
+                    if (throwable is CancellationException) throw throwable
+
+                    _writeError.value = AppearanceWriteError(
+                        request = request,
+                        cause = throwable
+                    )
+                }
             } finally {
                 _isSaving.value = false
             }
@@ -42,25 +62,23 @@ class AppearanceViewModel(
     }
 
     fun updateThemeMode(themeMode: ThemeMode) {
-        savePreference {
-            repository.updateThemeMode(themeMode)
-        }
+        savePreference(
+            AppearanceWriteRequest.ChangeThemeMode(themeMode)
+        )
     }
 
     fun updateColorSource(colorSource: ColorSource) {
-        savePreference {
-            repository.updateColorSource(colorSource)
-        }
+        savePreference(
+            AppearanceWriteRequest.ChangeColorSource(colorSource)
+        )
     }
 
     private suspend fun observePreferences() {
         repository.observeAppearancePreferences().collect {
             it.onSuccess { preferences ->
-                _appearanceUiState.value =
-                    AppearanceUiState.Success(preferences)
+                _appearanceUiState.value = AppearanceUiState.Success(preferences)
             }.onFailure { throwable ->
-                _appearanceUiState.value =
-                    AppearanceUiState.Error(throwable)
+                _appearanceUiState.value = AppearanceUiState.Error(throwable)
             }
         }
     }
@@ -75,4 +93,19 @@ class AppearanceViewModel(
             observePreferences()
         }
     }
+
+    fun retryWrite() {
+        val request = _writeError.value?.request ?: return
+
+        savePreference(request)
+    }
 }
+
+sealed interface AppearanceWriteRequest {
+    data class ChangeThemeMode(val themeMode: ThemeMode) : AppearanceWriteRequest
+    data class ChangeColorSource(val colorSource: ColorSource) : AppearanceWriteRequest
+}
+
+data class AppearanceWriteError(
+    val request: AppearanceWriteRequest, val cause: Throwable
+)

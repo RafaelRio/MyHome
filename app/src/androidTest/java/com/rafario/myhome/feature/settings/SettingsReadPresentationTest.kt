@@ -46,16 +46,20 @@ class SettingsReadPresentationTest {
     @Test
     fun readStatesShowTheExpectedContentAndKeepBackAvailable() {
         val state = mutableStateOf<AppearanceUiState>(AppearanceUiState.Loading)
+        val isSaving = mutableStateOf(true)
+        val hasWriteError = mutableStateOf(true)
         var backActions = 0
         composeRule.setContent {
             MyHomeTheme {
                 SettingsScreen(
                     appearanceUiState = state.value,
                     onBack = { backActions++ },
-                    isSaving = false,
+                    isSaving = isSaving.value,
                     onThemeModeSelected = {},
                     onColorSourceSelected = {},
-                    onRetryRead = {}
+                    onRetryRead = {},
+                    hasWriteError = hasWriteError.value,
+                    onRetryWrite = {}
                 )
             }
         }
@@ -68,6 +72,10 @@ class SettingsReadPresentationTest {
         )
 
         loadingText.assertIsDisplayed()
+        val savingText = composeRule.onNodeWithText(text(R.string.settings_appearance_saving_message))
+        val writeRetry = composeRule.onNodeWithText(text(R.string.settings_appearance_write_retry_action))
+        savingText.assertDoesNotExist()
+        writeRetry.assertDoesNotExist()
         retry.assertDoesNotExist()
         composeRule.onAllNodes(radioRole).assertCountEquals(0)
         back.performScrollTo().performClick()
@@ -76,6 +84,14 @@ class SettingsReadPresentationTest {
             state.value = AppearanceUiState.Success(AppearancePreferences(themeMode = ThemeMode.Dark))
         }
         loadingText.assertDoesNotExist()
+        savingText.assertIsDisplayed()
+        writeRetry.assertDoesNotExist()
+        composeRule.onAllNodes(radioRole and isNotEnabled()).assertCountEquals(5)
+        composeRule.runOnIdle {
+            isSaving.value = false
+            hasWriteError.value = false
+        }
+        savingText.assertDoesNotExist()
         retry.assertDoesNotExist()
         composeRule.onAllNodes(radioRole).assertCountEquals(5)
         composeRule.onNode(radioRole and hasText(text(R.string.settings_theme_dark_label)))
@@ -86,12 +102,16 @@ class SettingsReadPresentationTest {
 
         composeRule.runOnIdle {
             state.value = AppearanceUiState.Error(IllegalStateException("Test read failure"))
+            isSaving.value = true
+            hasWriteError.value = true
         }
         loadingText.assertDoesNotExist()
         composeRule.onAllNodes(radioRole).assertCountEquals(0)
         composeRule.onNodeWithText(text(R.string.settings_appearance_read_error_title))
             .performScrollTo().assertIsDisplayed()
         retry.performScrollTo().assertIsDisplayed()
+        savingText.assertDoesNotExist()
+        writeRetry.assertDoesNotExist()
         back.performScrollTo().performClick()
         composeRule.runOnIdle { assertEquals(3, backActions) }
     }
@@ -120,6 +140,8 @@ class SettingsReadPresentationTest {
                         onThemeModeSelected = viewModel::updateThemeMode,
                         onColorSourceSelected = viewModel::updateColorSource,
                         onRetryRead = viewModel::retryRead,
+                        hasWriteError = false,
+                        onRetryWrite = {},
                         onBack = { backActions++ }
                     )
                 }
@@ -180,6 +202,8 @@ class SettingsReadPresentationTest {
                         onThemeModeSelected = {},
                         onColorSourceSelected = {},
                         onRetryRead = viewModel::retryRead,
+                        hasWriteError = false,
+                        onRetryWrite = {},
                         onBack = { backActions++ }
                     )
                 }
@@ -230,6 +254,125 @@ class SettingsReadPresentationTest {
         } finally {
             composeRule.runOnUiThread { owner.viewModelStore.clear() }
         }
+    }
+
+    @Test
+    fun writeRetryRestoresConfirmedSelectionAndNewChoiceReplacesFailedRequest() {
+        val repository = ControlledWriteRepository()
+        val owner = object : ViewModelStoreOwner {
+            override val viewModelStore = ViewModelStore()
+        }
+        lateinit var viewModel: AppearanceViewModel
+        composeRule.runOnUiThread {
+            viewModel = ViewModelProvider(owner, AppearanceViewModelFactory(repository))[
+                AppearanceViewModel::class.java
+            ]
+        }
+        try {
+            var backActions = 0
+            composeRule.setContent {
+                val appearance by viewModel.appearanceUiState.collectAsStateWithLifecycle()
+                val isSaving by viewModel.isSaving.collectAsStateWithLifecycle()
+                val error by viewModel.writeError.collectAsStateWithLifecycle()
+                MyHomeTheme {
+                    SettingsScreen(
+                        appearanceUiState = appearance,
+                        isSaving = isSaving,
+                        onThemeModeSelected = viewModel::updateThemeMode,
+                        onColorSourceSelected = viewModel::updateColorSource,
+                        onRetryRead = viewModel::retryRead,
+                        hasWriteError = error != null,
+                        onRetryWrite = viewModel::retryWrite,
+                        onBack = { backActions++ }
+                    )
+                }
+            }
+
+            val radio = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+            val automatic = composeRule.onNode(radio and hasText(text(R.string.settings_theme_system_label)))
+            val dark = composeRule.onNode(radio and hasText(text(R.string.settings_theme_dark_label)))
+            val light = composeRule.onNode(radio and hasText(text(R.string.settings_theme_light_label)))
+            val own = composeRule.onNode(radio and hasText(text(R.string.settings_color_source_own_label)))
+            val retry = composeRule.onNodeWithText(text(R.string.settings_appearance_write_retry_action))
+            val error = composeRule.onNodeWithText(text(R.string.settings_appearance_write_error_title))
+            val saving = composeRule.onNodeWithText(text(R.string.settings_appearance_saving_message))
+            val back = composeRule.onNodeWithContentDescription(
+                text(R.string.accessibility_back_to_home_content_description)
+            )
+            val compatibleOptions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) 5 else 4
+
+            dark.performScrollTo().performClick()
+            for (attempt in 1..3) {
+                saving.performScrollTo().assertIsDisplayed()
+                retry.assertDoesNotExist()
+                composeRule.onAllNodes(radio and isNotEnabled()).assertCountEquals(5)
+                composeRule.onAllNodes(radio and hasClickAction()).assertCountEquals(0)
+                automatic.assertIsSelected()
+                own.assertIsSelected()
+                back.performScrollTo().performClick()
+                composeRule.runOnIdle {
+                    assertEquals(ThemeMode.Dark, repository.requests.tryReceive().getOrThrow())
+                    val result = if (attempt < 3) Result.failure(IllegalStateException("Write failed"))
+                        else Result.success(Unit)
+                    check(repository.results.trySend(result).isSuccess)
+                }
+                if (attempt < 3) {
+                    error.performScrollTo().assertIsDisplayed()
+                    saving.assertDoesNotExist()
+                    automatic.assertIsSelected()
+                    own.assertIsSelected()
+                    composeRule.onAllNodes(radio and hasClickAction()).assertCountEquals(compatibleOptions)
+                    back.performScrollTo().performClick()
+                    retry.performScrollTo().performClick()
+                }
+            }
+            saving.assertDoesNotExist()
+            error.assertDoesNotExist()
+            automatic.assertIsSelected()
+            composeRule.runOnIdle {
+                repository.preferences.value = Result.success(AppearancePreferences(ThemeMode.Dark))
+            }
+            dark.assertIsSelected()
+
+            automatic.performScrollTo().performClick()
+            composeRule.runOnIdle {
+                assertEquals(ThemeMode.System, repository.requests.tryReceive().getOrThrow())
+                check(repository.results.trySend(Result.failure(IllegalStateException("Automatic failed"))).isSuccess)
+            }
+            error.performScrollTo().assertIsDisplayed()
+            light.performScrollTo().performClick()
+            saving.performScrollTo().assertIsDisplayed()
+            composeRule.runOnIdle {
+                assertEquals(ThemeMode.Light, repository.requests.tryReceive().getOrThrow())
+                check(repository.results.trySend(Result.failure(IllegalStateException("Light failed"))).isSuccess)
+            }
+            retry.performScrollTo().performClick()
+            saving.performScrollTo().assertIsDisplayed()
+            composeRule.runOnIdle {
+                assertEquals(ThemeMode.Light, repository.requests.tryReceive().getOrThrow())
+                check(repository.results.trySend(Result.success(Unit)).isSuccess)
+            }
+            back.performScrollTo().performClick()
+            composeRule.runOnIdle { assertEquals(6, backActions) }
+        } finally {
+            composeRule.runOnUiThread { owner.viewModelStore.clear() }
+        }
+    }
+
+    private class ControlledWriteRepository : AppearancePreferencesRepository {
+        val preferences = MutableStateFlow(Result.success(AppearancePreferences()))
+        val requests = Channel<ThemeMode>(Channel.UNLIMITED)
+        val results = Channel<Result<Unit>>(Channel.UNLIMITED)
+
+        override fun observeAppearancePreferences() = preferences
+
+        override suspend fun updateThemeMode(themeMode: ThemeMode): Result<Unit> {
+            requests.send(themeMode)
+            return results.receive()
+        }
+
+        override suspend fun updateColorSource(colorSource: ColorSource): Result<Unit> =
+            error("This test saves theme modes")
     }
 
     private class RetryReadRepository : AppearancePreferencesRepository {
