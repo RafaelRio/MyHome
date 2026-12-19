@@ -38,7 +38,8 @@ fun SettingsScreen(
     appearanceUiState: AppearanceUiState,
     isSaving: Boolean,
     onThemeModeSelected: (ThemeMode) -> Unit,
-    onColorSourceSelected: (ColorSource) -> Unit
+    onColorSourceSelected: (ColorSource) -> Unit,
+    onRetryRead: () -> Unit
 ) {
     val appearancePreferences =
         if (appearanceUiState is AppearanceUiState.Success) {
@@ -78,7 +79,7 @@ fun SettingsScreen(
                 onColorSourceSelected(it)
             },
             state = presentationState,
-            onRetryRead = {},
+            onRetryRead = onRetryRead,
             onRetryWrite = {}
         )
     }

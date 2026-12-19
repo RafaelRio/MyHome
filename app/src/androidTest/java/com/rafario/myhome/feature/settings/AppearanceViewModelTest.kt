@@ -8,12 +8,14 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -161,6 +163,60 @@ class AppearanceViewModelTest {
         }
     }
 
+    @Test
+    fun retryWaitsForPreviousCancellationAndCoalescesRepeatedRequestsBeforeSuccess() = runBlocking {
+        withTimeout(5_000) {
+            assertEquals(1, repository.subscriptions.receive())
+            val finishCleanup = CompletableDeferred<Unit>()
+            repository.finishReadCleanup = finishCleanup
+            try {
+                repository.reads.send(Result.failure(IOException("First read failed")))
+                viewModel.appearanceUiState.first { it is AppearanceUiState.Error }
+
+                instrumentation.runOnMainSync {
+                    viewModel.retryRead()
+                    assertSame(AppearanceUiState.Loading, viewModel.appearanceUiState.value)
+                    viewModel.retryRead()
+                }
+                assertTrue(repository.collectionFinished.await() is CancellationException)
+                assertTrue(repository.subscriptions.tryReceive().isFailure)
+            } finally {
+                finishCleanup.complete(Unit)
+            }
+            assertEquals(2, repository.subscriptions.receive())
+            instrumentation.runOnMainSync { viewModel.retryRead() }
+
+            val confirmed = AppearancePreferences(ThemeMode.Dark, ColorSource.Dynamic)
+            repository.reads.send(Result.success(confirmed))
+            assertPreferences(confirmed)
+            instrumentation.runOnMainSync { viewModel.retryRead() }
+            assertTrue(repository.subscriptions.tryReceive().isFailure)
+        }
+    }
+
+    @Test
+    fun retryExposesTheNewReadFailure() = runBlocking {
+        withTimeout(5_000) {
+            assertEquals(1, repository.subscriptions.receive())
+            instrumentation.runOnMainSync { viewModel.retryRead() }
+            assertTrue(repository.subscriptions.tryReceive().isFailure)
+
+            repository.reads.send(Result.failure(IOException("First read failed")))
+            viewModel.appearanceUiState.first { it is AppearanceUiState.Error }
+            instrumentation.runOnMainSync {
+                viewModel.retryRead()
+                assertSame(AppearanceUiState.Loading, viewModel.appearanceUiState.value)
+            }
+
+            assertEquals(2, repository.subscriptions.receive())
+            val secondFailure = IOException("Retry failed")
+            repository.reads.send(Result.failure(secondFailure))
+            val state = viewModel.appearanceUiState.first { it is AppearanceUiState.Error }
+                as AppearanceUiState.Error
+            assertSame(secondFailure, state.cause)
+        }
+    }
+
     private suspend fun assertPreferences(expected: AppearancePreferences) {
         val state = AppearanceUiState.Success(expected)
         val observed = withTimeout(5_000) {
@@ -174,9 +230,20 @@ class AppearanceViewModelTest {
         val collectionStarted = CompletableDeferred<Unit>()
         val collectionFinished = CompletableDeferred<Throwable?>()
 
+        val subscriptions = Channel<Int>(Channel.UNLIMITED)
+        var finishReadCleanup: CompletableDeferred<Unit>? = null
+        private var subscriptionCount = 0
+
         override fun observeAppearancePreferences() = reads.receiveAsFlow()
-            .onStart { collectionStarted.complete(Unit) }
-            .onCompletion { cause -> collectionFinished.complete(cause) }
+            .onStart {
+                subscriptions.send(++subscriptionCount)
+                collectionStarted.complete(Unit)
+            }
+            .onCompletion { cause ->
+                if (collectionFinished.complete(cause)) {
+                    finishReadCleanup?.let { withContext(NonCancellable) { it.await() } }
+                }
+            }
 
         val writes = Channel<Any>(Channel.UNLIMITED)
         val writeResults = Channel<Result<Unit>>(Channel.UNLIMITED)

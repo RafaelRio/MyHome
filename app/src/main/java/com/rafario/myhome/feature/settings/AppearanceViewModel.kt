@@ -2,6 +2,8 @@ package com.rafario.myhome.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -16,15 +18,11 @@ class AppearanceViewModel(
     private val _isSaving = MutableStateFlow(false)
     val isSaving = _isSaving.asStateFlow()
 
+    private var readJob: Job? = null
+
     init {
-        viewModelScope.launch {
-            repository.observeAppearancePreferences().collect {
-                it.onSuccess { preferences ->
-                    _appearanceUiState.value = AppearanceUiState.Success(preferences)
-                }.onFailure { throwable ->
-                    _appearanceUiState.value = AppearanceUiState.Error(throwable)
-                }
-            }
+        readJob = viewModelScope.launch {
+            observePreferences()
         }
     }
 
@@ -52,6 +50,29 @@ class AppearanceViewModel(
     fun updateColorSource(colorSource: ColorSource) {
         savePreference {
             repository.updateColorSource(colorSource)
+        }
+    }
+
+    private suspend fun observePreferences() {
+        repository.observeAppearancePreferences().collect {
+            it.onSuccess { preferences ->
+                _appearanceUiState.value =
+                    AppearanceUiState.Success(preferences)
+            }.onFailure { throwable ->
+                _appearanceUiState.value =
+                    AppearanceUiState.Error(throwable)
+            }
+        }
+    }
+
+    fun retryRead() {
+        if (_appearanceUiState.value !is AppearanceUiState.Error) return
+        _appearanceUiState.value = AppearanceUiState.Loading
+        val previousJob = readJob
+
+        readJob = viewModelScope.launch {
+            previousJob?.cancelAndJoin()
+            observePreferences()
         }
     }
 }

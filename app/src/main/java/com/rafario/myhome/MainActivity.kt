@@ -60,7 +60,8 @@ class MainActivity : ComponentActivity() {
                                 appearanceUiState = uiState,
                                 isSaving = isSaving,
                                 onThemeModeSelected = appearanceViewModel::updateThemeMode,
-                                onColorSourceSelected = appearanceViewModel::updateColorSource
+                                onColorSourceSelected = appearanceViewModel::updateColorSource,
+                                onRetryRead = appearanceViewModel::retryRead
                             )
                         }
                     })

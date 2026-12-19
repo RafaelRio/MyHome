@@ -13,6 +13,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -28,7 +29,10 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
 import com.rafario.myhome.ui.theme.MyHomeTheme
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.receiveAsFlow
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -50,7 +54,8 @@ class SettingsReadPresentationTest {
                     onBack = { backActions++ },
                     isSaving = false,
                     onThemeModeSelected = {},
-                    onColorSourceSelected = {}
+                    onColorSourceSelected = {},
+                    onRetryRead = {}
                 )
             }
         }
@@ -114,6 +119,7 @@ class SettingsReadPresentationTest {
                         isSaving = isSaving,
                         onThemeModeSelected = viewModel::updateThemeMode,
                         onColorSourceSelected = viewModel::updateColorSource,
+                        onRetryRead = viewModel::retryRead,
                         onBack = { backActions++ }
                     )
                 }
@@ -149,6 +155,96 @@ class SettingsReadPresentationTest {
         } finally {
             composeRule.runOnUiThread { owner.viewModelStore.clear() }
         }
+    }
+
+    @Test
+    fun retryFromSettingsRestartsReadingAndShowsFailureOrConfirmedPreferences() {
+        val repository = RetryReadRepository()
+        val owner = object : ViewModelStoreOwner {
+            override val viewModelStore = ViewModelStore()
+        }
+        lateinit var viewModel: AppearanceViewModel
+        composeRule.runOnUiThread {
+            viewModel = ViewModelProvider(owner, AppearanceViewModelFactory(repository))[
+                AppearanceViewModel::class.java
+            ]
+        }
+        try {
+            var backActions = 0
+            composeRule.setContent {
+                val appearance by viewModel.appearanceUiState.collectAsStateWithLifecycle()
+                MyHomeTheme {
+                    SettingsScreen(
+                        appearanceUiState = appearance,
+                        isSaving = false,
+                        onThemeModeSelected = {},
+                        onColorSourceSelected = {},
+                        onRetryRead = viewModel::retryRead,
+                        onBack = { backActions++ }
+                    )
+                }
+            }
+
+            val radioRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+            val error = composeRule.onNodeWithText(text(R.string.settings_appearance_read_error_title))
+            val retry = composeRule.onNodeWithText(text(R.string.settings_appearance_read_retry_action))
+            val loading = composeRule.onNodeWithText(text(R.string.settings_appearance_loading_message))
+            val back = composeRule.onNodeWithContentDescription(
+                text(R.string.accessibility_back_to_home_content_description)
+            )
+
+            for (attempt in 1..2) {
+                composeRule.runOnIdle {
+                    check(repository.reads.trySend(Result.failure(IllegalStateException("Read attempt $attempt"))).isSuccess)
+                }
+                error.performScrollTo().assertIsDisplayed()
+                loading.assertDoesNotExist()
+                composeRule.onAllNodes(radioRole).assertCountEquals(0)
+                back.performScrollTo().performClick()
+                retry.performScrollTo().performClick()
+
+                loading.performScrollTo().assertIsDisplayed()
+                error.assertDoesNotExist()
+                retry.assertDoesNotExist()
+                composeRule.onAllNodes(radioRole).assertCountEquals(0)
+                composeRule.onNode(hasText(text(R.string.settings_theme_title)) and isHeading())
+                    .performScrollTo().assertIsDisplayed()
+                composeRule.onNode(hasText(text(R.string.settings_color_source_title)) and isHeading())
+                    .performScrollTo().assertIsDisplayed()
+                back.performScrollTo().performClick()
+                composeRule.runOnIdle { assertEquals(attempt + 1, repository.subscriptions) }
+            }
+
+            composeRule.runOnIdle {
+                check(repository.reads.trySend(Result.success(AppearancePreferences(ThemeMode.Dark))).isSuccess)
+            }
+            loading.assertDoesNotExist()
+            error.assertDoesNotExist()
+            composeRule.onAllNodes(radioRole).assertCountEquals(5)
+            composeRule.onNode(radioRole and hasText(text(R.string.settings_theme_dark_label)))
+                .assertIsSelected()
+            composeRule.onNode(radioRole and hasText(text(R.string.settings_color_source_own_label)))
+                .assertIsSelected()
+            back.performScrollTo().performClick()
+            composeRule.runOnIdle { assertEquals(5, backActions) }
+        } finally {
+            composeRule.runOnUiThread { owner.viewModelStore.clear() }
+        }
+    }
+
+    private class RetryReadRepository : AppearancePreferencesRepository {
+        val reads = Channel<Result<AppearancePreferences>>(Channel.UNLIMITED)
+        var subscriptions = 0
+            private set
+
+        override fun observeAppearancePreferences() = reads.receiveAsFlow()
+            .onStart { subscriptions++ }
+
+        override suspend fun updateThemeMode(themeMode: ThemeMode): Result<Unit> =
+            error("Read recovery must not write preferences")
+
+        override suspend fun updateColorSource(colorSource: ColorSource): Result<Unit> =
+            error("Read recovery must not write preferences")
     }
 
     private class SuspendedSaveRepository : AppearancePreferencesRepository {
