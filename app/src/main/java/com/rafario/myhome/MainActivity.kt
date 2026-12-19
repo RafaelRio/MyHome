@@ -52,9 +52,11 @@ class MainActivity : ComponentActivity() {
                         }
 
                         entry<MyHomeDestination.Settings> {
+                            val uiState by appearanceViewModel.appearanceUiState.collectAsStateWithLifecycle()
                             SettingsScreen(
                                 modifier = Modifier.fillMaxSize(),
-                                onBack = navigationViewModel::goBack
+                                onBack = navigationViewModel::goBack,
+                                appearanceUiState = uiState
                             )
                         }
                     })

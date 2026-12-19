@@ -27,9 +27,19 @@ Android nativo, Clean Architecture + MVVM + UDF y Local First. Organización por
 
 Confirmado por usuario: Kotlin, Compose, Google, local+nube, 0 € y fotos solo locales. También confirmados: nombre MyHome, minSdk 29, acceso local sin cuenta inicial, español preparado para traducciones y temas claro/oscuro/sistema con elección de colores propios/dinámicos. El resto son propuestas técnicas que concretar y verificar en PLAN. No se garantiza disponibilidad indefinida de planes gratuitos ni cobertura de APIs.
 
+## Composición raíz y navegación
+
+F001 conserva la composición prevista en su PLAN. Tras cerrar F001 y antes de migrar a Hilt con KSP2, se extraen `MyHomeApp` y `MyHomeNavHost` en la [tarea técnica aprobada del roadmap](ROADMAP.md#extracción-de-myhomeapp-y-myhomenavhost).
+
+- `MainActivity` configura edge-to-edge, obtiene los ViewModels con alcance de actividad y monta `MyHomeApp`. El ensamblaje se mantiene manual durante la extracción.
+- `MyHomeApp` compone el tema global a partir de las preferencias confirmadas y la configuración del dispositivo, y monta `MyHomeNavHost`. Los estados de presentación propios de Ajustes se recogen en el destino.
+- `MyHomeNavHost` concentra `NavDisplay` y el registro de destinos. Recibe la pila y las acciones. `MyHomeNavigationViewModel` sigue siendo el propietario de la pila.
+
+La extracción y la migración tienen criterios de aceptación, regresiones y commits independientes.
+
 ## Transición de inyección de dependencias
 
-F001 se completa con inyección manual. Tras su cierre y antes de iniciar F002 (Autenticación Google), se incorpora Hilt con KSP2 mediante la [tarea técnica del roadmap](ROADMAP.md#migración-a-hilt-con-ksp2). La migración conserva la inyección por constructor y los contratos existentes.
+F001 se completa con inyección manual. Tras verificar la extracción de la raíz y antes de iniciar F002 (Autenticación Google), se incorpora Hilt con KSP2 mediante la [tarea técnica del roadmap](ROADMAP.md#migración-a-hilt-con-ksp2). La migración conserva la inyección por constructor y los contratos existentes.
 
 Mantener el comportamiento de F001, las preferencias ya escritas en el mismo archivo y el DataStore único con ámbito de aplicación. Conservar el alcance de actividad de los ViewModel y la política de navegación de F001, incluida la conservación del destino al recrear la actividad y el regreso a Inicio tras perder el proceso. Verificar la compatibilidad de las versiones de Hilt y KSP2 con Gradle, AGP y Kotlin integrado antes de fijarlas, y ejecutar las regresiones de F001 antes de iniciar F002.
 

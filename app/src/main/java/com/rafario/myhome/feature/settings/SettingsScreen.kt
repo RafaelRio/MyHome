@@ -22,10 +22,6 @@ import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -38,13 +34,22 @@ import com.rafario.myhome.R
 @Composable
 fun SettingsScreen(
     modifier: Modifier = Modifier,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    appearanceUiState: AppearanceUiState
 ) {
-    var selectedThemeMode by rememberSaveable {
-        mutableStateOf(ThemeMode.System)
-    }
-    var selectedColorSource by rememberSaveable { mutableStateOf(ColorSource.Own) }
+    val appearancePreferences =
+        if (appearanceUiState is AppearanceUiState.Success) {
+            appearanceUiState.appearancePreferences
+        } else {
+            AppearancePreferences()
+        }
+
     val dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val presentationState = when (appearanceUiState) {
+        is AppearanceUiState.Error -> AppearancePresentationState.ReadError
+        AppearanceUiState.Loading -> AppearancePresentationState.Loading
+        is AppearanceUiState.Success -> AppearancePresentationState.Normal
+    }
 
     val darkTheme = isSystemInDarkTheme()
     Column(
@@ -56,17 +61,17 @@ fun SettingsScreen(
     ) {
         SettingsHeader(onBack = onBack)
         SettingsAppearanceSection(
-            selectedThemeMode = selectedThemeMode,
+            selectedThemeMode = appearancePreferences.themeMode,
             darkTheme = darkTheme,
             onThemeModeSelected = {
-                selectedThemeMode = it
+
             },
-            selectedColorSource = selectedColorSource,
+            selectedColorSource = appearancePreferences.colorSource,
             dynamicColorAvailable = dynamicColorAvailable,
             onColorSourceSelected = {
-                selectedColorSource = it
+
             },
-            state = AppearancePresentationState.Normal,
+            state = presentationState,
             onRetryRead = {},
             onRetryWrite = {}
         )
