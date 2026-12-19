@@ -53,10 +53,14 @@ class MainActivity : ComponentActivity() {
 
                         entry<MyHomeDestination.Settings> {
                             val uiState by appearanceViewModel.appearanceUiState.collectAsStateWithLifecycle()
+                            val isSaving by appearanceViewModel.isSaving.collectAsStateWithLifecycle()
                             SettingsScreen(
                                 modifier = Modifier.fillMaxSize(),
                                 onBack = navigationViewModel::goBack,
-                                appearanceUiState = uiState
+                                appearanceUiState = uiState,
+                                isSaving = isSaving,
+                                onThemeModeSelected = appearanceViewModel::updateThemeMode,
+                                onColorSourceSelected = appearanceViewModel::updateColorSource
                             )
                         }
                     })

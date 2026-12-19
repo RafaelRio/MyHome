@@ -13,6 +13,9 @@ class AppearanceViewModel(
     private val _appearanceUiState = MutableStateFlow<AppearanceUiState>(AppearanceUiState.Loading)
     val appearanceUiState = _appearanceUiState.asStateFlow()
 
+    private val _isSaving = MutableStateFlow(false)
+    val isSaving = _isSaving.asStateFlow()
+
     init {
         viewModelScope.launch {
             repository.observeAppearancePreferences().collect {
@@ -22,6 +25,33 @@ class AppearanceViewModel(
                     _appearanceUiState.value = AppearanceUiState.Error(throwable)
                 }
             }
+        }
+    }
+
+    private fun savePreference(
+        operation: suspend () -> Result<Unit>
+    ) {
+        if (_appearanceUiState.value !is AppearanceUiState.Success) return
+        if (!_isSaving.compareAndSet(expect = false, update = true)) return
+
+        viewModelScope.launch {
+            try {
+                operation()
+            } finally {
+                _isSaving.value = false
+            }
+        }
+    }
+
+    fun updateThemeMode(themeMode: ThemeMode) {
+        savePreference {
+            repository.updateThemeMode(themeMode)
+        }
+    }
+
+    fun updateColorSource(colorSource: ColorSource) {
+        savePreference {
+            repository.updateColorSource(colorSource)
         }
     }
 }

@@ -35,7 +35,10 @@ import com.rafario.myhome.R
 fun SettingsScreen(
     modifier: Modifier = Modifier,
     onBack: () -> Unit,
-    appearanceUiState: AppearanceUiState
+    appearanceUiState: AppearanceUiState,
+    isSaving: Boolean,
+    onThemeModeSelected: (ThemeMode) -> Unit,
+    onColorSourceSelected: (ColorSource) -> Unit
 ) {
     val appearancePreferences =
         if (appearanceUiState is AppearanceUiState.Success) {
@@ -48,7 +51,10 @@ fun SettingsScreen(
     val presentationState = when (appearanceUiState) {
         is AppearanceUiState.Error -> AppearancePresentationState.ReadError
         AppearanceUiState.Loading -> AppearancePresentationState.Loading
-        is AppearanceUiState.Success -> AppearancePresentationState.Normal
+        is AppearanceUiState.Success -> {
+            if (isSaving) AppearancePresentationState.Saving
+            else AppearancePresentationState.Normal
+        }
     }
 
     val darkTheme = isSystemInDarkTheme()
@@ -64,12 +70,12 @@ fun SettingsScreen(
             selectedThemeMode = appearancePreferences.themeMode,
             darkTheme = darkTheme,
             onThemeModeSelected = {
-
+                onThemeModeSelected(it)
             },
             selectedColorSource = appearancePreferences.colorSource,
             dynamicColorAvailable = dynamicColorAvailable,
             onColorSourceSelected = {
-
+                onColorSourceSelected(it)
             },
             state = presentationState,
             onRetryRead = {},

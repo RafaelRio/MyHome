@@ -1,22 +1,34 @@
 package com.rafario.myhome.feature.settings
 
+import android.os.Build
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertHasNoClickAction
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
 import com.rafario.myhome.ui.theme.MyHomeTheme
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -33,7 +45,13 @@ class SettingsReadPresentationTest {
         var backActions = 0
         composeRule.setContent {
             MyHomeTheme {
-                SettingsScreen(appearanceUiState = state.value, onBack = { backActions++ })
+                SettingsScreen(
+                    appearanceUiState = state.value,
+                    onBack = { backActions++ },
+                    isSaving = false,
+                    onThemeModeSelected = {},
+                    onColorSourceSelected = {}
+                )
             }
         }
 
@@ -71,6 +89,85 @@ class SettingsReadPresentationTest {
         retry.performScrollTo().assertIsDisplayed()
         back.performScrollTo().performClick()
         composeRule.runOnIdle { assertEquals(3, backActions) }
+    }
+
+    @Test
+    fun suspendedSaveLocksBothGroupsAndKeepsBackAvailableUntilConfirmation() {
+        val repository = SuspendedSaveRepository()
+        val owner = object : ViewModelStoreOwner {
+            override val viewModelStore = ViewModelStore()
+        }
+        lateinit var viewModel: AppearanceViewModel
+        composeRule.runOnUiThread {
+            viewModel = ViewModelProvider(owner, AppearanceViewModelFactory(repository))[
+                AppearanceViewModel::class.java
+            ]
+        }
+        try {
+            var backActions = 0
+            composeRule.setContent {
+                val appearance by viewModel.appearanceUiState.collectAsStateWithLifecycle()
+                val isSaving by viewModel.isSaving.collectAsStateWithLifecycle()
+                MyHomeTheme {
+                    SettingsScreen(
+                        appearanceUiState = appearance,
+                        isSaving = isSaving,
+                        onThemeModeSelected = viewModel::updateThemeMode,
+                        onColorSourceSelected = viewModel::updateColorSource,
+                        onBack = { backActions++ }
+                    )
+                }
+            }
+
+            val radio = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+            val automatic = composeRule.onNode(radio and hasText(text(R.string.settings_theme_system_label)))
+            val dark = composeRule.onNode(radio and hasText(text(R.string.settings_theme_dark_label)))
+            val own = composeRule.onNode(radio and hasText(text(R.string.settings_color_source_own_label)))
+            val saving = composeRule.onNodeWithText(text(R.string.settings_appearance_saving_message))
+
+            dark.performScrollTo().performClick()
+
+            saving.performScrollTo().assertIsDisplayed()
+            composeRule.onAllNodes(radio and isNotEnabled()).assertCountEquals(5)
+            composeRule.onAllNodes(radio and hasClickAction()).assertCountEquals(0)
+            automatic.assertIsSelected().assertIsNotEnabled().assertHasNoClickAction()
+            own.assertIsSelected().assertIsNotEnabled().assertHasNoClickAction()
+            composeRule.onNodeWithContentDescription(text(R.string.accessibility_back_to_home_content_description))
+                .performScrollTo().assertIsDisplayed().performClick()
+            composeRule.runOnIdle {
+                assertEquals(1, backActions)
+                assertEquals(1, repository.writes)
+                assertEquals(true, viewModel.isSaving.value)
+                repository.finishWrite.complete(Unit)
+            }
+
+            saving.assertDoesNotExist()
+            dark.assertIsSelected()
+            own.assertIsSelected()
+            val enabledOptions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) 5 else 4
+            composeRule.onAllNodes(radio and hasClickAction()).assertCountEquals(enabledOptions)
+        } finally {
+            composeRule.runOnUiThread { owner.viewModelStore.clear() }
+        }
+    }
+
+    private class SuspendedSaveRepository : AppearancePreferencesRepository {
+        private val preferences = MutableStateFlow(Result.success(AppearancePreferences()))
+        val finishWrite = CompletableDeferred<Unit>()
+        var writes = 0
+            private set
+
+        override fun observeAppearancePreferences() = preferences
+
+        override suspend fun updateThemeMode(themeMode: ThemeMode): Result<Unit> {
+            writes++
+            finishWrite.await()
+            preferences.value = Result.success(AppearancePreferences(themeMode = themeMode))
+            return Result.success(Unit)
+        }
+
+        override suspend fun updateColorSource(colorSource: ColorSource): Result<Unit> =
+            error("This test saves the theme only")
     }
 
     private fun text(id: Int) = InstrumentationRegistry.getInstrumentation().targetContext.getString(id)

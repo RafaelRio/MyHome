@@ -17,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -98,6 +99,68 @@ class AppearanceViewModelTest {
         }
     }
 
+    @Test
+    fun serializesBothActionsAndOnlyPublishesPreferencesFromReadFlow() = runBlocking {
+        withTimeout(5_000) {
+            val initial = AppearancePreferences()
+            repository.reads.send(Result.success(initial))
+            assertPreferences(initial)
+
+            instrumentation.runOnMainSync {
+                viewModel.updateThemeMode(ThemeMode.Dark)
+                assertTrue(viewModel.isSaving.value)
+                viewModel.updateColorSource(ColorSource.Dynamic)
+            }
+            assertEquals(ThemeMode.Dark, repository.writes.receive())
+            assertTrue(repository.writes.tryReceive().isFailure)
+            assertPreferences(initial)
+
+            repository.writeResults.send(Result.success(Unit))
+            viewModel.isSaving.first { !it }
+            assertPreferences(initial)
+
+            val confirmed = initial.copy(themeMode = ThemeMode.Dark)
+            repository.reads.send(Result.success(confirmed))
+            assertPreferences(confirmed)
+
+            instrumentation.runOnMainSync { viewModel.updateColorSource(ColorSource.Dynamic) }
+            assertEquals(ColorSource.Dynamic, repository.writes.receive())
+            repository.writeResults.send(Result.failure(IOException("Write failed")))
+            viewModel.isSaving.first { !it }
+            assertPreferences(confirmed)
+        }
+    }
+
+    @Test
+    fun rejectsWritesWhileLoadingOrAfterReadFailure() = runBlocking {
+        withTimeout(5_000) {
+            instrumentation.runOnMainSync { viewModel.updateThemeMode(ThemeMode.Dark) }
+            val failure = IOException("Read failed")
+            repository.reads.send(Result.failure(failure))
+            viewModel.appearanceUiState.first { it is AppearanceUiState.Error }
+            instrumentation.runOnMainSync { viewModel.updateColorSource(ColorSource.Dynamic) }
+            assertFalse(viewModel.isSaving.value)
+            assertTrue(repository.writes.tryReceive().isFailure)
+        }
+    }
+
+    @Test
+    fun clearingViewModelCancelsAnInFlightWriteAndReleasesSavingState() = runBlocking {
+        withTimeout(5_000) {
+            val initial = AppearancePreferences()
+            repository.reads.send(Result.success(initial))
+            assertPreferences(initial)
+            instrumentation.runOnMainSync { viewModel.updateColorSource(ColorSource.Dynamic) }
+            assertEquals(ColorSource.Dynamic, repository.writes.receive())
+
+            instrumentation.runOnMainSync { owner.viewModelStore.clear() }
+
+            repository.writeCancelled.await()
+            viewModel.isSaving.first { !it }
+            assertPreferences(initial)
+        }
+    }
+
     private suspend fun assertPreferences(expected: AppearancePreferences) {
         val state = AppearanceUiState.Success(expected)
         val observed = withTimeout(5_000) {
@@ -115,10 +178,24 @@ class AppearanceViewModelTest {
             .onStart { collectionStarted.complete(Unit) }
             .onCompletion { cause -> collectionFinished.complete(cause) }
 
+        val writes = Channel<Any>(Channel.UNLIMITED)
+        val writeResults = Channel<Result<Unit>>(Channel.UNLIMITED)
+        val writeCancelled = CompletableDeferred<Unit>()
+
         override suspend fun updateThemeMode(themeMode: ThemeMode): Result<Unit> =
-            error("Read-state tests do not write preferences")
+            completeWrite(themeMode)
 
         override suspend fun updateColorSource(colorSource: ColorSource): Result<Unit> =
-            error("Read-state tests do not write preferences")
+            completeWrite(colorSource)
+
+        private suspend fun completeWrite(value: Any): Result<Unit> {
+            writes.send(value)
+            return try {
+                writeResults.receive()
+            } catch (cancelled: CancellationException) {
+                writeCancelled.complete(Unit)
+                throw cancelled
+            }
+        }
     }
 }
