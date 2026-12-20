@@ -62,4 +62,4 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 
 ## Traspaso
 
-Consultar `docs/CODEX_HANDOFF.md` y la feature activa. En F001 se ha aprobado la documentación y la navegación está registrada en `734d114`. F001-T04.6 completada en Android 17 y registrada en `5082c06`. F001-T05 registrada en `31da210`. F001-T06.1 completada. Diseño de Ajustes aprobado y registrado en `725c622`. F001-T06.2a cerrada en `d016a38`. F001-T06.2b cerrada. F001-T06.2c pendiente de inicio.
+Consultar `docs/CODEX_HANDOFF.md` y el roadmap. F001 está cerrada con limitaciones de validación aceptadas. La siguiente tarea técnica aprobada es extraer MyHomeApp y MyHomeNavHost conservando la inyección manual. La migración a Hilt con KSP2 viene después, en un commit independiente.

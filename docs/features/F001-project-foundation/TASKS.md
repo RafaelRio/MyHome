@@ -3,9 +3,9 @@
 **Estado:** Aprobado  
 **Aprobación:** explícita, 06/12/2026.  
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
-**Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
+**Ejecución:** F001 cerrada el 20/12/2026 por decisión explícita del usuario, con las limitaciones de validación registradas en la matriz.
 
-**Estado de implementación:** F001-T07.2 cerrada. F001-T07.3 pendiente de validación en API 29–30.
+**Estado de implementación:** cierre aceptado. La revisión de producción es `1cab091`. Sigue la extracción de [MyHomeApp y MyHomeNavHost](../../ROADMAP.md#extracción-de-myhomeapp-y-myhomenavhost) como tarea técnica independiente.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -134,7 +134,7 @@ revisa el cambio y actualiza este registro antes de avanzar.
 
 ## F001-T07 — Aplicar tema y fuente de color en Material 3
 
-- **Estado:** Pendiente.
+- **Estado:** Cerrada por decisión del usuario con la evidencia registrada.
 - **Objetivo y alcance.** Resolver la apariencia global con preferencias confirmadas, tema del sistema y soporte dinámico.
 - **Depende de:** F001-T06.
 - **Trazabilidad:** RF-05, RF-06, RF-08, RF-09 · CA-05, CA-06, CA-07, CA-08, CA-10, CA-11, CA-12.
@@ -145,54 +145,55 @@ revisa el cambio y actualiza este registro antes de avanzar.
   2. `F001-T07.2` Aplicar la fuente dinámica cuando se elija y esté disponible. **Verificada y cerrada.**
    - `F001-T07.2a` Resolver la fuente efectiva a partir de ColorSource y la disponibilidad dinámica con una función pura. Cubrir las cuatro combinaciones y preservar la preferencia guardada. **Verificada y cerrada.**
    - `F001-T07.2b` Conectar la resolución a MyHomeTheme en la raíz existente. Usar Own durante carga y fallo de lectura, aplicar Dynamic solo con soporte y verificar la paleta efectiva en Inicio y Ajustes. **Verificada y cerrada.**
-  3. `F001-T07.3` Conectar disponibilidad a Ajustes y comprobar un valor dinámico guardado en un entorno incompatible.
-  4. `F001-T07.4` Comprobar cambios del sistema, contraste y ausencia de recortes en Inicio y Ajustes.
+  3. `F001-T07.3` Conectar disponibilidad a Ajustes y comprobar un valor dinámico guardado en un entorno incompatible. **Verificada y cerrada en API 29.**
+  4. `F001-T07.4` Comprobar cambios del sistema, contraste y ausencia de recortes en Inicio y Ajustes. Los cambios del sistema se probaron en Android 17. El contraste y los recortes se revisarán en F001-T08.15. Las dos comprobaciones bloqueadas por el modo del sistema en API 29 siguen pendientes. API 30 sigue sin validación.
 - **Validación y evidencia esperada.** Registro visual en API 29 y API 31+ compatible. Con Dynamic precargado en entorno incompatible, comprobar paleta propia efectiva y valor almacenado conservado.
 
 ## F001-T08 — Validar la entrega integrada y revisar evidencias
 
-- **Estado:** Pendiente.
+- **Estado:** Cerrada por aceptación explícita del usuario con comprobaciones pendientes.
 - **Objetivo y alcance.** Ejecutar la matriz del PLAN con el APK integrado y registrar los 15 CA.
 - **Depende de:** F001-T07.
 - **Trazabilidad:** RF-01 a RF-09 · CA-01 a CA-15.
-- **Pasos pendientes.**
-  1. `F001-T08.1` Compilar debug final y revisar el manifiesto combinado.
-  2. `F001-T08.2` Ejecutar pruebas unitarias aplicables.
-  3. `F001-T08.3` Ejecutar lint.
-  4. `F001-T08.4` Ejecutar pruebas instrumentadas aplicables.
-  5. `F001-T08.5` Comprobar instalación y arranque en API 29.
-  6. `F001-T08.6` Comprobar instalación y arranque en Android posterior.
-  7. `F001-T08.7` Comprobar el primer inicio offline sin cuenta.
-  8. `F001-T08.8` Comprobar valores iniciales sin restauración previa.
-  9. `F001-T08.9` Recorrer los modos de tema con cambios del sistema.
-  10. `F001-T08.10` Recorrer las fuentes de color en ambas API.
-  11. `F001-T08.11` Comprobar conservación de preferencias con DataStore real.
-  12. `F001-T08.12` Comprobar el destino durante recreación, fondo y muerte del proceso.
-  13. `F001-T08.13` Cambiar el tema y reabrir sin red.
-  14. `F001-T08.14` Revisar interfaz en español y recursos traducibles.
-  15. `F001-T08.15` Recorrer Inicio y Ajustes con TalkBack y texto ampliado.
-  16. `F001-T08.16` Revisar la matriz con el mentor y registrar fallos y comprobaciones pendientes.
+- **Pasos y estado al cierre.**
+  1. `F001-T08.1` Compilar debug final y revisar el manifiesto combinado. **Verificada y cerrada.**
+  2. `F001-T08.2` Ejecutar pruebas unitarias aplicables. **Verificada y cerrada con 26 pruebas JVM.**
+  3. `F001-T08.3` Ejecutar lint. **Verificada y cerrada con 0 errores y 21 advertencias.**
+  4. `F001-T08.4` Ejecutar pruebas instrumentadas aplicables. **Ejecutada en Android 17. Se conserva la regresión previa de la misma revisión en Android 10 con dos comprobaciones bloqueadas por el entorno.**
+  5. `F001-T08.5` Comprobar instalación y arranque en API 29. **Verificada con la ejecución integrada previa en Pixel 4 y el arranque aportado por el usuario.**
+  6. `F001-T08.6` Comprobar instalación y arranque en Android posterior. **Verificada con instalación y arranque en frío por ADB en Pixel 10.**
+  7. `F001-T08.7` Comprobar el primer inicio offline sin cuenta. **Funcionamiento offline satisfactorio declarado. Primer inicio limpio sin cuenta y sin restauración pendiente de evidencia.**
+  8. `F001-T08.8` Comprobar valores iniciales sin restauración previa. **Pendiente de evidencia de instalación limpia.**
+  9. `F001-T08.9` Recorrer los modos de tema con cambios del sistema. **Verificada en Android 17. La comprobación complementaria en API 29 sigue bloqueada.**
+  10. `F001-T08.10` Recorrer las fuentes de color en ambas API. **Verificada en Android 17 y API 29 con las evidencias del APK integrado. API 30 sin validación.**
+  11. `F001-T08.11` Comprobar conservación de preferencias con DataStore real. **Persistencia, rotación, segundo plano y recuperación tras terminación satisfactorios según el usuario. Secuencia exacta y API de esta pasada sin registrar.**
+  12. `F001-T08.12` Comprobar el destino durante recreación, fondo y muerte del proceso. **Recreación instrumentada y evidencia previa de ciclo de vida disponibles. El usuario confirmó rotación, segundo plano y recuperación tras terminación. Pendiente el registro final de PID y destino al volver desde Recientes.**
+  13. `F001-T08.13` Cambiar el tema y reabrir sin red. **Funcionamiento offline satisfactorio declarado. Secuencia específica de cambio y reapertura sin red pendiente de evidencia.**
+  14. `F001-T08.14` Revisar interfaz en español y recursos traducibles. **Revisión de recursos realizada. Recorrido visual pendiente.**
+  15. `F001-T08.15` Recorrer Inicio y Ajustes con TalkBack y texto ampliado. **Diferida. Pendientes TalkBack, texto ampliado y ventana estrecha.**
+  16. `F001-T08.16` Revisar la matriz con el mentor y registrar fallos y comprobaciones pendientes. **Cerrada por decisión explícita del usuario. La matriz conserva las comprobaciones parciales, pendientes y bloqueadas.**
 - **Validación y evidencia esperada.** Resultados de build, lint y pruebas. Identidad de la revisión, API, condiciones, secuencia y resultado por CA. Capturas para aspectos visuales y procedimientos reproducibles para persistencia, accesibilidad y ciclo de vida.
+
 
 ## Cobertura de aceptación
 
 | Criterio | RF | Tareas con evidencia prevista | Estado |
 | --- | --- | --- | --- |
-| CA-01 | RF-01 | F001-T08 | Pendiente |
-| CA-02 | RF-02 | F001-T08 | Pendiente |
-| CA-03 | RF-03 | F001-T04, F001-T08 | Verificado en prueba UI en Android 17. Regresión final pendiente. |
-| CA-04 | RF-04 | F001-T04, F001-T08 | Verificado en las dos pruebas UI en Android 17. Prueba manual previa declarada por el usuario. Regresión final pendiente. |
-| CA-05 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17. Claro y Oscuro prevalecen frente al modo de sistema opuesto en ambos destinos. Regresión final pendiente. |
-| CA-06 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17. Automático sigue el sistema en ambos sentidos en Inicio y Ajustes. Regresión final pendiente. |
-| CA-07 | RF-06 | F001-T07, F001-T08 | Verificado en Android 17. Ambas fuentes probadas en Inicio y Ajustes. Regresión final pendiente. |
-| CA-08 | RF-06 | F001-T07, F001-T08 | Abierto. Resolver y UI cubiertos con disponibilidad simulada. La prueba del destino integrado con Dynamic persistido está preparada y pendiente de ejecución en API 29–30. |
-| CA-09 | RF-07 | F001-T08 | Abierto. Guardado en curso verificado al salir de Ajustes y recrear la actividad con repositorio controlado. Pendiente completar la validación con persistencia real, segundo plano y terminación del proceso. |
-| CA-10 | RF-08 | F001-T08 | Pendiente |
-| CA-11 | RF-09 | F001-T08 | Pendiente |
-| CA-12 | RF-05, RF-06 | F001-T08 | Pendiente |
-| CA-13 | RF-07 | F001-T06, F001-T08 | Abierto. Avisos, reintentos de lectura y escritura, conservación de preferencias confirmadas y Volver verificados con repositorio controlado. Regresión de recuperación de Ajustes repetida en F001-T06.6. Tema predeterminado ante fallo de lectura verificado en la raíz real con repositorio controlado en F001-T07.1b. Pendiente la validación final de la app integrada. |
-| CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Verificado en Android 17 mediante recreación instrumentada, regreso desde Recientes con el mismo PID y reapertura de la tarea previa con PID nuevo. Regresión final pendiente. |
-| CA-15 | RF-02 | F001-T08 | Pendiente |
+| CA-01 | RF-01 | F001-T08 | Verificado en API 29 y Android 17 con la revisión integrada. APK, etiqueta MyHome, arranque e Inicio comprobados. |
+| CA-02 | RF-02 | F001-T08 | Pendiente de evidencia de primer arranque limpio sin cuenta ni restauración. Funcionamiento sin conexión satisfactorio declarado por el usuario. |
+| CA-03 | RF-03 | F001-T04, F001-T08 | Verificado en la regresión de Inicio en Android 17 y API 29. |
+| CA-04 | RF-04 | F001-T04, F001-T08 | Verificado en la regresión de navegación en Android 17 y API 29, incluidos los dos controles de vuelta. |
+| CA-05 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17. La comprobación adicional en API 29 queda bloqueada por el AVD. |
+| CA-06 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17 en ambos sentidos. La comprobación adicional en API 29 queda bloqueada por el AVD. |
+| CA-07 | RF-06 | F001-T07, F001-T08 | Verificado en Android 17 por comparación de la paleta efectiva en Inicio y Ajustes. |
+| CA-08 | RF-06 | F001-T07, F001-T08 | Verificado en Android 10 (API 29) con la prueba integrada y revisión visual del usuario. La paleta propia se aplica con Dynamic guardado, la opción queda deshabilitada y el valor de DataStore se conserva. API 30 sin ejecutar y fuera de la matriz obligatoria del PLAN para CA-08. |
+| CA-09 | RF-07 | F001-T08 | Evidencia manual declarada satisfactoria para persistencia, rotación, segundo plano y recuperación tras terminación. Cobertura instrumentada del guardado en curso. Pendiente registrar API, valores y secuencia completa del PLAN. |
+| CA-10 | RF-08 | F001-T08 | Revisión de recursos realizada. Recorrido visual en español diferido. |
+| CA-11 | RF-09 | F001-T08 | Validación manual diferida. Pendientes TalkBack, texto ampliado y ventana estrecha. Se conserva la cobertura instrumentada de semántica y tamaños. |
+| CA-12 | RF-05, RF-06 | F001-T08 | Pendiente confirmar Automático y Colores propios en una instalación limpia sin restauración. |
+| CA-13 | RF-07 | F001-T06, F001-T08 | Verificado en Android 17 con repositorios controlados, aviso y recuperación de lectura y escritura, conservación de preferencias confirmadas, Volver y fallback en la raíz real. |
+| CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Rotación, segundo plano y recuperación tras terminación satisfactorios según el usuario. Se conserva la evidencia previa con PID en Android 17. Pendiente la comprobación final con PID y destino al volver desde Recientes. |
+| CA-15 | RF-02 | F001-T08 | Funcionamiento sin conexión satisfactorio declarado. Pendiente evidencia de cambio de tema y reapertura en la misma sesión sin red. |
 
 ## Registro de evidencias
 
@@ -300,6 +301,16 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T07.1 | Commit del modo de tema global | `d35cef2` · `feat: apply saved theme mode across MyHome` | Verificado por el agente | Incluye los diez archivos recomendados de producción, pruebas y seguimiento. El índice y el árbol de trabajo estaban limpios antes de registrar el commit. |
 | F001-T07.2a | Resolución de la fuente de color efectiva | JVM y Pixel 10 (AVD), Android 17 | Verificada y cerrada | Las cuatro combinaciones de ColorSource y disponibilidad pasaron. Por revisión, resolveColorSource solo depende de sus parámetros, sin Android, Compose ni DataStore, y devuelve una fuente efectiva sin escribir la preferencia. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 53 s. XML: 26 unitarias y 48 instrumentadas sin fallos, errores ni omisiones. CA-07 y CA-08 siguen abiertos para la integración y su validación por API. |
 | F001-T07.2b | Fuente de color efectiva compartida en la raíz | Pixel 10 (AVD), Android 17 | Verificada y cerrada | La revisión confirmó que MainActivity comparte dynamicColorAvailable con Ajustes y resuelve la paleta a partir de las preferencias confirmadas. La prueba integrada comparó por píxel las paletas propias y de Android en Inicio y Ajustes en Claro, Oscuro y Automático, verificó la fuente tras recreación y Own durante Loading y Error con repositorio controlado. Pasaron también las pruebas de la muestra con esquemas de prueba y de la opción deshabilitada con disponibilidad simulada. El usuario confirmó en el emulador la aplicación de ambas fuentes y los tres colores propios de la muestra. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 48 s. XML: 26 unitarias y 49 instrumentadas sin fallos, errores ni omisiones entre los casos ejecutados. El AVD de API 29 no arrancó (salida 132) y no hay imagen API 30 instalada. La prueba restringida a API 29–30 quedó fuera de esta ejecución. CA-08 sigue abierto para F001-T07.3. |
+| F001-T07.2 | Commit de fuente de color global | `1cab091` · `feat: apply saved color source across MyHome` | Verificado por el agente | Incluye los diez archivos esperados de producción, pruebas y seguimiento. El índice y el árbol estaban limpios antes de registrar el commit. |
+| F001-T07.3 | Diagnóstico de arranque para CA-08 | Pixel 4, API 29 | Bloqueada en el entorno del agente | La imagen ARM64 está instalada. El arranque en frío sin ventana con renderizado por software terminó con código 132. El informe de macOS confirma SIGILL en init_cache_info durante la inicialización de QEMU. Con ventana, Qt abortó indicando que requiere NEON. ADB tampoco pudo abrir su socket por permisos. Pendiente comprobar arranque desde Android Studio. API 30 no figura entre las imágenes instaladas. La cobertura simulada previa se conserva y no hay resultados instrumentados de API 29 ni 30 para CA-08. |
+| F001-T07.3 · CA-08 | Compatibilidad y Dynamic guardado | Pixel 4 (AVD), Android 10, API 29 confirmada por ADB | Verificada y cerrada | El usuario confirmó la selección de Colores propios, la opción dinámica deshabilitada y el aviso. La prueba del destino real precargó Dynamic en DataStore, comprobó la paleta propia en Inicio y Ajustes, la selección efectiva, la opción sin acción y el aviso de preferencia guardada. Leyó Dynamic de DataStore antes de restaurar los datos del emulador. La prueba pasó. API 30 queda sin ejecutar. |
+| F001-T07.3 | Regresión por plataforma | Pixel 4, Android 10 y Pixel 10, Android 17 | Verificada con dos comprobaciones de tema bloqueadas en API 29 | assembleDebug correcto y 26 unitarias ejecutadas con --rerun sin fallos. Pixel 10: 49 instrumentadas correctas. Pixel 4: 47 de 49 correctas, incluida CA-08. Los dos fallos fueron esperas agotadas al solicitar al emulador el modo oscuro del sistema. ADB confirmó mNightModeLocked=true y que cmd uimode night yes conserva Night mode: no. Queda pendiente repetir esas comprobaciones en un entorno que permita cambiar el modo del sistema. La cobertura simulada sigue registrada por separado. |
+| F001-T08.1 | APK debug y manifiesto combinado | `1cab091` · `app/build/outputs/apk/debug/app-debug.apk` | Verificada y cerrada | assembleDebug terminó correctamente en 532 ms con 36 tareas al día. Manifiesto combinado revisado: paquete com.rafario.myhome, minSdk 29, targetSdk 37, MainActivity como lanzador y etiqueta MyHome mediante app_name. SHA-256 `9d1f696fbbac81b77b0cf7385d12134a8008905ec98a79fbd40d7ab936413344`. Este paso cubre el artefacto y su configuración. La evidencia de arranque forma parte de CA-01. |
+| F001-T08.2–4 | Regresión JVM, Lint e instrumentación | `1cab091` · Pixel 10, Android 17 API 37 confirmada por ADB | Verificada | 26 unitarias ejecutadas con --rerun y 49 instrumentadas correctas, sin fallos, errores ni omisiones entre los casos ejecutados. Lint debug terminó con 0 errores y 21 advertencias de dependencias, recursos sin uso y una etiqueta redundante. La prueba exclusiva de API 29–30 quedó fuera de esta ejecución por filtro de SDK. |
+| F001-T08.4–6 | Regresión e instalación por API | `1cab091` · Pixel 4 API 29 y Pixel 10 API 37 | Verificada con limitación en API 29 | El Pixel 4 ya ejecutó esta revisión en F001-T07.3: 47 pruebas correctas y dos fallidas por espera al cambiar el modo del sistema bloqueado en el AVD. El Pixel 4 no estaba conectado para la nueva tanda. API 30 no se ejecutó. En Pixel 10, adb install -r devolvió Success y am start -W informó Status: ok, arranque frío de MainActivity. Las pruebas de navegación comprobaron Inicio. |
+| F001-T08.14 | Revisión técnica de recursos | Inicio y Ajustes | Parcial | Se revisaron strings.xml, los textos de acceso, navegación y Ajustes, y las llamadas a recursos. Queda el recorrido manual en español y la revisión de accesibilidad y recortes de F001-T08.15. |
+| F001-T08 · CA-02, CA-09, CA-14 y CA-15 | Validación manual comunicada al cierre | 20/12/2026 · API, secuencia detallada y PID sin registrar en esta declaración | Satisfactoria según el usuario en los escenarios comunicados | Funcionamiento sin conexión, persistencia de preferencias, rotación, segundo plano y recuperación tras terminar el proceso. Se conservan las comprobaciones específicas pendientes de la matriz. |
+| F001-T08.16 | Cierre de F001 con limitaciones aceptadas | `1cab091` · decisión del usuario, 20/12/2026 | Cierre aceptado | Se difieren las comprobaciones manuales restantes. Siguen registradas las dos pruebas de cambio del modo del sistema bloqueadas en Pixel 4 API 29 y la ausencia de ejecución en API 30. El siguiente trabajo aprobado es la extracción de la raíz y el host de navegación. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
