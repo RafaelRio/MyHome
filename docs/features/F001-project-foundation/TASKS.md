@@ -5,7 +5,7 @@
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
 **Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Estado de implementación:** F001-T06.6 cerrada. F001-T07 pendiente de inicio.
+**Estado de implementación:** F001-T07.1 cerrada. F001-T07.2 pendiente de inicio.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -139,7 +139,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
 - **Depende de:** F001-T06.
 - **Trazabilidad:** RF-05, RF-06, RF-08, RF-09 · CA-05, CA-06, CA-07, CA-08, CA-10, CA-11, CA-12.
 - **Pasos pendientes.**
-  1. `F001-T07.1` Conectar a la raíz los tres modos usando las paletas propias de F001-T04.2a.
+  1. `F001-T07.1` Conectar a la raíz los tres modos usando las paletas propias de F001-T04.2a. **Verificada y cerrada.**
+   - `F001-T07.1a` Resolver el modo efectivo a partir de ThemeMode y del modo del sistema con una función pura. Cubrir las seis combinaciones. **Verificada y cerrada.**
+   - `F001-T07.1b` Conectar la resolución a la raíz existente con preferencias confirmadas y fallback System y Own durante carga o fallo de lectura. Compartir el modo efectivo con Ajustes y verificar la paleta propia en Inicio y Ajustes. **Verificada y cerrada.**
   2. `F001-T07.2` Aplicar la fuente dinámica cuando se elija y esté disponible.
   3. `F001-T07.3` Conectar disponibilidad a Ajustes y comprobar un valor dinámico guardado en un entorno incompatible.
   4. `F001-T07.4` Comprobar cambios del sistema, contraste y ausencia de recortes en Inicio y Ajustes.
@@ -178,15 +180,15 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | CA-02 | RF-02 | F001-T08 | Pendiente |
 | CA-03 | RF-03 | F001-T04, F001-T08 | Verificado en prueba UI en Android 17. Regresión final pendiente. |
 | CA-04 | RF-04 | F001-T04, F001-T08 | Verificado en las dos pruebas UI en Android 17. Prueba manual previa declarada por el usuario. Regresión final pendiente. |
-| CA-05 | RF-05 | F001-T07, F001-T08 | Pendiente |
-| CA-06 | RF-05 | F001-T07, F001-T08 | Pendiente |
+| CA-05 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17. Claro y Oscuro prevalecen frente al modo de sistema opuesto en ambos destinos. Regresión final pendiente. |
+| CA-06 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17. Automático sigue el sistema en ambos sentidos en Inicio y Ajustes. Regresión final pendiente. |
 | CA-07 | RF-06 | F001-T07, F001-T08 | Pendiente |
 | CA-08 | RF-06 | F001-T07, F001-T08 | Pendiente |
 | CA-09 | RF-07 | F001-T08 | Abierto. Guardado en curso verificado al salir de Ajustes y recrear la actividad con repositorio controlado. Pendiente completar la validación con persistencia real, segundo plano y terminación del proceso. |
 | CA-10 | RF-08 | F001-T08 | Pendiente |
 | CA-11 | RF-09 | F001-T08 | Pendiente |
 | CA-12 | RF-05, RF-06 | F001-T08 | Pendiente |
-| CA-13 | RF-07 | F001-T06, F001-T08 | Abierto. Avisos, reintentos de lectura y escritura, conservación de preferencias confirmadas y Volver verificados con repositorio controlado. Regresión de recuperación de Ajustes repetida en F001-T06.6. Pendientes el tema predeterminado ante fallo de lectura en la raíz y la validación final de la app integrada. |
+| CA-13 | RF-07 | F001-T06, F001-T08 | Abierto. Avisos, reintentos de lectura y escritura, conservación de preferencias confirmadas y Volver verificados con repositorio controlado. Regresión de recuperación de Ajustes repetida en F001-T06.6. Tema predeterminado ante fallo de lectura verificado en la raíz real con repositorio controlado en F001-T07.1b. Pendiente la validación final de la app integrada. |
 | CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Verificado en Android 17 mediante recreación instrumentada, regreso desde Recientes con el mismo PID y reapertura de la tarea previa con PID nuevo. Regresión final pendiente. |
 | CA-15 | RF-02 | F001-T08 | Pendiente |
 
@@ -290,6 +292,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T06.5 | Commit de errores y reintento de escritura | `3c2501f` · `feat: handle appearance preference write failures` | Verificado por el agente | Incluye los ocho archivos recomendados de producción, pruebas y seguimiento. El índice y el árbol de trabajo estaban limpios antes de registrar el commit. |
 | F001-T06.6.1 | Guardado durante salida y regreso a Ajustes | Pixel 10 (AVD), Android 17 | Verificada y cerrada | La prueba inicial pasó en 15 s. En una actividad de prueba se montaron NavDisplay, los destinos y los ViewModels de producción con un repositorio controlado. Volver mostró Inicio con la escritura pendiente. Una sola operación terminó con Ajustes fuera de pantalla y al reabrir el destino se mostró la selección confirmada. |
 | F001-T06.6.2 | Recreación durante guardado y regresión de recuperación | Pixel 10 (AVD), Android 17 | Verificada y cerrada | Tras ActivityScenario.recreate se conservó la misma instancia del ViewModel, Ajustes mostró Guardando… con las cinco opciones deshabilitadas y la selección anterior, y la única escritura terminó con la nueva selección confirmada. Las regresiones de lectura, escritura, reintentos y navegación pasaron. assembleDebug y connectedDebugAndroidTest completaron en 49 s junto con la comprobación de la tarea unitaria. testDebugUnitTest se volvió a ejecutar con --rerun. XML: 16 unitarias y 46 instrumentadas sin fallos, errores ni omisiones. CA-09 y CA-13 siguen abiertos en su alcance completo. |
+| F001-T06.6 | Commit de pruebas de guardado y ciclo de vida | `3210615` · `test: verify appearance saving across navigation and activity recreation` | Verificado por el agente | Incluye AppearanceSaveNavigationTest.kt y los tres documentos de seguimiento. El árbol de trabajo y el índice estaban limpios antes de registrar el commit. |
+| F001-T07.1a | Resolución del modo claro u oscuro efectivo | JVM y Pixel 10 (AVD), Android 17 | Verificada y cerrada | La revisión confirmó que resolveDarkTheme depende solo de sus dos argumentos, sin Android ni Compose. Las seis pruebas JVM verificaron los tres modos con sistema claro y oscuro. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 41 s. XML: 22 unitarias y 46 instrumentadas sin fallos, errores ni omisiones. CA-05 y CA-06 quedan abiertos hasta la validación del tema integrado y los cambios de sistema. |
+| F001-T07.1b | Modo efectivo compartido por Inicio y Ajustes | Pixel 10 (AVD), Android 17 | Verificada y cerrada | La revisión confirmó una sola recogida de AppearanceUiState en la raíz y el mismo darkTheme para MyHomeTheme y Ajustes. Dos pruebas de MainActivity comprobaron por píxel ambas paletas, modos manuales con sistema opuesto, Automático en ambos sentidos, fila no seleccionada de Ajustes, recreación y fallback propio de sistema en Loading y Error con repositorio controlado. Las pruebas restauraron la configuración del emulador y los datos de prueba. El usuario comunicó validación manual satisfactoria de los cambios de tema. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 45 s. XML: 22 unitarias y 48 instrumentadas sin fallos, errores ni omisiones. CA-05 y CA-06 verificados en Android 17 y CA-13 abierto para la validación integrada final. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada

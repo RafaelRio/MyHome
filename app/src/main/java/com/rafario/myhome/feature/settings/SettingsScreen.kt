@@ -41,7 +41,8 @@ fun SettingsScreen(
     onColorSourceSelected: (ColorSource) -> Unit,
     onRetryRead: () -> Unit,
     hasWriteError: Boolean,
-    onRetryWrite: () -> Unit
+    onRetryWrite: () -> Unit,
+    darkTheme: Boolean
 ) {
     val appearancePreferences =
         if (appearanceUiState is AppearanceUiState.Success) {
@@ -65,7 +66,6 @@ fun SettingsScreen(
         }
     }
 
-    val darkTheme = isSystemInDarkTheme()
     Column(
         modifier = modifier
             .fillMaxSize()

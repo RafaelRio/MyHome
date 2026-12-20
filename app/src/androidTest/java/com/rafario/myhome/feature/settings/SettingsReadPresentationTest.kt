@@ -59,7 +59,8 @@ class SettingsReadPresentationTest {
                     onColorSourceSelected = {},
                     onRetryRead = {},
                     hasWriteError = hasWriteError.value,
-                    onRetryWrite = {}
+                    onRetryWrite = {},
+                    darkTheme = false
                 )
             }
         }
@@ -142,6 +143,7 @@ class SettingsReadPresentationTest {
                         onRetryRead = viewModel::retryRead,
                         hasWriteError = false,
                         onRetryWrite = {},
+                        darkTheme = false,
                         onBack = { backActions++ }
                     )
                 }
@@ -204,6 +206,7 @@ class SettingsReadPresentationTest {
                         onRetryRead = viewModel::retryRead,
                         hasWriteError = false,
                         onRetryWrite = {},
+                        darkTheme = false,
                         onBack = { backActions++ }
                     )
                 }
@@ -283,6 +286,7 @@ class SettingsReadPresentationTest {
                         onRetryRead = viewModel::retryRead,
                         hasWriteError = error != null,
                         onRetryWrite = viewModel::retryWrite,
+                        darkTheme = false,
                         onBack = { backActions++ }
                     )
                 }

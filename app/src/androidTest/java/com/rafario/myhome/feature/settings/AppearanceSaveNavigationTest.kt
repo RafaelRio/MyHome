@@ -116,7 +116,8 @@ class AppearanceSaveNavigationTest {
                                     onColorSourceSelected = appearance::updateColorSource,
                                     onRetryRead = appearance::retryRead,
                                     hasWriteError = error != null,
-                                    onRetryWrite = appearance::retryWrite
+                                    onRetryWrite = appearance::retryWrite,
+                                    darkTheme = false
                                 )
                             }
                         }
