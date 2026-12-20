@@ -5,7 +5,7 @@
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
 **Ejecución:** F001 cerrada el 20/12/2026 por decisión explícita del usuario, con las limitaciones de validación registradas en la matriz.
 
-**Estado de implementación:** cierre aceptado. La revisión de producción es `1cab091`. Sigue la extracción de [MyHomeApp y MyHomeNavHost](../../ROADMAP.md#extracción-de-myhomeapp-y-myhomenavhost) como tarea técnica independiente.
+**Estado de implementación:** cierre aceptado y registrado en `d994afa`. La revisión de producción validada es `1cab091`. Sigue la extracción de [MyHomeApp y MyHomeNavHost](../../ROADMAP.md#extracción-de-myhomeapp-y-myhomenavhost) como tarea técnica independiente.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
