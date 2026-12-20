@@ -5,7 +5,7 @@
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
 **Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Estado de implementación:** F001-T06.5 cerrada. F001-T06.6 pendiente de inicio.
+**Estado de implementación:** F001-T06.6 cerrada. F001-T07 pendiente de inicio.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -128,6 +128,8 @@ revisa el cambio y actualiza este registro antes de avanzar.
      - `F001-T06.5.2` Reintentar el cambio fallido mediante el mismo flujo de guardado y su exclusión. Comprobar éxito y fallo repetido con repositorio controlado. **Verificada y cerrada.**
      - `F001-T06.5.3` Conectar el aviso y el callback de reintento en Ajustes. Verificar los grupos editables tras el fallo, las marcas confirmadas, Volver y la recuperación visible. **Verificada y cerrada.**
   6. `F001-T06.6` Ejecutar pruebas de fallo y recuperación con un repositorio de prueba y comprobar la salida de Ajustes durante el guardado.
+     - `F001-T06.6.1` Verificar con una escritura suspendida que salir de Ajustes conserva el ViewModel de actividad y permite completar el guardado. Reabrir Ajustes y comprobar la selección confirmada. **Verificada y cerrada.**
+     - `F001-T06.6.2` Verificar la recreación de la actividad durante el guardado y ejecutar la regresión de fallos y recuperación de lectura y escritura. Registrar el alcance cubierto de CA-09 y CA-13 y las comprobaciones que queden para F001-T07 y F001-T08. **Verificada y cerrada.**
 - **Validación y evidencia esperada.** Pruebas de ambos fallos y reintentos, navegación disponible, ausencia de falsa confirmación y evidencia de que se puede completar el guardado al volver desde Ajustes.
 
 ## F001-T07 — Aplicar tema y fuente de color en Material 3
@@ -180,11 +182,11 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | CA-06 | RF-05 | F001-T07, F001-T08 | Pendiente |
 | CA-07 | RF-06 | F001-T07, F001-T08 | Pendiente |
 | CA-08 | RF-06 | F001-T07, F001-T08 | Pendiente |
-| CA-09 | RF-07 | F001-T08 | Pendiente |
+| CA-09 | RF-07 | F001-T08 | Abierto. Guardado en curso verificado al salir de Ajustes y recrear la actividad con repositorio controlado. Pendiente completar la validación con persistencia real, segundo plano y terminación del proceso. |
 | CA-10 | RF-08 | F001-T08 | Pendiente |
 | CA-11 | RF-09 | F001-T08 | Pendiente |
 | CA-12 | RF-05, RF-06 | F001-T08 | Pendiente |
-| CA-13 | RF-07 | F001-T06, F001-T08 | Abierto. Avisos, reintentos de lectura y escritura, conservación de preferencias confirmadas y Volver verificados con repositorio controlado. Pendientes el tema predeterminado ante fallo de lectura en la raíz y la regresión integrada. |
+| CA-13 | RF-07 | F001-T06, F001-T08 | Abierto. Avisos, reintentos de lectura y escritura, conservación de preferencias confirmadas y Volver verificados con repositorio controlado. Regresión de recuperación de Ajustes repetida en F001-T06.6. Pendientes el tema predeterminado ante fallo de lectura en la raíz y la validación final de la app integrada. |
 | CA-14 | RF-03, RF-04 | F001-T04, F001-T08 | Verificado en Android 17 mediante recreación instrumentada, regreso desde Recientes con el mismo PID y reapertura de la tarea previa con PID nuevo. Regresión final pendiente. |
 | CA-15 | RF-02 | F001-T08 | Pendiente |
 
@@ -285,6 +287,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T06.5.1 | Registro de fallos de escritura | Pixel 10 (AVD), Android 17 | Verificada y cerrada | Las pruebas confirmaron solicitud tipada y causa original de ambos campos, preferencias confirmadas intactas, limpieza y sustitución del fallo al aceptar otra escritura y conservación del estado ante acciones rechazadas. isSaving se libera tras éxito, fallo y cancelación, y la cancelación queda fuera del estado de error. Las pruebas unitarias del repositorio confirmaron Result.failure con causa original y propagación de cancelación para ambas escrituras. Pasaron las regresiones de lectura, reintento de lectura y guardado. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 40 s. XML: 16 unitarias y 40 instrumentadas sin fallos, errores ni omisiones. CA-13 sigue abierto hasta validar el aviso y el reintento de escritura integrados. |
 | F001-T06.5.2 | Reintento de escrituras de Apariencia | Pixel 10 (AVD), Android 17 | Verificada y cerrada | retryWrite reutiliza savePreference. Tres pruebas con repositorio controlado confirmaron ausencia de escritura sin error pendiente, reenvío del mismo campo y valor en ambos tipos de solicitud, nueva causa ante fallo repetido, exclusión de escrituras, conservación del error si la lectura impide reintentar, limpieza tras éxito y cambio visible solo tras la emisión del repositorio. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 39 s. XML: 16 unitarias y 43 instrumentadas sin fallos, errores ni omisiones. CA-13 sigue abierto hasta validar el aviso y el reintento integrados. |
 | F001-T06.5.3 | Aviso y reintento de escritura en Ajustes | Pixel 10 (AVD), Android 17 | Verificada y cerrada | La revisión confirmó la conexión del estado y del callback desde MainActivity. Las pruebas verificaron la prioridad de carga y error de lectura, seguida de guardado y fallo de escritura con lectura válida. Con repositorio controlado se comprobaron el aviso tras cada fallo, las marcas confirmadas, las opciones compatibles editables, el reenvío del mismo cambio, el bloqueo de los grupos durante el reintento, la desaparición del aviso al tener éxito, la actualización tras confirmación y la sustitución del fallo por una selección nueva. Volver siguió disponible. Pasaron assembleDebug, testDebugUnitTest y connectedDebugAndroidTest en 44 s. XML: 16 unitarias y 44 instrumentadas sin fallos, errores ni omisiones. CA-13 sigue abierto. |
+| F001-T06.5 | Commit de errores y reintento de escritura | `3c2501f` · `feat: handle appearance preference write failures` | Verificado por el agente | Incluye los ocho archivos recomendados de producción, pruebas y seguimiento. El índice y el árbol de trabajo estaban limpios antes de registrar el commit. |
+| F001-T06.6.1 | Guardado durante salida y regreso a Ajustes | Pixel 10 (AVD), Android 17 | Verificada y cerrada | La prueba inicial pasó en 15 s. En una actividad de prueba se montaron NavDisplay, los destinos y los ViewModels de producción con un repositorio controlado. Volver mostró Inicio con la escritura pendiente. Una sola operación terminó con Ajustes fuera de pantalla y al reabrir el destino se mostró la selección confirmada. |
+| F001-T06.6.2 | Recreación durante guardado y regresión de recuperación | Pixel 10 (AVD), Android 17 | Verificada y cerrada | Tras ActivityScenario.recreate se conservó la misma instancia del ViewModel, Ajustes mostró Guardando… con las cinco opciones deshabilitadas y la selección anterior, y la única escritura terminó con la nueva selección confirmada. Las regresiones de lectura, escritura, reintentos y navegación pasaron. assembleDebug y connectedDebugAndroidTest completaron en 49 s junto con la comprobación de la tarea unitaria. testDebugUnitTest se volvió a ejecutar con --rerun. XML: 16 unitarias y 46 instrumentadas sin fallos, errores ni omisiones. CA-09 y CA-13 siguen abiertos en su alcance completo. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada
