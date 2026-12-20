@@ -42,7 +42,8 @@ fun SettingsScreen(
     onRetryRead: () -> Unit,
     hasWriteError: Boolean,
     onRetryWrite: () -> Unit,
-    darkTheme: Boolean
+    darkTheme: Boolean,
+    dynamicColorAvailable: Boolean
 ) {
     val appearancePreferences =
         if (appearanceUiState is AppearanceUiState.Success) {
@@ -51,7 +52,6 @@ fun SettingsScreen(
             AppearancePreferences()
         }
 
-    val dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val presentationState = when (appearanceUiState) {
         is AppearanceUiState.Error -> AppearancePresentationState.ReadError
 

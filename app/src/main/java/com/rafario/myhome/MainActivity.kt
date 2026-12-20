@@ -1,5 +1,6 @@
 package com.rafario.myhome
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -16,6 +17,7 @@ import com.rafario.myhome.feature.home.HomeScreen
 import com.rafario.myhome.feature.settings.AppearanceUiState
 import com.rafario.myhome.feature.settings.AppearanceViewModel
 import com.rafario.myhome.feature.settings.AppearanceViewModelFactory
+import com.rafario.myhome.feature.settings.ColorSource
 import com.rafario.myhome.feature.settings.SettingsScreen
 import com.rafario.myhome.feature.settings.ThemeMode
 import com.rafario.myhome.feature.settings.data.DataStoreAppearancePreferencesRepository
@@ -23,6 +25,7 @@ import com.rafario.myhome.feature.settings.data.appearanceDataStore
 import com.rafario.myhome.navigation.MyHomeDestination
 import com.rafario.myhome.navigation.MyHomeNavigationViewModel
 import com.rafario.myhome.ui.theme.MyHomeTheme
+import com.rafario.myhome.ui.theme.resolveColorSource
 import com.rafario.myhome.ui.theme.resolveDarkTheme
 
 class MainActivity : ComponentActivity() {
@@ -52,7 +55,24 @@ class MainActivity : ComponentActivity() {
                 themeMode = themeMode,
                 systemInDarkTheme = isSystemInDarkTheme()
             )
-            MyHomeTheme(darkTheme = darkTheme, dynamicColor = false) {
+
+            val colorSource = when (val state = appearanceUiState) {
+                is AppearanceUiState.Success ->
+                    state.appearancePreferences.colorSource
+
+                else -> ColorSource.Own
+            }
+            val dynamicColorAvailable =
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+            val effectiveColorSource = resolveColorSource(
+                colorSource = colorSource,
+                dynamicColorAvailable = dynamicColorAvailable
+            )
+            MyHomeTheme(
+                darkTheme = darkTheme,
+                dynamicColor = effectiveColorSource == ColorSource.Dynamic
+            ) {
                 val backStack by navigationViewModel.backStack.collectAsStateWithLifecycle()
 
                 NavDisplay(
@@ -80,7 +100,8 @@ class MainActivity : ComponentActivity() {
                                 onRetryRead = appearanceViewModel::retryRead,
                                 hasWriteError = writeError != null,
                                 onRetryWrite = appearanceViewModel::retryWrite,
-                                darkTheme = darkTheme
+                                darkTheme = darkTheme,
+                                dynamicColorAvailable = dynamicColorAvailable
                             )
                         }
                     })

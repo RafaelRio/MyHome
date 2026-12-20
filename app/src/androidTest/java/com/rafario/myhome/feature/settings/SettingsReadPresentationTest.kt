@@ -60,7 +60,8 @@ class SettingsReadPresentationTest {
                     onRetryRead = {},
                     hasWriteError = hasWriteError.value,
                     onRetryWrite = {},
-                    darkTheme = false
+                    darkTheme = false,
+                    dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 )
             }
         }
@@ -144,6 +145,7 @@ class SettingsReadPresentationTest {
                         hasWriteError = false,
                         onRetryWrite = {},
                         darkTheme = false,
+                        dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
                         onBack = { backActions++ }
                     )
                 }
@@ -207,6 +209,7 @@ class SettingsReadPresentationTest {
                         hasWriteError = false,
                         onRetryWrite = {},
                         darkTheme = false,
+                        dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
                         onBack = { backActions++ }
                     )
                 }
@@ -287,6 +290,7 @@ class SettingsReadPresentationTest {
                         hasWriteError = error != null,
                         onRetryWrite = viewModel::retryWrite,
                         darkTheme = false,
+                        dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
                         onBack = { backActions++ }
                     )
                 }

@@ -5,7 +5,7 @@
 **Referencias:** [SPEC.md](SPEC.md), revisión 2 · [PLAN.md](PLAN.md), aprobado.  
 **Ejecución:** F001-T01, F001-T02 y F001-T03 completadas. F001-T04 completada en el alcance de navegación. F001-T05 completada. CA-03, CA-04 y CA-14 verificados en Android 17. La validación en API 29 de la app integrada, la regresión final y los demás CA siguen pendientes.
 
-**Estado de implementación:** F001-T07.1 cerrada. F001-T07.2 pendiente de inicio.
+**Estado de implementación:** F001-T07.2 cerrada. F001-T07.3 pendiente de validación en API 29–30.
 
 El usuario realiza los pasos de implementación de la aplicación. El agente implementa y ejecuta las pruebas por delegación del usuario. El mentor presenta una sola acción con ubicación,
 justificación, resultado esperado y validación. Tras la confirmación del usuario,
@@ -142,7 +142,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
   1. `F001-T07.1` Conectar a la raíz los tres modos usando las paletas propias de F001-T04.2a. **Verificada y cerrada.**
    - `F001-T07.1a` Resolver el modo efectivo a partir de ThemeMode y del modo del sistema con una función pura. Cubrir las seis combinaciones. **Verificada y cerrada.**
    - `F001-T07.1b` Conectar la resolución a la raíz existente con preferencias confirmadas y fallback System y Own durante carga o fallo de lectura. Compartir el modo efectivo con Ajustes y verificar la paleta propia en Inicio y Ajustes. **Verificada y cerrada.**
-  2. `F001-T07.2` Aplicar la fuente dinámica cuando se elija y esté disponible.
+  2. `F001-T07.2` Aplicar la fuente dinámica cuando se elija y esté disponible. **Verificada y cerrada.**
+   - `F001-T07.2a` Resolver la fuente efectiva a partir de ColorSource y la disponibilidad dinámica con una función pura. Cubrir las cuatro combinaciones y preservar la preferencia guardada. **Verificada y cerrada.**
+   - `F001-T07.2b` Conectar la resolución a MyHomeTheme en la raíz existente. Usar Own durante carga y fallo de lectura, aplicar Dynamic solo con soporte y verificar la paleta efectiva en Inicio y Ajustes. **Verificada y cerrada.**
   3. `F001-T07.3` Conectar disponibilidad a Ajustes y comprobar un valor dinámico guardado en un entorno incompatible.
   4. `F001-T07.4` Comprobar cambios del sistema, contraste y ausencia de recortes en Inicio y Ajustes.
 - **Validación y evidencia esperada.** Registro visual en API 29 y API 31+ compatible. Con Dynamic precargado en entorno incompatible, comprobar paleta propia efectiva y valor almacenado conservado.
@@ -182,8 +184,8 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | CA-04 | RF-04 | F001-T04, F001-T08 | Verificado en las dos pruebas UI en Android 17. Prueba manual previa declarada por el usuario. Regresión final pendiente. |
 | CA-05 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17. Claro y Oscuro prevalecen frente al modo de sistema opuesto en ambos destinos. Regresión final pendiente. |
 | CA-06 | RF-05 | F001-T07, F001-T08 | Verificado en Android 17. Automático sigue el sistema en ambos sentidos en Inicio y Ajustes. Regresión final pendiente. |
-| CA-07 | RF-06 | F001-T07, F001-T08 | Pendiente |
-| CA-08 | RF-06 | F001-T07, F001-T08 | Pendiente |
+| CA-07 | RF-06 | F001-T07, F001-T08 | Verificado en Android 17. Ambas fuentes probadas en Inicio y Ajustes. Regresión final pendiente. |
+| CA-08 | RF-06 | F001-T07, F001-T08 | Abierto. Resolver y UI cubiertos con disponibilidad simulada. La prueba del destino integrado con Dynamic persistido está preparada y pendiente de ejecución en API 29–30. |
 | CA-09 | RF-07 | F001-T08 | Abierto. Guardado en curso verificado al salir de Ajustes y recrear la actividad con repositorio controlado. Pendiente completar la validación con persistencia real, segundo plano y terminación del proceso. |
 | CA-10 | RF-08 | F001-T08 | Pendiente |
 | CA-11 | RF-09 | F001-T08 | Pendiente |
@@ -295,6 +297,9 @@ revisa el cambio y actualiza este registro antes de avanzar.
 | F001-T06.6 | Commit de pruebas de guardado y ciclo de vida | `3210615` · `test: verify appearance saving across navigation and activity recreation` | Verificado por el agente | Incluye AppearanceSaveNavigationTest.kt y los tres documentos de seguimiento. El árbol de trabajo y el índice estaban limpios antes de registrar el commit. |
 | F001-T07.1a | Resolución del modo claro u oscuro efectivo | JVM y Pixel 10 (AVD), Android 17 | Verificada y cerrada | La revisión confirmó que resolveDarkTheme depende solo de sus dos argumentos, sin Android ni Compose. Las seis pruebas JVM verificaron los tres modos con sistema claro y oscuro. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 41 s. XML: 22 unitarias y 46 instrumentadas sin fallos, errores ni omisiones. CA-05 y CA-06 quedan abiertos hasta la validación del tema integrado y los cambios de sistema. |
 | F001-T07.1b | Modo efectivo compartido por Inicio y Ajustes | Pixel 10 (AVD), Android 17 | Verificada y cerrada | La revisión confirmó una sola recogida de AppearanceUiState en la raíz y el mismo darkTheme para MyHomeTheme y Ajustes. Dos pruebas de MainActivity comprobaron por píxel ambas paletas, modos manuales con sistema opuesto, Automático en ambos sentidos, fila no seleccionada de Ajustes, recreación y fallback propio de sistema en Loading y Error con repositorio controlado. Las pruebas restauraron la configuración del emulador y los datos de prueba. El usuario comunicó validación manual satisfactoria de los cambios de tema. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 45 s. XML: 22 unitarias y 48 instrumentadas sin fallos, errores ni omisiones. CA-05 y CA-06 verificados en Android 17 y CA-13 abierto para la validación integrada final. |
+| F001-T07.1 | Commit del modo de tema global | `d35cef2` · `feat: apply saved theme mode across MyHome` | Verificado por el agente | Incluye los diez archivos recomendados de producción, pruebas y seguimiento. El índice y el árbol de trabajo estaban limpios antes de registrar el commit. |
+| F001-T07.2a | Resolución de la fuente de color efectiva | JVM y Pixel 10 (AVD), Android 17 | Verificada y cerrada | Las cuatro combinaciones de ColorSource y disponibilidad pasaron. Por revisión, resolveColorSource solo depende de sus parámetros, sin Android, Compose ni DataStore, y devuelve una fuente efectiva sin escribir la preferencia. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 53 s. XML: 26 unitarias y 48 instrumentadas sin fallos, errores ni omisiones. CA-07 y CA-08 siguen abiertos para la integración y su validación por API. |
+| F001-T07.2b | Fuente de color efectiva compartida en la raíz | Pixel 10 (AVD), Android 17 | Verificada y cerrada | La revisión confirmó que MainActivity comparte dynamicColorAvailable con Ajustes y resuelve la paleta a partir de las preferencias confirmadas. La prueba integrada comparó por píxel las paletas propias y de Android en Inicio y Ajustes en Claro, Oscuro y Automático, verificó la fuente tras recreación y Own durante Loading y Error con repositorio controlado. Pasaron también las pruebas de la muestra con esquemas de prueba y de la opción deshabilitada con disponibilidad simulada. El usuario confirmó en el emulador la aplicación de ambas fuentes y los tres colores propios de la muestra. assembleDebug, testDebugUnitTest y connectedDebugAndroidTest pasaron en 48 s. XML: 26 unitarias y 49 instrumentadas sin fallos, errores ni omisiones entre los casos ejecutados. El AVD de API 29 no arrancó (salida 132) y no hay imagen API 30 instalada. La prueba restringida a API 29–30 quedó fuera de esta ejecución. CA-08 sigue abierto para F001-T07.3. |
 
 Registrar resultados observados y declarados por el usuario como tales.
 Identificar comprobaciones pendientes, fallidas o bloqueadas. Cerrar cada

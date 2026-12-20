@@ -1,6 +1,8 @@
 package com.rafario.myhome.ui.theme
 
+import com.rafario.myhome.feature.settings.ColorSource
 import com.rafario.myhome.feature.settings.ThemeMode
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,5 +36,25 @@ class AppearanceThemeResolverTest {
     @Test
     fun darkModeUsesDarkAppearanceWhenSystemIsDark() {
         assertTrue(resolveDarkTheme(ThemeMode.Dark, systemInDarkTheme = true))
+    }
+
+    @Test
+    fun ownRemainsOwnWithoutDynamicSupport() {
+        assertEquals(ColorSource.Own, resolveColorSource(ColorSource.Own, dynamicColorAvailable = false))
+    }
+
+    @Test
+    fun ownRemainsOwnWithDynamicSupport() {
+        assertEquals(ColorSource.Own, resolveColorSource(ColorSource.Own, dynamicColorAvailable = true))
+    }
+
+    @Test
+    fun dynamicFallsBackToOwnWithoutDynamicSupport() {
+        assertEquals(ColorSource.Own, resolveColorSource(ColorSource.Dynamic, dynamicColorAvailable = false))
+    }
+
+    @Test
+    fun dynamicRemainsDynamicWithDynamicSupport() {
+        assertEquals(ColorSource.Dynamic, resolveColorSource(ColorSource.Dynamic, dynamicColorAvailable = true))
     }
 }

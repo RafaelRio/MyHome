@@ -1,11 +1,16 @@
 package com.rafario.myhome
 
 import android.content.res.Configuration
+import android.os.Build
 import android.os.ParcelFileDescriptor
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -16,6 +21,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.feature.settings.AppearancePreferences
 import com.rafario.myhome.feature.settings.AppearancePreferencesRepository
@@ -51,6 +57,7 @@ class AppearanceThemeIntegrationTest {
         val originalPreferences = runBlocking { withTimeout(5_000) { store.data.first() } }
         val originalNightMode = currentNightMode()
         try {
+            saveSource(repository, ColorSource.Own)
             setSystemDark(false)
             saveTheme(repository, ThemeMode.Dark)
             assertBothDestinations(DarkSurface, DarkSurfaceContainer)
@@ -96,9 +103,12 @@ class AppearanceThemeIntegrationTest {
             assertSurface(DarkSurface)
 
             composeRule.runOnIdle {
-                check(repository.reads.trySend(Result.success(AppearancePreferences(ThemeMode.Light))).isSuccess)
+                check(repository.reads.trySend(Result.success(AppearancePreferences(ThemeMode.Light, ColorSource.Dynamic))).isSuccess)
             }
-            assertSurface(LightSurface)
+            val expectedLight = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                dynamicLightColorScheme(composeRule.activity).surface
+            } else LightSurface
+            assertSurface(expectedLight)
 
             composeRule.runOnIdle {
                 check(repository.reads.trySend(Result.failure(IllegalStateException("Read failed"))).isSuccess)
@@ -114,6 +124,75 @@ class AppearanceThemeIntegrationTest {
             assertSurface(LightSurface)
         } finally {
             nightCommand(originalNightMode)
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 31)
+    fun dynamicSourceUsesDevicePaletteInBothDestinationsAndSurvivesRecreation() {
+        val store = composeRule.activity.applicationContext.appearanceDataStore
+        val repository = DataStoreAppearancePreferencesRepository(store)
+        val originalPreferences = runBlocking { withTimeout(5_000) { store.data.first() } }
+        val originalNightMode = currentNightMode()
+        try {
+            setSystemDark(false)
+            saveTheme(repository, ThemeMode.Dark)
+            saveSource(repository, ColorSource.Dynamic)
+            val dark = dynamicDarkColorScheme(composeRule.activity)
+            val light = dynamicLightColorScheme(composeRule.activity)
+            assertBothDestinations(dark.surface, dark.surfaceContainer, darkTheme = true, expectedSource = R.string.settings_color_source_dynamic_label)
+
+            setSystemDark(true)
+            saveTheme(repository, ThemeMode.Light)
+            assertBothDestinations(
+                light.surface, light.surfaceContainerLowest, recreate = true, darkTheme = false,
+                expectedSource = R.string.settings_color_source_dynamic_label
+            )
+
+            saveTheme(repository, ThemeMode.System)
+            assertBothDestinations(dark.surface, dark.surfaceContainer, darkTheme = true, expectedSource = R.string.settings_color_source_dynamic_label)
+            setSystemDark(false)
+            assertBothDestinations(light.surface, light.surfaceContainerLowest, darkTheme = false, expectedSource = R.string.settings_color_source_dynamic_label)
+            setSystemDark(true)
+            assertBothDestinations(dark.surface, dark.surfaceContainer, darkTheme = true, expectedSource = R.string.settings_color_source_dynamic_label)
+            assertEquals(ColorSource.Dynamic, runBlocking {
+                withTimeout(5_000) { repository.observeAppearancePreferences().first().getOrThrow().colorSource }
+            })
+
+            saveSource(repository, ColorSource.Own)
+            assertBothDestinations(DarkSurface, DarkSurfaceContainer)
+        } finally {
+            try {
+                runBlocking { withTimeout(5_000) { store.updateData { originalPreferences } } }
+            } finally {
+                nightCommand(originalNightMode)
+            }
+        }
+    }
+
+    @Test
+    @SdkSuppress(maxSdkVersion = 30)
+    fun unsupportedDeviceKeepsStoredDynamicWhileDisplayingOwnPaletteAndDisabledOption() {
+        val store = composeRule.activity.applicationContext.appearanceDataStore
+        val repository = DataStoreAppearancePreferencesRepository(store)
+        val originalPreferences = runBlocking { withTimeout(5_000) { store.data.first() } }
+        try {
+            saveTheme(repository, ThemeMode.Dark)
+            saveSource(repository, ColorSource.Dynamic)
+            assertSurface(DarkSurface)
+            composeRule.onNodeWithText(text(R.string.common_settings)).performClick()
+            assertSurface(DarkSurface)
+            composeRule.onNodeWithText(text(R.string.settings_color_source_own_label))
+                .performScrollTo().assertIsSelected()
+            composeRule.onNodeWithText(text(R.string.settings_color_source_dynamic_label))
+                .performScrollTo().assertIsNotEnabled().assertHasNoClickAction()
+            composeRule.onNodeWithText(text(R.string.settings_color_source_dynamic_saved_message))
+                .performScrollTo().assertIsDisplayed()
+            assertEquals(ColorSource.Dynamic, runBlocking {
+                withTimeout(5_000) { repository.observeAppearancePreferences().first().getOrThrow().colorSource }
+            })
+        } finally {
+            runBlocking { withTimeout(5_000) { store.updateData { originalPreferences } } }
         }
     }
 
@@ -133,7 +212,17 @@ class AppearanceThemeIntegrationTest {
         runBlocking { withTimeout(5_000) { repository.updateThemeMode(mode).getOrThrow() } }
     }
 
-    private fun assertBothDestinations(surface: Color, rowColor: Color, recreate: Boolean = false) {
+    private fun saveSource(repository: DataStoreAppearancePreferencesRepository, source: ColorSource) {
+        runBlocking { withTimeout(5_000) { repository.updateColorSource(source).getOrThrow() } }
+    }
+
+    private fun assertBothDestinations(
+        surface: Color,
+        rowColor: Color,
+        recreate: Boolean = false,
+        darkTheme: Boolean = surface == DarkSurface,
+        expectedSource: Int = R.string.settings_color_source_own_label
+    ) {
         composeRule.onNodeWithText(text(R.string.home_welcome_title)).assertExists()
         assertSurface(surface)
         composeRule.onNodeWithText(text(R.string.common_settings)).performClick()
@@ -142,7 +231,8 @@ class AppearanceThemeIntegrationTest {
             composeRule.onNodeWithText(text(R.string.settings_theme_light_label)).assertIsSelected()
         }
         assertSurface(surface)
-        val unselectedLabel = if (surface == DarkSurface) {
+        composeRule.onNodeWithText(text(expectedSource)).assertIsSelected()
+        val unselectedLabel = if (darkTheme) {
             R.string.settings_theme_light_label
         } else {
             R.string.settings_theme_dark_label

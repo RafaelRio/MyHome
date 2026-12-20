@@ -1,5 +1,6 @@
 package com.rafario.myhome.feature.settings
 
+import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
@@ -117,7 +118,8 @@ class AppearanceSaveNavigationTest {
                                     onRetryRead = appearance::retryRead,
                                     hasWriteError = error != null,
                                     onRetryWrite = appearance::retryWrite,
-                                    darkTheme = false
+                                    darkTheme = false,
+                                    dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                                 )
                             }
                         }
