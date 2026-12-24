@@ -6,11 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
 import com.rafario.myhome.feature.settings.AppearanceViewModel
-import com.rafario.myhome.feature.settings.AppearanceViewModelFactory
-import com.rafario.myhome.feature.settings.data.DataStoreAppearancePreferencesRepository
-import com.rafario.myhome.feature.settings.data.appearanceDataStore
 import com.rafario.myhome.navigation.MyHomeNavigationViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,12 +17,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val navigationViewModel = ViewModelProvider(this)[MyHomeNavigationViewModel::class.java]
-
-        val preferences = applicationContext.appearanceDataStore
-        val repo = DataStoreAppearancePreferencesRepository(preferences)
-        val factory = AppearanceViewModelFactory(repo)
-
-        val appearanceViewModel = ViewModelProvider(this, factory)[AppearanceViewModel::class.java]
+        val appearanceViewModel = ViewModelProvider(this)[AppearanceViewModel::class.java]
 
         setContent {
             MyHomeApp(

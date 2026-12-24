@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.rafario.myhome.MainActivity
+import com.rafario.myhome.navigation.MyHomeNavigationViewModel
 import org.junit.Assert.assertSame
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -13,22 +14,25 @@ import org.junit.runner.RunWith
 class AppearanceActivityScopeTest {
 
     @Test
-    fun activityRecreationReusesTheWiredAppearanceViewModel() {
+    fun activityRecreationReusesTheAppearanceAndNavigationViewModels() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            lateinit var original: AppearanceViewModel
+            lateinit var originalAppearance: AppearanceViewModel
+            lateinit var originalNavigation: MyHomeNavigationViewModel
             val lookupOnlyFactory = object : ViewModelProvider.Factory {
                 override fun <T : ViewModel> create(modelClass: Class<T>): T =
                     error("MainActivity should have already created ${modelClass.name}")
             }
 
             scenario.onActivity { activity ->
-                original = ViewModelProvider(activity, lookupOnlyFactory)[AppearanceViewModel::class.java]
+                val provider = ViewModelProvider(activity, lookupOnlyFactory)
+                originalAppearance = provider[AppearanceViewModel::class.java]
+                originalNavigation = provider[MyHomeNavigationViewModel::class.java]
             }
             scenario.recreate()
             scenario.onActivity { activity ->
-                val recreated =
-                    ViewModelProvider(activity, lookupOnlyFactory)[AppearanceViewModel::class.java]
-                assertSame(original, recreated)
+                val provider = ViewModelProvider(activity, lookupOnlyFactory)
+                assertSame(originalAppearance, provider[AppearanceViewModel::class.java])
+                assertSame(originalNavigation, provider[MyHomeNavigationViewModel::class.java])
             }
         }
     }

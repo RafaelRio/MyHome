@@ -39,7 +39,7 @@ class AppearanceViewModelTest {
     @Before
     fun createViewModel() {
         instrumentation.runOnMainSync {
-            val factory = AppearanceViewModelFactory(repository)
+            val factory = TestAppearanceViewModelFactory(repository)
             viewModel = ViewModelProvider(owner, factory)[AppearanceViewModel::class.java]
         }
     }

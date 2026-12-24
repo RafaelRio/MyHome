@@ -91,7 +91,7 @@ class AppearanceSaveNavigationTest {
     private fun mountNavigation(): AppearanceViewModel {
         lateinit var appearance: AppearanceViewModel
         composeRule.activityRule.scenario.onActivity { activity ->
-            appearance = ViewModelProvider(activity, AppearanceViewModelFactory(repository))[
+            appearance = ViewModelProvider(activity, TestAppearanceViewModelFactory(repository))[
                 AppearanceViewModel::class.java
             ]
             val navigation = ViewModelProvider(activity)[MyHomeNavigationViewModel::class.java]

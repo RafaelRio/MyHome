@@ -126,7 +126,7 @@ class SettingsReadPresentationTest {
         }
         lateinit var viewModel: AppearanceViewModel
         composeRule.runOnUiThread {
-            viewModel = ViewModelProvider(owner, AppearanceViewModelFactory(repository))[
+            viewModel = ViewModelProvider(owner, TestAppearanceViewModelFactory(repository))[
                 AppearanceViewModel::class.java
             ]
         }
@@ -191,7 +191,7 @@ class SettingsReadPresentationTest {
         }
         lateinit var viewModel: AppearanceViewModel
         composeRule.runOnUiThread {
-            viewModel = ViewModelProvider(owner, AppearanceViewModelFactory(repository))[
+            viewModel = ViewModelProvider(owner, TestAppearanceViewModelFactory(repository))[
                 AppearanceViewModel::class.java
             ]
         }
@@ -270,7 +270,7 @@ class SettingsReadPresentationTest {
         }
         lateinit var viewModel: AppearanceViewModel
         composeRule.runOnUiThread {
-            viewModel = ViewModelProvider(owner, AppearanceViewModelFactory(repository))[
+            viewModel = ViewModelProvider(owner, TestAppearanceViewModelFactory(repository))[
                 AppearanceViewModel::class.java
             ]
         }

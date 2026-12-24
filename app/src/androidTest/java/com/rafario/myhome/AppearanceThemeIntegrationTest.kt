@@ -26,7 +26,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.feature.settings.AppearancePreferences
 import com.rafario.myhome.feature.settings.AppearancePreferencesRepository
 import com.rafario.myhome.feature.settings.AppearanceViewModel
-import com.rafario.myhome.feature.settings.AppearanceViewModelFactory
+import com.rafario.myhome.feature.settings.TestAppearanceViewModelFactory
 import com.rafario.myhome.feature.settings.ColorSource
 import com.rafario.myhome.feature.settings.ThemeMode
 import com.rafario.myhome.feature.settings.data.DataStoreAppearancePreferencesRepository
@@ -90,7 +90,7 @@ class AppearanceThemeIntegrationTest {
             // Install the controlled ViewModel before MainActivity mounts its real root again.
             composeRule.activityRule.scenario.onActivity { activity ->
                 activity.viewModelStore.clear()
-                ViewModelProvider(activity, AppearanceViewModelFactory(repository))[
+                ViewModelProvider(activity, TestAppearanceViewModelFactory(repository))[
                     AppearanceViewModel::class.java
                 ]
             }

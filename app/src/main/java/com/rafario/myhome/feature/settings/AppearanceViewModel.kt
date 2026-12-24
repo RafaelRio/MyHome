@@ -2,14 +2,17 @@ package com.rafario.myhome.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
-class AppearanceViewModel(
+@HiltViewModel
+class AppearanceViewModel @Inject constructor(
     private val repository: AppearancePreferencesRepository
 ) : ViewModel() {
 
