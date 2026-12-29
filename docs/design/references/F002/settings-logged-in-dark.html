@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustes — Sesión iniciada — Dark | MyHome</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3A6945',
+        'light-on-primary': '#E8FFE8',
+        'light-primary-container': '#BBEFC2',
+        'light-on-primary-container': '#2C5B39',
+        'light-secondary': '#516453',
+        'light-on-secondary': '#E9FFE8',
+        'light-secondary-container': '#D3E8D3',
+        'light-on-secondary-container': '#435646',
+        'light-tertiary': '#596432',
+        'light-on-tertiary': '#F4FFC1',
+        'light-tertiary-container': '#EBF7B7',
+        'light-on-tertiary-container': '#545F2D',
+        'light-error': '#A83836',
+        'light-on-error': '#FFF7F6',
+        'light-error-container': '#FA746F',
+        'light-on-error-container': '#6E0A12',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#36322B',
+        'light-surface': '#FFF8F2',
+        'light-surface-dim': '#E1D9CF',
+        'light-surface-bright': '#FFF8F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EB',
+        'light-surface-container': '#F4EDE4',
+        'light-surface-container-high': '#EEE7DE',
+        'light-surface-container-highest': '#E9E1D7',
+        'light-on-surface': '#36322B',
+        'light-surface-variant': '#E9E1D7',
+        'light-on-surface-variant': '#635E56',
+        'light-outline': '#7F7A71',
+        'light-outline-variant': '#B8B1A7',
+        'light-inverse-surface': '#100E0B',
+        'light-inverse-on-surface': '#A19C97',
+        'light-inverse-primary': '#C8FED0',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A9D0AD',
+        'dark-on-primary': '#25472D',
+        'dark-primary-container': '#375A3F',
+        'dark-on-primary-container': '#C5EDC9',
+        'dark-secondary': '#B7CCB7',
+        'dark-on-secondary': '#324535',
+        'dark-secondary-container': '#2E4030',
+        'dark-on-secondary-container': '#B0C5B0',
+        'dark-tertiary': '#F5FFC5',
+        'dark-on-tertiary': '#596432',
+        'dark-tertiary-container': '#E5F1B2',
+        'dark-on-tertiary-container': '#515B2A',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-background': '#100E0B',
+        'dark-on-background': '#ECE4DA',
+        'dark-surface': '#100E0B',
+        'dark-surface-dim': '#100E0B',
+        'dark-surface-bright': '#2F2C25',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#15130F',
+        'dark-surface-container': '#1C1914',
+        'dark-surface-container-high': '#221F1A',
+        'dark-surface-container-highest': '#29251F',
+        'dark-on-surface': '#ECE4DA',
+        'dark-surface-variant': '#29251F',
+        'dark-on-surface-variant': '#B1AAA1',
+        'dark-outline': '#7A756C',
+        'dark-outline-variant': '#4C4740',
+        'dark-inverse-surface': '#FFF8F2',
+        'dark-inverse-on-surface': '#585550',
+        'dark-inverse-primary': '#43674A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-sm-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<div class="min-h-[884px] w-full max-w-3xl mx-auto flex flex-col bg-dark-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Edge-to-Edge safe top padding, contextual back button) -->
+    <header class="w-full px-lg pt-2xl pb-md flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver a Inicio" class="inline-flex items-center justify-center min-h-touch-target min-w-touch-target rounded-full bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant/40 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary shrink-0">
+                <span class="material-symbols-rounded text-title-lg" aria-hidden="true">arrow_back</span>
+            </button>
+        </div>
+
+        <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Ajustes</h1>
+    </header>
+
+    <!-- Main Scrollable Content (Edge-to-Edge safe bottom padding) -->
+    <main class="flex-1 px-lg pt-md pb-3xl flex flex-col gap-2xl">
+
+        <!-- Account Section (Signed In) -->
+        <section aria-labelledby="account-heading" class="flex flex-col gap-md">
+            <h2 id="account-heading" class="font-title text-title-lg text-dark-on-surface px-xs" data-design-text-token="title-lg">
+                Cuenta
+            </h2>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-dark-surface-container-low p-lg border border-dark-outline-variant/40 flex flex-col gap-lg">
+                <div class="flex items-start gap-lg flex-wrap sm:flex-nowrap">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9VB9-xtbRekvDvP4BZqVLIUPpYzKK4OCZ-UaEAA0XcV8ZzPhGSEgh-4eHPvph4qCb74adoMKaeFBITyfZpyiSMQjJ5wWA3Xf8oIW4ZZrs3r6XsdoYHm0VCT77kxgT3v7GSI7FxSpQJJpGT6KDv5noN8dYdbwuvK2LZv2y7EO7P_xh0M78eeTeMbtmsRPWGlyoQoLKgzMJB4uWAyH1zaZRuJpisAEHaz49k9t2UorAFrXd5ZIQWYyPN7Pp" alt="Foto de perfil de Alex García" class="w-14 h-14 rounded-full object-cover border border-dark-outline-variant/40 shrink-0">
+
+                    <div class="flex flex-col items-start gap-xs flex-1 min-w-0">
+                        <h3 class="font-title text-title-md text-dark-on-surface text-pretty break-words w-full" data-design-text-token="title-md">
+                            Alex García
+                        </h3>
+                        <p class="font-body text-body-md text-dark-on-surface-variant break-all w-full" data-design-text-token="body-md">
+                            alex@example.com
+                        </p>
+                        <span class="mt-xs inline-flex items-center gap-xs px-md py-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container max-w-full flex-wrap">
+                <span class="material-symbols-rounded text-label-lg text-dark-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md text-dark-on-secondary-container" data-design-text-token="label-md">Sesión iniciada</span>
+              </span>
+                    </div>
+                </div>
+
+                <footer class="pt-md border-t border-dark-outline-variant/30 flex items-center justify-end">
+                    <!-- COMPONENT: button-with-icon -->
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm min-h-touch-target px-xl rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant/50 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                        <span class="material-symbols-rounded text-title-md text-dark-on-surface-variant" aria-hidden="true">logout</span>
+                        <span class="font-label text-label-lg" data-design-text-token="label-lg">Cerrar sesión</span>
+                    </button>
+                </footer>
+            </article>
+        </section>
+
+        <!-- Appearance Section -->
+        <section aria-labelledby="appearance-heading" class="flex flex-col gap-md">
+            <h2 id="appearance-heading" class="font-title text-title-lg text-dark-on-surface px-xs" data-design-text-token="title-lg">
+                Apariencia
+            </h2>
+
+            <div class="flex flex-col gap-md">
+
+                <!-- Card 1: Tema de la aplicación -->
+                <!-- COMPONENT: card-elevated -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-dark-surface-container-low p-lg border border-dark-outline-variant/40 flex flex-col gap-md">
+                    <header class="px-xs">
+                        <h3 id="theme-group-label" class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">
+                            Tema de la aplicación
+                        </h3>
+                    </header>
+
+                    <div role="radiogroup" aria-labelledby="theme-group-label" class="flex flex-col gap-sm" data-radio-group="theme">
+
+                        <!-- Option: Automático (Selected by default) -->
+                        <button type="button" role="radio" aria-checked="true" data-radio-option="auto" class="w-full min-h-touch-target p-md rounded-md bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary/40 flex items-center justify-between gap-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <span class="flex items-center gap-md flex-1 min-w-0">
+                  <span class="w-10 h-10 rounded-sm bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="material-symbols-rounded text-title-lg">brightness_auto</span>
+                  </span>
+                  <span class="flex flex-col flex-1 min-w-0">
+                    <span class="font-title text-title-md text-dark-on-secondary-container" data-design-text-token="title-md">Automático</span>
+                    <span class="font-body text-body-md text-dark-on-secondary-container text-pretty" data-design-text-token="body-md">Sigue el tema del dispositivo.</span>
+                  </span>
+                </span>
+                            <span class="material-symbols-rounded text-title-lg text-dark-primary shrink-0" data-radio-icon style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+                        </button>
+
+                        <!-- Option: Claro -->
+                        <button type="button" role="radio" aria-checked="false" data-radio-option="light" class="w-full min-h-touch-target p-md rounded-md bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant/30 flex items-center justify-between gap-md text-left transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <span class="flex items-center gap-md flex-1 min-w-0">
+                  <span class="w-10 h-10 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="material-symbols-rounded text-title-lg">light_mode</span>
+                  </span>
+                  <span class="flex flex-col flex-1 min-w-0">
+                    <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Claro</span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Utiliza siempre el tema claro.</span>
+                  </span>
+                </span>
+                            <span class="material-symbols-rounded text-title-lg text-dark-on-surface-variant shrink-0" data-radio-icon aria-hidden="true">radio_button_unchecked</span>
+                        </button>
+
+                        <!-- Option: Oscuro -->
+                        <button type="button" role="radio" aria-checked="false" data-radio-option="dark" class="w-full min-h-touch-target p-md rounded-md bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant/30 flex items-center justify-between gap-md text-left transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <span class="flex items-center gap-md flex-1 min-w-0">
+                  <span class="w-10 h-10 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="material-symbols-rounded text-title-lg">dark_mode</span>
+                  </span>
+                  <span class="flex flex-col flex-1 min-w-0">
+                    <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Oscuro</span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Utiliza siempre el tema oscuro.</span>
+                  </span>
+                </span>
+                            <span class="material-symbols-rounded text-title-lg text-dark-on-surface-variant shrink-0" data-radio-icon aria-hidden="true">radio_button_unchecked</span>
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- Card 2: Fuente de color -->
+                <!-- COMPONENT: card-elevated -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-dark-surface-container-low p-lg border border-dark-outline-variant/40 flex flex-col gap-md">
+                    <header class="px-xs">
+                        <h3 id="color-source-group-label" class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">
+                            Fuente de color
+                        </h3>
+                    </header>
+
+                    <div role="radiogroup" aria-labelledby="color-source-group-label" class="flex flex-col gap-sm" data-radio-group="color-source">
+
+                        <!-- Option: Colores propios (Selected by default) -->
+                        <button type="button" role="radio" aria-checked="true" data-radio-option="brand" class="w-full min-h-touch-target p-md rounded-md bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary/40 flex items-center justify-between gap-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <span class="flex items-center gap-md flex-1 min-w-0">
+                  <span class="w-10 h-10 rounded-sm bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="material-symbols-rounded text-title-lg">palette</span>
+                  </span>
+                  <span class="flex flex-col gap-xs flex-1 min-w-0">
+                    <span class="flex items-center gap-sm flex-wrap">
+                      <span class="font-title text-title-md text-dark-on-secondary-container" data-design-text-token="title-md">Colores propios</span>
+                        <!-- Approved MyHome dark palette preview -->
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-surface-container-low/80 border border-dark-outline-variant/40" aria-hidden="true">
+                        <span class="w-3 h-3 rounded-full bg-dark-primary"></span>
+                        <span class="w-3 h-3 rounded-full bg-dark-primary-container"></span>
+                        <span class="w-3 h-3 rounded-full bg-dark-surface-container-highest"></span>
+                      </span>
+                    </span>
+                    <span class="font-body text-body-md text-dark-on-secondary-container text-pretty" data-design-text-token="body-md">Utiliza los colores originales de MyHome.</span>
+                  </span>
+                </span>
+                            <span class="material-symbols-rounded text-title-lg text-dark-primary shrink-0" data-radio-icon style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+                        </button>
+
+                        <!-- Option: Colores dinámicos -->
+                        <button type="button" role="radio" aria-checked="false" data-radio-option="dynamic" class="w-full min-h-touch-target p-md rounded-md bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant/30 flex items-center justify-between gap-md text-left transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <span class="flex items-center gap-md flex-1 min-w-0">
+                  <span class="w-10 h-10 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="material-symbols-rounded text-title-lg">wallpaper</span>
+                  </span>
+                  <span class="flex flex-col flex-1 min-w-0">
+                    <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Colores dinámicos</span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Adapta los colores a los de tu dispositivo.</span>
+                  </span>
+                </span>
+                            <span class="material-symbols-rounded text-title-lg text-dark-on-surface-variant shrink-0" data-radio-icon aria-hidden="true">radio_button_unchecked</span>
+                        </button>
+
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    (function () {
+      var groups = document.querySelectorAll('[data-radio-group]');
+      groups.forEach(function (group) {
+        var options = group.querySelectorAll('[role="radio"]');
+        options.forEach(function (option) {
+          option.addEventListener('click', function () {
+            options.forEach(function (item) {
+              var isSelected = item === option;
+              item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+              var radioIcon = item.querySelector('[data-radio-icon]');
+              if (isSelected) {
+                item.classList.remove('bg-dark-surface-container', 'text-dark-on-surface', 'border-dark-outline-variant/30', 'hover:bg-dark-surface-container-high');
+                item.classList.add('bg-dark-secondary-container', 'text-dark-on-secondary-container', 'border-dark-primary/40');
+                if (radioIcon) {
+                  radioIcon.textContent = 'radio_button_checked';
+                  radioIcon.style.fontVariationSettings = "'FILL' 1";
+                  radioIcon.classList.remove('text-dark-on-surface-variant');
+                  radioIcon.classList.add('text-dark-primary');
+                }
+              } else {
+                item.classList.remove('bg-dark-secondary-container', 'text-dark-on-secondary-container', 'border-dark-primary/40');
+                item.classList.add('bg-dark-surface-container', 'text-dark-on-surface', 'border-dark-outline-variant/30', 'hover:bg-dark-surface-container-high');
+                if (radioIcon) {
+                  radioIcon.textContent = 'radio_button_unchecked';
+                  radioIcon.style.fontVariationSettings = '';
+                  radioIcon.classList.remove('text-dark-primary');
+                  radioIcon.classList.add('text-dark-on-surface-variant');
+                }
+              }
+            });
+          });
+        });
+      });
+    })();
+</script>
+
+
+</body></html>

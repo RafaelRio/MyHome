@@ -188,3 +188,74 @@ Los HTML son evidencia estática de composición. Los scripts de selección y at
 ## Uso en futuras pantallas
 
 Reutilizar estos tokens y los componentes existentes cuando encajen. Añadir componentes Compose compartidos cuando exista un uso real, dentro de `:app`. Adelantar en F001 la base de color propia, tipografía y formas antes de completar Inicio. Conectar persistencia y selección del usuario en el orden previsto por el PLAN. Si una nueva pantalla necesita un token o variante, documentar su justificación. Cuando cambie producto o comportamiento, seguir las aprobaciones SDMD antes de implementarlo.
+
+## Cuenta en Ajustes — F002
+
+Diseño aprobado por el usuario el 24/12/2026. Se cotejaron 20 HTML de Stitch con los metadatos de los 20 nodos de F002 y los 12 contextos detallados recuperados de Figma. Los HTML completan el contraste de estilos y geometría de los ocho marcos de conexión, proveedor incompatible, perfil sin foto y perfil mínimo. Se verificaron las 20 correspondencias de estado y tema. La exportación corregida de sesión iniciada en claro coincide con el contexto detallado previamente obtenido del nodo 61:223 en jerarquía, identidad, avatar de 56 px, distintivo, acción de salida y roles cromáticos. La revisión de HTML se basa en estructura, estilos y recursos declarados. La comprobación de renderizado y accesibilidad nativos queda para Compose.
+
+### Jerarquía y medidas
+
+Ajustes conserva Volver, el título y el desplazamiento vertical. Desde F002 se elimina el subtítulo «Personaliza la apariencia de MyHome». Cuenta se sitúa antes de Apariencia. Los marcos miden 412 px de ancho. Las medidas siguientes describen la referencia y orientan Compose. La altura final depende de texto, insets y ancho. La implementación conserva la gestión de insets de F001.
+
+| Elemento | Geometría y tipografía verificadas o adaptación indicada |
+| --- | --- |
+| Ajustes y secciones | En Figma, margen lateral 16 px, 12 px entre el bloque de Volver y el título, 12 px desde el comienzo de Main hasta Cuenta, 24 px entre secciones y 32 px de margen final cuando el contenido alcanza el final. Título Ajustes en Roboto Medium 32/40, headline-lg. Cuenta y Apariencia con inset local 4, línea 28 y Roboto Medium 22, title-lg. Separación de 12 entre encabezado de Cuenta y tarjeta. El control de Volver ocupa 48 × 48 con glifo 22. Conservar su cápsula visible de 40 dp de F001 como adaptación mientras se verifica la equivalencia del encabezado. |
+| Tarjeta de Cuenta | Radio 24, borde de 1 y contenido a 17 px del borde exterior en Figma. Traducir como 16 dp de padding más el borde según el contenedor Compose. Separación interna de 16. Bloque local o de aviso de 48 × 48, radio 20 en la variante sin sesión, glifo 22. Texto principal Roboto Medium 16/24, title-md. Descripción y correo Roboto Regular 14/20, body-md. Separación entre líneas de contenido 4. |
+| Perfil | Avatar circular 56, espacio al texto 16, separación nombre–correo 4. El perfil sin foto conserva un avatar de 56. El mínimo contiene icono de 24 dentro del avatar y distintivo de sesión. Distintivo en cápsula, 12 horizontal y 4 vertical, icono check_circle de 14, gap 4 y línea de texto 16. El pie de salida introduce un separador, 12 de padding superior y un botón de 48 de alto, padding horizontal 20 y gap 8, alineado al final. |
+| Entrada Google | Cápsula a todo el ancho de la tarjeta y mínimo visual de 48 en el marco, marca de 20 y gap de 12. Los valores del marco sirven para comparar. En la acción real prevalecen los activos, proporciones, separación, etiqueta y contraste de Google. Mantener el logotipo multicolor original en claro, oscuro y con dinámicos. [Directrices de marca de Google](https://developers.google.com/identity/branding-guidelines) |
+| Espera | Progreso de 20 junto al título, gap 8, body-md. La restauración usa esqueleto con avatar circular de 56, barras de 128 × 16 y 176 × 12 con radio 8, y cápsulas de 112 × 24 y 144 × 48 en la referencia. Permitir que estos anchos disminuyan con el contenedor. |
+| Avisos | Error con bloque de 48, glifo de 22, título y descripción. Reintento alineado al final, 48 de alto, icono de 16 con 8 de separación al texto. Incompatibilidad bajo un separador, con icono de 16, gap 8 y texto en dos líneas en la referencia. |
+
+### Roles cromáticos
+
+Usar los roles del esquema efectivo de Material 3 tanto con colores propios como con dinámicos.
+
+| Elemento | Roles verificados |
+| --- | --- |
+| Fondo, tarjeta y texto | surface, surfaceContainerLow, onSurface y onSurfaceVariant. Borde de tarjeta y fotografía outlineVariant al 40 %. |
+| Sin sesión y perfil mínimo | Bloque o avatar surfaceContainerHigh con account_circle en onSurfaceVariant. El perfil mínimo conserva el distintivo y la salida. |
+| Perfil sin foto | Círculo de 56 con primaryContainer/onPrimaryContainer. Iniciales title-lg (22/28, peso 500). Aplicar a la inicial del correo cuando falte el nombre. |
+| Distintivo de sesión | secondaryContainer/onSecondaryContainer. Icono check_circle relleno en primary y etiqueta label-md (12/16, peso 500). |
+| Salida | Cápsula surfaceContainerHigh/onSurface, glifo logout en onSurfaceVariant y borde outlineVariant al 50 %. Durante el cierre, surfaceContainer/onSurfaceVariant y borde al 30 %. |
+| Progreso y esqueleto | Indicador primary, texto onSurfaceVariant y bloques surfaceContainerHigh y surfaceContainerHighest en ambos temas. Divisor outlineVariant al 30 %. |
+| Error de conexión y autenticación | Bloque de 48 con radio 16 y error_outline de 22, errorContainer/onErrorContainer. Reintento primary/onPrimary, refresh de 16, padding horizontal 20 y label-lg. |
+| Proveedor incompatible | Tarjeta sin acción de Cuenta. Bloque local de 48 con radio 20, divisor outlineVariant al 30 %, padding superior del aviso 12, icono info de 16 con separación 8 y texto body-sm (12/16) en onSurfaceVariant. |
+
+### Componentes y recursos
+
+- Reutilizar encabezado de Ajustes, sección Apariencia, recursos de Volver, tipografía Roboto, formas, iconos Rounded y patrones de progreso y aviso de F001. Evaluar la reutilización del contenedor, del patrón de esqueleto y de la acción de reintento sin acoplar Cuenta a modelos específicos de Apariencia.
+- Componer una sección Cuenta con tarjeta, fila de identidad, avatar y distintivo, acción oficial Google, salida y aviso contextual. Un mismo componente de perfil admite foto, iniciales, inicial del correo o icono. Un mismo aviso admite encabezado, explicación y acción opcional.
+- Recursos de texto propuestos, sujetos a comprobar reutilización con TEXT_RESOURCES.md. `settings_account_title`, `auth_account_signed_out_title`, `auth_account_local_access_description`, `auth_google_sign_in_action`, `auth_google_sign_out_action`, `auth_account_signed_in_label`, `auth_session_loading_message`, `auth_sign_in_progress_message`, `auth_sign_out_progress_message`, `auth_connection_error_title`, `auth_connection_error_description`, `auth_sign_in_error_title`, `auth_sign_in_error_description`, `auth_provider_unavailable_message` y `auth_retry_action`. Nombre, correo e iniciales provienen del perfil. El subtítulo anterior deja de mostrarse. Revisar sus consumidores antes de eliminar el recurso.
+- Recursos gráficos de referencia: activo oficial Google y símbolos Rounded account_circle, check_circle, logout, error_outline, info y refresh. Conexión y autenticación comparten error_outline. Reutilizar vectores locales equivalentes cuando existan. La fotografía procede de la sesión. Las fotos y los perfiles ficticios de Figma son referencias.
+
+### Estados y trazabilidad
+
+Los pares de nodos se indican en orden claro y oscuro. La tabla describe diseños y comportamiento esperado. La validación funcional se realizará en Compose.
+
+| Estado | HTML claro / oscuro | Figma claro / oscuro | Resultado y criterios |
+| --- | --- | --- | --- |
+| Sin sesión | [Claro](references/F002/settings-without-session-light.html) / [Oscuro](references/F002/settings-without-session-dark.html) | [61:5](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-5) / [61:114](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-114) | Explicación del uso local y acceso explícito. Cancelar devuelve a esta vista sin error. CA-01, CA-02, CA-08. |
+| Sesión iniciada | [Claro](references/F002/settings-logged-in-light.html) / [Oscuro](references/F002/settings-logged-in-dark.html) | [61:223](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-223) / [61:334](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-334) | Identidad, distintivo y Cerrar sesión. Ajustes permanece abierto tras autenticar. La sesión restaurada sin red usa la misma composición con la última identidad de esa sesión. CA-02, CA-03, CA-05 a CA-07. |
+| Cargando sesión | [Claro](references/F002/settings-loading-session-light.html) / [Oscuro](references/F002/settings-loading-session-dark.html) | [61:750](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-750) / [61:858](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-858) | Progreso y esqueleto sin acciones de Cuenta. Pasa al estado resuelto. CA-01, CA-07. |
+| Iniciando sesión | [Claro](references/F002/settings-signing-in-light.html) / [Oscuro](references/F002/settings-signing-in-dark.html) | [61:966](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-966) / [61:1082](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1082) | Progreso y acción de entrada temporalmente indisponible. Pasa a sesión, cancelación o aviso. CA-01, CA-02, CA-08. |
+| Cerrando sesión | [Claro](references/F002/settings-signing-out-light.html) / [Oscuro](references/F002/settings-signing-out-dark.html) | [61:1199](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1199) / [61:1317](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1317) | Progreso y salida temporalmente indisponible. Tras confirmar la salida, retirar la identidad anterior. CA-01, CA-03, CA-06. |
+| Error de conexión | [Claro](references/F002/settings-connection-error-light.html) / [Oscuro](references/F002/settings-connection-error-dark.html) | [61:1435](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1435) / [61:1542](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1542) | Mensaje específico y reintento. CA-08. |
+| Error de autenticación | [Claro](references/F002/settings-authentication-error-light.html) / [Oscuro](references/F002/settings-authentication-error-dark.html) | [61:1649](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1649) / [61:2198](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-2198) | Mensaje comprensible y reintento. CA-08. |
+| Proveedor incompatible | [Claro](references/F002/settings-provider-error-light.html) / [Oscuro](references/F002/settings-provider-error-dark.html) | [61:2305](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-2305) / [61:2411](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-2411) | Estado local con explicación y sin reintento en el aviso. CA-01, CA-08. |
+| Perfil sin fotografía | [Claro](references/F002/settings-no-photo-profile-light.html) / [Oscuro](references/F002/settings-no-photo-profile-dark.html) | [61:1756](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1756) / [61:1869](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1869) | Iniciales del nombre. Ante fallo de carga u otros campos ausentes, aplicar el mismo algoritmo de alternativas de la SPEC. CA-05. |
+| Perfil mínimo | [Claro](references/F002/settings-minimun-profile-light.html) / [Oscuro](references/F002/settings-minimun-profile-dark.html) | [61:1982](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-1982) / [61:2090](https://www.figma.com/design/7xEBK6AZLsd41xoyHsOOxg/Untitled?node-id=61-2090) | Icono de cuenta y distintivo. Omitir los campos ausentes. CA-05. |
+
+CA-04 se verifica con la consola de Firebase y un dispositivo API 29. CA-03 y CA-07 también requieren evidencia de persistencia y restauración.
+
+### Diferencias de referencia
+
+- Stitch y Figma muestran un bloque de Volver de 48. Stitch exporta arrow_back y 24 px de padding superior. Se mantiene la adaptación aprobada de F001 en Compose: cápsula visible de 40 dentro de un área táctil de 48, arrow_back_ios_new e inset superior aplicado una sola vez. Los 12 px entre Volver y el título pertenecen al marco de F002. El valor aprobado para Compose en F001 es 16 dp.
+- El botón de Google en Stitch usa superficie blanca en claro y surfaceContainerHigh en oscuro. Durante el inicio usa la marca al 60 % en un botón deshabilitado. La referencia para la acción nativa es la identidad oficial de Google, con independencia de la paleta efectiva de MyHome.
+- Los HTML ilustran iniciales con un perfil de ejemplo y un perfil mínimo sin nombre ni correo. CA-05 cubre también un correo sin nombre y una foto cuya carga falla. Estas variantes usan los componentes aprobados.
+- La sesión restaurada sin conexión reutiliza la composición con sesión. La red afecta al acceso y a la carga de foto, y no determina por sí sola el estado de sesión. La cancelación vuelve al estado sin sesión sin presentar un aviso.
+
+### Adaptación y accesibilidad
+
+Mantener Volver y Apariencia disponibles durante restauración, entrada, salida y reintento. Permitir apilar progreso, avatar, perfil y acciones cuando falte ancho. Permitir saltos en nombres y correos largos, incluida una dirección sin espacios. Conservar una altura táctil mínima de 48 dp y evitar alturas fijas de tarjetas. Probar 240 dp, escala de fuente 2, claro, oscuro y dinámicos, con scroll y un único consumo de insets.
+
+Marcar Ajustes, Cuenta y Apariencia como encabezados según su jerarquía. Mantener orden de lectura Volver, título, Cuenta y Apariencia. Evitar la doble lectura de iconos, avatar, iniciales y texto equivalente. En perfil mínimo anunciar el estado de sesión. Anunciar cambios de progreso y avisos breves con semántica contextual y evitar que el indicador decorativo o el esqueleto creen focos adicionales. Mantener foco perceptible, estados deshabilitados y una acción semántica por botón. Revisar TalkBack tras cancelar el selector, al aparecer un error y al completar la salida.

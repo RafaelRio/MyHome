@@ -5,7 +5,7 @@ No bloquean todas las features a la vez. Resolver cada punto antes de aprobar la
 | ID | Área | Pregunta o decisión |
 |---|---|---|
 | D-01 | Identidad | MyHome y minSdk 29 confirmados. Para F001 se aprueban `com.rafario.myhome`, compileSdk 37 y targetSdk 37 según el PLAN. |
-| D-02 | Acceso | Primer acceso local sin cuenta confirmado. Pendientes: asociación de datos locales al iniciar sesión, cierre de sesión y cambio de cuenta (F002/F003). |
+| D-02 | Acceso | Resuelto para F002 en la [SPEC aprobada](features/F002-google-authentication/SPEC.md). La asociación de datos de negocio, la eliminación de cuenta y la revocación del acceso a Google quedan para tareas posteriores. |
 | D-03 | Sync | Proveedor definitivo, política de restauración, conflictos concurrentes, borrados y sincronización en varios dispositivos. |
 | D-04 | Precios | Antigüedad y ahorro mínimos predeterminados; desempates; precio normal vs promociones y sucursales. |
 | D-05 | Productos | Equivalencia de variantes, conversiones, unidades, productos de peso variable y duplicados. |
