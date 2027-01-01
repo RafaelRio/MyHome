@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rafario.myhome.feature.auth.presentation.AuthViewModel
 import com.rafario.myhome.feature.settings.presentation.AppearanceUiState
 import com.rafario.myhome.feature.settings.presentation.AppearanceViewModel
 import com.rafario.myhome.feature.settings.domain.ColorSource
@@ -21,7 +22,8 @@ import com.rafario.myhome.ui.theme.resolveDarkTheme
 @Composable
 fun MyHomeApp(
     navigationViewModel: MyHomeNavigationViewModel,
-    appearanceViewModel: AppearanceViewModel
+    appearanceViewModel: AppearanceViewModel,
+    authViewModel: AuthViewModel
 ) {
     val appearanceUiState by appearanceViewModel.appearanceUiState
         .collectAsStateWithLifecycle()
@@ -63,6 +65,7 @@ fun MyHomeApp(
             settingsContent = {
                 val isSaving by appearanceViewModel.isSaving.collectAsStateWithLifecycle()
                 val writeError by appearanceViewModel.writeError.collectAsStateWithLifecycle()
+                val session by authViewModel.session.collectAsStateWithLifecycle()
                 SettingsScreen(
                     modifier = Modifier.fillMaxSize(),
                     onBack = navigationViewModel::goBack,
@@ -74,7 +77,8 @@ fun MyHomeApp(
                     hasWriteError = writeError != null,
                     onRetryWrite = appearanceViewModel::retryWrite,
                     darkTheme = darkTheme,
-                    dynamicColorAvailable = dynamicColorAvailable
+                    dynamicColorAvailable = dynamicColorAvailable,
+                    session = session
                 )
             }
         )

@@ -39,6 +39,20 @@ F001 conserva la composición prevista en su PLAN. Tras cerrar F001 y antes de m
 
 La extracción y la migración tienen criterios de aceptación, regresiones y commits independientes.
 
+### Propuesta pendiente de aprobación — Obtención de ViewModels en Compose
+
+- Mantener `MainActivity` como punto de entrada Hilt, aplicar edge-to-edge y usar `setContent { MyHomeApp() }`. Capturar el `ViewModelStoreOwner` de actividad en la raíz, antes de `NavDisplay`. Usarlo explícitamente para obtener los tres ViewModels actuales con sus claves predeterminadas. `MyHomeApp` obtiene navegación mediante `viewModel()` y apariencia y autenticación mediante `hiltViewModel()`. Mantener la creación de Auth en raíz para preservar el inicio de su observación eager al lanzar la app.
+
+- Extraer `SettingsRoute` para recoger la sesión, el guardado y el error de escritura dentro de Ajustes. Pasar desde la raíz el Flow de sesión y los valores que comparte el tema, con acciones de navegación como callbacks. Si la ruta obtiene el ViewModel de apariencia para sus operaciones, usar el mismo propietario y clave que la raíz. `SettingsScreen` recibe valores y eventos. `MyHomeNavHost` conserva su contrato de destinos.
+
+- Las futuras rutas podrán obtener sus ViewModels cerca del destino. Si una funcionalidad necesita alcance de entrada, definirlo explícitamente y revisar los decoradores de Navigation 3 en su planificación. Los tres ViewModels existentes continúan en el almacén de actividad.
+
+- Candidatas para verificación tras aprobación: `androidx.hilt:hilt-lifecycle-viewmodel-compose:1.3.0` y `androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0` mediante el catálogo. El classpath de compilación actual carece del segundo artefacto. El primero añade la API de Compose separada de Navigation 2. Ambos son incorporaciones propuestas. Conservar AGP, Kotlin, Hilt/Dagger, KSP, Lifecycle y Navigation 3 en las versiones actuales. Verificar resolución de compile/runtime, metadata Kotlin y AAR, KSP y compilación antes de mover el código. [AndroidX Hilt](https://developer.android.com/jetpack/androidx/releases/hilt#1.3.0) · [Ámbitos de Navigation 3](https://developer.android.com/guide/navigation/navigation-3/save-state)
+
+- Regresión propuesta: ampliar las pruebas de ámbito para comprobar las tres instancias efectivamente usadas por Compose tras recreación y al volver a Ajustes. Las comprobaciones que llaman directamente a ViewModelProvider validan la factoría, por lo que también hay que verificar la ruta Compose. Mantener el avance del guardado al salir, tema global, escucha de Auth y navegación.
+
+- Punto de commit independiente propuesto, `refactor: resolve activity view models in Compose`, después de guardar T02.3 y antes de iniciar la UI de Cuenta.
+
 ## Transición de inyección de dependencias
 
 F001 se completa con inyección manual. Tras verificar la extracción de la raíz y antes de iniciar F002 (Autenticación Google), se incorpora Hilt con KSP2 mediante la [tarea técnica del roadmap](ROADMAP.md#migración-a-hilt-con-ksp2). La migración conserva la inyección por constructor y los contratos existentes.

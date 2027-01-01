@@ -25,6 +25,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
 import com.rafario.myhome.feature.home.HomeScreen
+import com.rafario.myhome.feature.auth.domain.AuthSession
 import com.rafario.myhome.feature.settings.domain.AppearancePreferences
 import com.rafario.myhome.feature.settings.domain.AppearancePreferencesRepository
 import com.rafario.myhome.feature.settings.domain.ColorSource
@@ -126,7 +127,8 @@ class AppearanceSaveNavigationTest {
                                     hasWriteError = error != null,
                                     onRetryWrite = appearance::retryWrite,
                                     darkTheme = false,
-                                    dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                                    dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+                                    session = AuthSession.SignedOut
                                 )
                             }
                         }

@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.auth.domain.AuthSession
 import com.rafario.myhome.feature.settings.domain.AppearancePreferences
 import com.rafario.myhome.feature.settings.domain.ColorSource
 import com.rafario.myhome.feature.settings.domain.ThemeMode
@@ -50,7 +51,8 @@ fun SettingsScreen(
     hasWriteError: Boolean,
     onRetryWrite: () -> Unit,
     darkTheme: Boolean,
-    dynamicColorAvailable: Boolean
+    dynamicColorAvailable: Boolean,
+    session: AuthSession
 ) {
     val appearancePreferences =
         if (appearanceUiState is AppearanceUiState.Success) {
