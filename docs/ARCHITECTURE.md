@@ -6,6 +6,8 @@
 
 Android nativo, Clean Architecture + MVVM + UDF y Local First. Organización por feature con separación de presentación, dominio y datos. Modularización Gradle progresiva: no crear un módulo por cada capa desde el inicio. El dominio no depende de Android, Room o Firebase; presentación y datos dependen de contratos de dominio.
 
+En `feature/settings`, `domain` agrupa las preferencias de apariencia, sus enumeraciones y el contrato del repositorio. `data` contiene DataStore, su adaptador y el módulo Hilt. `presentation` contiene el ViewModel, el estado y la pantalla, con las piezas visuales de Ajustes en `presentation/components`. Esta organización se mantiene dentro de `:app`. Los resolutores del tema global siguen en `ui/theme` y consumen los tipos de dominio.
+
 ## Componentes candidatos
 
 | Componente | Tecnología propuesta |
