@@ -1,4 +1,4 @@
-package com.rafario.myhome.feature.settings
+package com.rafario.myhome.feature.settings.presentation.components
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.tooling.preview.Preview
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import com.rafario.myhome.ui.theme.MyHomeTheme
 
 private val themeModeList = listOf(

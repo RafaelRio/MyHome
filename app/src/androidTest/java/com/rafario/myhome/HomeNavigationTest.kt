@@ -26,8 +26,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.rafario.myhome.feature.settings.ColorSource
-import com.rafario.myhome.feature.settings.ThemeMode
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import com.rafario.myhome.feature.settings.data.DataStoreAppearancePreferencesRepository
 import com.rafario.myhome.feature.settings.data.appearanceDataStore
 import kotlinx.coroutines.flow.first

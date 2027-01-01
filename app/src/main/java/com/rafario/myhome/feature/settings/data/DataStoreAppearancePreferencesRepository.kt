@@ -4,10 +4,10 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.rafario.myhome.feature.settings.AppearancePreferences
-import com.rafario.myhome.feature.settings.AppearancePreferencesRepository
-import com.rafario.myhome.feature.settings.ColorSource
-import com.rafario.myhome.feature.settings.ThemeMode
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
+import com.rafario.myhome.feature.settings.domain.AppearancePreferencesRepository
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch

@@ -38,6 +38,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.rafario.myhome.feature.settings.presentation.components.PreferenceOptionRow
 import com.rafario.myhome.ui.theme.MyHomeTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -223,7 +224,10 @@ class PreferenceOptionRowTest {
                         unselectedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                         modifier = Modifier.width(widthDp.dp).testTag("option-with-accessory"),
                         titleAccessory = {
-                            Box(Modifier.size(width = 60.dp, height = 20.dp).testTag("title-accessory"))
+                            Box(
+                                Modifier.size(width = 60.dp, height = 20.dp)
+                                    .testTag("title-accessory")
+                            )
                         }
                     )
                 }

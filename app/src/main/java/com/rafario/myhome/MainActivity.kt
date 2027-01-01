@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
-import com.rafario.myhome.feature.settings.AppearanceViewModel
+import com.rafario.myhome.feature.settings.presentation.AppearanceViewModel
 import com.rafario.myhome.navigation.MyHomeNavigationViewModel
 import dagger.hilt.android.AndroidEntryPoint
 

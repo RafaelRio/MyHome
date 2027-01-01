@@ -1,9 +1,7 @@
-package com.rafario.myhome.feature.settings
+package com.rafario.myhome.feature.settings.presentation
 
-import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -30,6 +28,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceErrorCard
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceErrorVariant
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceLoadingSkeleton
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceProgressIndicator
+import com.rafario.myhome.feature.settings.presentation.components.ColorSourcePreferenceGroup
+import com.rafario.myhome.feature.settings.presentation.components.ThemePreferenceGroup
 
 @Composable
 fun SettingsScreen(
@@ -220,7 +227,8 @@ private fun SettingsAppearanceSection(
                     title = stringResource(R.string.settings_appearance_read_error_title),
                     description = stringResource(R.string.settings_appearance_read_error_description),
                     retryLabel = stringResource(R.string.settings_appearance_read_retry_action),
-                    variant = AppearanceErrorVariant.Read, onRetry = onRetryRead
+                    variant = AppearanceErrorVariant.Read,
+                    onRetry = onRetryRead
                 )
             }
 
@@ -233,7 +241,8 @@ private fun SettingsAppearanceSection(
                         title = stringResource(R.string.settings_appearance_write_error_title),
                         description = stringResource(R.string.settings_appearance_write_error_description),
                         retryLabel = stringResource(R.string.settings_appearance_write_retry_action),
-                        variant = AppearanceErrorVariant.Write, onRetry = onRetryWrite
+                        variant = AppearanceErrorVariant.Write,
+                        onRetry = onRetryWrite
                     )
                 }
 

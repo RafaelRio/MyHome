@@ -23,12 +23,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
-import com.rafario.myhome.feature.settings.AppearancePreferences
-import com.rafario.myhome.feature.settings.AppearancePreferencesRepository
-import com.rafario.myhome.feature.settings.AppearanceViewModel
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
+import com.rafario.myhome.feature.settings.domain.AppearancePreferencesRepository
+import com.rafario.myhome.feature.settings.presentation.AppearanceViewModel
 import com.rafario.myhome.feature.settings.TestAppearanceViewModelFactory
-import com.rafario.myhome.feature.settings.ColorSource
-import com.rafario.myhome.feature.settings.ThemeMode
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import com.rafario.myhome.feature.settings.data.DataStoreAppearancePreferencesRepository
 import com.rafario.myhome.feature.settings.data.appearanceDataStore
 import com.rafario.myhome.ui.theme.DarkSurface

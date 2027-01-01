@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceErrorCard
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceErrorVariant
 import com.rafario.myhome.ui.theme.MyHomeTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

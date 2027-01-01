@@ -20,6 +20,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.presentation.components.ColorSourcePreferenceGroup
 import com.rafario.myhome.ui.theme.MyHomeTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule

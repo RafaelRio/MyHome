@@ -63,7 +63,7 @@ Los IDs F001–F013 conservan las propuestas previas; el orden de filas no exige
 
 Tarea técnica independiente aprobada el 01/01/2027. Agrupa el código existente en `feature/settings/data`, `domain`, `presentation` y `presentation/components`. Se conservan las dependencias, los ámbitos Hilt, el archivo DataStore y sus claves, los recursos y el comportamiento. La revisión de los 39 archivos Kotlin finales identificó movimientos, declaraciones de paquetes, imports y formato.
 
-Regresión verificada en el árbol local con base `6615b28`. KSP, compilación debug y 32 pruebas JVM correctas. Lint con 0 errores y 26 advertencias. El XML del Pixel 10 con Android 17 registró 51 instrumentadas superadas, 0 fallos y 1 omitida por diseño al no habilitar Auth Emulator. La suite ejecutó las 50 instrumentadas de F001. Commit independiente recomendado. La validación pendiente de F002-T02.2c queda en TASKS.
+Regresión verificada en el árbol local con base `6615b28`. KSP, compilación debug y 32 pruebas JVM correctas. Lint con 0 errores y 26 advertencias. El XML del Pixel 10 con Android 17 registró 51 instrumentadas superadas, 0 fallos y 1 omitida por diseño al no habilitar Auth Emulator. La suite ejecutó las 50 instrumentadas de F001. El commit `259383c` contiene solo documentación. Los 39 archivos Kotlin revisados siguen pendientes en el árbol de trabajo y el índice está vacío. El cierre de la tarea técnica queda pendiente de verificar el commit que recoja esos cambios. F002-T02.2c queda en espera.
 
 ## Próximo paso
 

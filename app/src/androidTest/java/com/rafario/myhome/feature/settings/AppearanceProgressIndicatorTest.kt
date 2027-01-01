@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceProgressIndicator
 import com.rafario.myhome.ui.theme.MyHomeTheme
 import org.junit.Rule
 import org.junit.Test

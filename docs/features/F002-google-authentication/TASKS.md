@@ -118,7 +118,7 @@ F002-T02.2b se revisará en dos pasos:
 
 **Evidencia de T02.2b.2.** `AuthModule` instala tres proveedores Singleton en `SingletonComponent` y conecta la instancia Firebase predeterminada con el observador y la interfaz `AuthRepository`, sin referencias de actividad. KSP generó las tres factorías y los metadatos de instalación. El componente generado aún carece de una ruta de consumo de Auth, prevista para T02.3. La ejecución sobre el árbol local, que ya incluía movimientos de paquetes de Ajustes, pasó KSP, assembleDebug, assembleDebugAndroidTest y 32 pruebas JVM sin fallos ni omisiones. T02.2c conserva pendiente la validación final de esta integración.
 
-**Commit intermedio verificado.** `6615b28` (`feat: add Firebase authentication session foundation`) incluye el dominio, repositorio, observador, módulo, pruebas de Auth y documentación de seguimiento. La reorganización de Ajustes queda en una tarea técnica independiente. T02.2c sigue pendiente.
+**Commit intermedio verificado.** `6615b28` (`feat: add Firebase authentication session foundation`) incluye el dominio, repositorio, observador, módulo, pruebas de Auth y documentación de seguimiento. La reorganización de Ajustes queda en una tarea técnica independiente. Su documentación figura en `259383c`. El cambio Kotlin revisado sigue pendiente de commit. T02.2c queda en espera hasta confirmar el cierre de la reorganización.
 
 T02.4 es una comprobación diferida y no bloquea la composición ni la conexión del acceso.
 

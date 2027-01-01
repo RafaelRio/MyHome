@@ -7,11 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.rafario.myhome.feature.settings.AppearanceUiState
-import com.rafario.myhome.feature.settings.AppearanceViewModel
-import com.rafario.myhome.feature.settings.ColorSource
-import com.rafario.myhome.feature.settings.SettingsScreen
-import com.rafario.myhome.feature.settings.ThemeMode
+import com.rafario.myhome.feature.settings.presentation.AppearanceUiState
+import com.rafario.myhome.feature.settings.presentation.AppearanceViewModel
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.presentation.SettingsScreen
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import com.rafario.myhome.navigation.MyHomeNavHost
 import com.rafario.myhome.navigation.MyHomeNavigationViewModel
 import com.rafario.myhome.ui.theme.MyHomeTheme

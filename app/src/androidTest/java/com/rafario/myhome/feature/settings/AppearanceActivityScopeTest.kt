@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.rafario.myhome.MainActivity
+import com.rafario.myhome.feature.settings.presentation.AppearanceViewModel
 import com.rafario.myhome.navigation.MyHomeNavigationViewModel
 import org.junit.Assert.assertSame
 import org.junit.Test

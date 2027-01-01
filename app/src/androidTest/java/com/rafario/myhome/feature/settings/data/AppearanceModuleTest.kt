@@ -2,10 +2,10 @@ package com.rafario.myhome.feature.settings.data
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.rafario.myhome.feature.settings.AppearancePreferences
-import com.rafario.myhome.feature.settings.AppearancePreferencesRepository
-import com.rafario.myhome.feature.settings.ColorSource
-import com.rafario.myhome.feature.settings.ThemeMode
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
+import com.rafario.myhome.feature.settings.domain.AppearancePreferencesRepository
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

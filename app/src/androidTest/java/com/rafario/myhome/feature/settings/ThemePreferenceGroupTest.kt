@@ -8,7 +8,6 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
@@ -24,6 +23,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.settings.domain.ThemeMode
+import com.rafario.myhome.feature.settings.presentation.components.ThemePreferenceGroup
 import com.rafario.myhome.ui.theme.MyHomeTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule

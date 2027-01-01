@@ -1,4 +1,6 @@
-package com.rafario.myhome.feature.settings
+package com.rafario.myhome.feature.settings.presentation
+
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
 
 sealed interface AppearanceUiState {
     data object Loading: AppearanceUiState

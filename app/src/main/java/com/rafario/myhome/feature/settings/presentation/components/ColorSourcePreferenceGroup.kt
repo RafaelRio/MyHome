@@ -1,4 +1,4 @@
-package com.rafario.myhome.feature.settings
+package com.rafario.myhome.feature.settings.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.settings.domain.ColorSource
 import com.rafario.myhome.ui.theme.MyHomeShapes
 import com.rafario.myhome.ui.theme.MyHomeTheme
 

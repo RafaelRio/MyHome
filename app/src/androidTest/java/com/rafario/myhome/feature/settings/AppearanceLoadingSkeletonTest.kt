@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rafario.myhome.R
+import com.rafario.myhome.feature.settings.presentation.components.AppearanceLoadingSkeleton
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

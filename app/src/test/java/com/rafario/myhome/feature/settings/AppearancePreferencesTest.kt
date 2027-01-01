@@ -1,5 +1,8 @@
 package com.rafario.myhome.feature.settings
 
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

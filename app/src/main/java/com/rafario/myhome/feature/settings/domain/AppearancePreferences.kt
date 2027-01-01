@@ -1,4 +1,4 @@
-package com.rafario.myhome.feature.settings
+package com.rafario.myhome.feature.settings.domain
 
 enum class ThemeMode {
     System,

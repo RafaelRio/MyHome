@@ -5,6 +5,13 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
+import com.rafario.myhome.feature.settings.domain.AppearancePreferencesRepository
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
+import com.rafario.myhome.feature.settings.presentation.AppearanceUiState
+import com.rafario.myhome.feature.settings.presentation.AppearanceViewModel
+import com.rafario.myhome.feature.settings.presentation.AppearanceWriteRequest
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred

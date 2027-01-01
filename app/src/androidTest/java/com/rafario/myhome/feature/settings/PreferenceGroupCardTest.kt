@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.rafario.myhome.feature.settings.presentation.components.PreferenceGroupCard
 import com.rafario.myhome.ui.theme.MyHomeTheme
 import org.junit.Rule
 import org.junit.Test

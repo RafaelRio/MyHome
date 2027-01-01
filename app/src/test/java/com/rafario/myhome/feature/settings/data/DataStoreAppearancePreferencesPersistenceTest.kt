@@ -1,9 +1,9 @@
 package com.rafario.myhome.feature.settings.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import com.rafario.myhome.feature.settings.AppearancePreferences
-import com.rafario.myhome.feature.settings.ColorSource
-import com.rafario.myhome.feature.settings.ThemeMode
+import com.rafario.myhome.feature.settings.domain.AppearancePreferences
+import com.rafario.myhome.feature.settings.domain.ColorSource
+import com.rafario.myhome.feature.settings.domain.ThemeMode
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
