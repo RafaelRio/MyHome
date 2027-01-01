@@ -3,7 +3,7 @@
 **Estado:** Aprobado.  
 **Aprobación:** explícita, 29/12/2026.  
 **Referencias:** [SPEC aprobada](SPEC.md) · [PLAN aprobado](PLAN.md) · [Diseño de Cuenta](../../design/DESIGN.md#cuenta-en-ajustes--f002).  
-**Ejecución:** Todas las subtareas y todas las validaciones de F002 están pendientes.
+**Ejecución:** F002-T01 cerrada el 30/12/2026. Commit de configuración pendiente. F002-T02 y los criterios de aceptación integrados siguen pendientes.
 
 El usuario implementa producción y realiza los commits. El mentor mantiene la documentación, revisa los cambios e implementa y ejecuta las pruebas automatizadas. Tras aprobar este documento, guiar un único paso por turno con objetivo, ubicación, instrucciones, justificación, resultado esperado y validación. Revisar la evidencia antes de continuar. Las rutas nuevas son orientativas y se indican relativas a `app/src/main/java/com/rafario/myhome/` salvo indicación distinta.
 
@@ -19,7 +19,37 @@ El usuario implementa producción y realiza los commits. El mentor mantiene la d
 | F002-T01.4 | Resolver Credentials, puente Play services y Google ID. Evaluar `kotlinx-coroutines-play-services` si se usa `Task.await()`. | `dependencyInsight` de compile/runtime, metadata AAR/Kotlin, compatibilidad del grafo Coroutines y constancia de las versiones base conservadas. |
 | F002-T01.5 | Comprobar `kspDebugKotlin`, debug, Lint y arranque desde API 29, con y sin servicios compatibles. | Salidas Gradle y evidencia de dispositivo. El arranque local funciona en ambos entornos. La autenticación real se valida en T07. |
 
-**Punto de commit propuesto.** `build: configure Google authentication dependencies`. Revisar exclusiones y cambios preparados.
+### Evidencia de F002-T01.1 — Cerrada
+
+- Commit documental `bd367b8`, verificado el 29/12/2026. Contiene SPEC, PLAN y TASKS aprobados, el diseño y los 20 HTML íntegros.
+- Árbol de trabajo limpio al comenzar la revisión. Git no mostró diff local de `HomeScreen.kt` ni cambios en ese archivo en el commit documental. Se conservó su estado en disco.
+- Wrapper Gradle 9.5.0, JVM de lanzamiento Homebrew 17.0.20.1 y criterio Java 25 para el daemon. El Kotlin 2.3.20 de `gradlew --version` corresponde a Gradle. El catálogo conserva AGP 9.3.3, plugin Compose 2.2.10, Hilt 2.59.2, KSP2 2.3.6 y Navigation 3 1.0.1. `:app` declara minSdk 29 y compileSdk/targetSdk 37.
+- `./gradlew :app:assembleDebug` terminó correctamente con 41 tareas, una ejecutada y 40 al día. La tarea de modelo de scripts solicitada en `:app` no existe como tarea CLI del módulo. La sincronización se verificó posteriormente desde el IDE según el resultado aportado por el usuario.
+- ADB no detectó dispositivos activos. El arranque del Pixel 10 por CLI terminó con código 134 y un error de Qt relativo a NEON. El usuario confirmó posteriormente el arranque desde Android Studio en el Pixel 10 y la navegación entre Inicio y Ajustes. Se conservan las limitaciones preexistentes de F001.
+
+### Evidencia de F002-T01.2 — Cerrada
+
+- El usuario confirma que creó el proyecto MyHome en Firebase con plan Spark y sin cuenta de facturación vinculada. Google Analytics está habilitado en el proyecto de Firebase. Su integración en Android queda fuera de F002.
+- Se comprobó en `app/build.gradle.kts` el `applicationId` `com.rafario.myhome`, sin sufijo declarado para debug. El usuario confirma el registro de la app Android. El JSON local contiene ese paquete. `signingReport` confirmó una firma debug con SHA-1 y SHA-256 disponibles. El usuario confirma que registró la SHA-1 de debug y que aparece en la configuración de la aplicación Android. El usuario confirma el proveedor Google habilitado, correo de asistencia configurado y audiencia External / In production. El alcance acordado se limita a identidad básica de Google (`openid`, `email`, `profile`). Los permisos de consola no se inspeccionaron directamente. La comprobación de OAuth real queda para T05.4.
+
+### Evidencia de F002-T01.3 — Cerrada
+
+- El catálogo declara Google Services 4.6.0 y Firebase Auth mediante la BoM. El usuario comunicó que BoM 35.3.0 con Auth 25.0.0 fallaba al compilar por metadata Kotlin 2.4.0. El cambio a 34.19.0 conserva la configuración Kotlin, AGP, Hilt, KSP2 y Navigation 3.
+- Gradle resolvió Firebase Auth 24.2.0 con Firebase Common 22.2.1, Credentials y puente Play services 1.2.0-rc01 transitivos, Play services Tasks 18.4.0 y Coroutines Play Services 1.9.0. Firebase Analytics está ausente en debugCompileClasspath y debugRuntimeClasspath. Revisar la sustitución de Credentials transitivo por la candidata estable 1.6.0 en T01.4.
+- `processDebugGoogleServices` y `assembleDebug` pasaron con la nueva BoM. El manifiesto combinado de debug conserva `com.rafario.myhome`, minSdk 29, targetSdk 37 y contiene FirebaseInitProvider. El usuario confirmó Gradle Sync, arranque sin conexión en Pixel 10 y navegación entre Inicio y Ajustes con la configuración final.
+- El JSON del árbol de trabajo contiene un cliente OAuth Android (tipo 1) para `com.rafario.myhome` y un cliente web (tipo 3). `./gradlew :app:processDebugGoogleServices` pasó y el recurso generado `default_web_client_id` coincide con el cliente web del JSON. El usuario aprobó mantener `app/google-services.json` fuera de Git y que cada entorno suministre su archivo. Se usa MyHome en Spark. El [README](../../../README.md#compilar-desde-un-checkout-nuevo) recoge el procedimiento. El usuario retiró la copia del índice con `git restore --staged`. El agente confirmó que el JSON local sigue presente y que Git aplica la exclusión sin rastrear el archivo.
+
+### Evidencia de F002-T01.4 — Cerrada
+
+- El usuario comunicó un fallo de metadata Kotlin 2.4.0 con Google ID 1.2.1 y compilación correcta tras sustituirlo por 1.2.0. Se conservó la configuración base.
+- Ambos classpaths debug resuelven Credentials y su puente Play Services 1.6.0, Google ID 1.2.0, Auth 24.2.0 y Coroutines Play Services 1.9.0. El grafo selecciona Credentials 1.6.0 frente a la petición beta de Google ID y la RC de Auth. Play Services Tasks resuelve 18.2.0 en compilación y 18.4.0 en ejecución. En runtime, el puente incorpora Play Services Identity Credentials 16.0.0-alpha08 como transitiva. Firebase Analytics sigue ausente.
+- `checkDebugAarMetadata` y `assembleDebug` finalizaron correctamente con las tareas al día. Declarar Coroutines Play Services directamente cuando se importe `Task.await()`. La versión actualmente alineada es 1.9.0. La cancelación de la espera no libera por sí sola la exclusión descrita en T04.2.
+
+### Evidencia de F002-T01.5 — Cerrada
+
+- `kspDebugKotlin` quedó al día y `lintDebug` terminó correctamente con 0 errores y 26 advertencias. El usuario confirmó el arranque y la navegación entre Inicio y Ajustes en Pixel 4 con Android 10 (API 29). El usuario confirmó también el arranque y la navegación entre Inicio y Ajustes en un AVD AOSP ARM64 con Android 11 (`emulator-5556`). Según su comprobación por ADB, `getprop ro.build.version.sdk` devolvió 30 y `pm path com.google.android.gms` no devolvió ninguna ruta. Esta evidencia acredita el arranque local sin Google Play Services en API 30. El acceso OAuth real queda pendiente de T05.4 y T07.
+
+**Punto de commit propuesto.** `build: configure Google authentication dependencies`. Recomendado tras el cierre de T01. Git confirma que `app/google-services.json` existe localmente, está excluido por `.gitignore` y no figura en el índice. F002-T02 permanece sin iniciar.
 
 ## F002-T02 — Contratos, observación y restauración de sesión
 
