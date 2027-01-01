@@ -126,6 +126,8 @@ F002-T02.2b se revisará en dos pasos:
 
 **F002-T02.3b y F002-T02.3 — Cerradas.** MainActivity obtiene AuthViewModel con el almacén de actividad y la factoría Hilt. MyHomeApp recoge la sesión exclusivamente en settingsContent con collectAsStateWithLifecycle. SettingsScreen recibe el estado como parámetro para la futura sección Cuenta. La primera compilación instrumentada detectó cuatro llamadas directas de pruebas a SettingsScreen sin el argumento session. Se actualizó solo testing con una sesión SignedOut controlada. La regresión final confirmó assembleDebug, 32 JVM, 56 instrumentadas superadas en Pixel 10 Android 17, 0 fallos, 1 omitida por no activar Auth Emulator y Lint con 0 errores y 26 advertencias. La visualización de los cambios de sesión en Cuenta corresponde a T03. Commit recomendado para T02.3, `feat: connect authentication session to settings`.
 
+**Seguimiento.** Commit de T02.3 verificado en `bc79bf9`. La [tarea técnica TT-COMPOSE-VM](../../ROADMAP.md#tt-compose-vm--obtención-de-viewmodels-en-compose) se realiza antes de la UI de Cuenta con commit independiente.
+
 T02.4 es una comprobación diferida y no bloquea la composición ni la conexión del acceso.
 
 ## F002-T03 — Composición de Cuenta en Ajustes
