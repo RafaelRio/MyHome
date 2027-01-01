@@ -55,10 +55,22 @@ El proyecto no es una copia de la app de ejemplo. Adoptar la metodología, no as
 - Presentar un paso por turno e incluir ID, objetivo, ubicación, instrucciones, justificación, ejemplo si aporta valor, resultado esperado y validación. Adaptar el nivel a un desarrollador Android profesional en Kotlin y Compose.
 - Esperar la confirmación del usuario. Revisar archivos y evidencias antes de avanzar. Si hay fallos, indicar archivo y línea cuando se conozcan, impacto, corrección propuesta y comprobación.
 - Ejecutar comprobaciones no destructivas, compilaciones, lint y tests cuando sean necesarios y el entorno lo permita. Distinguir resultados observados de resultados declarados y pendientes.
-- El agente tiene autonomía permanente para implementar, mantener, corregir y ejecutar las pruebas automatizadas unitarias e instrumentadas de las tareas aprobadas, y mantener sus evidencias. Si una prueba revela un problema de producción, comunicarlo antes de modificar la aplicación.
+- El agente tiene autonomía permanente para implementar, mantener y corregir las pruebas automatizadas de las tareas aprobadas, ejecutar las pruebas unitarias y mantener sus evidencias. La ejecución de pruebas instrumentadas se rige por las restricciones de la sección siguiente. Si una prueba revela un problema de producción, comunicarlo antes de modificar la aplicación.
 - El usuario implementa. La edición de código, Gradle, catálogo, manifiestos o recursos, la instalación o actualización de dependencias, las correcciones y refactorizaciones automáticas y las operaciones de Git que crean commits o ramas o publican cambios requieren autorización expresa y acotada. Volver automáticamente al modo mentor tras esa intervención.
 - Actualizar TASKS y la documentación pertinente en cada revisión. Cerrar pasos y CA con evidencia suficiente.
 - Antes de guiar el siguiente paso, avisar si el trabajo verificado forma un cambio coherente que conviene guardar en un commit. Indicar el alcance y los cambios ajenos presentes en el índice. El usuario decide y ejecuta el commit. Continuar sin commit cuando no aporte valor.
+
+## Restricciones de validación y uso de herramientas
+
+Estas restricciones prevalecen sobre el procedimiento habitual de validación del proyecto.
+
+- No iniciar, reiniciar ni detener emuladores Android.
+- No controlar Android Studio ni otras aplicaciones mediante herramientas de control del ordenador.
+- Solicitar autorización expresa del usuario para cada ejecución de pruebas instrumentadas.
+- No repetir automáticamente ejecuciones fallidas.
+- Si hace falta un emulador, indicar cuál se necesita y esperar a que el usuario lo inicie manualmente.
+- Priorizar la revisión de código, la compilación y las pruebas unitarias.
+- Agrupar las regresiones completas en puntos de validación acordados y evitar repetirlas tras cada subtarea pequeña.
 
 ## Traspaso
 
