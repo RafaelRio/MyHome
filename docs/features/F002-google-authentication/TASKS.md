@@ -3,7 +3,7 @@
 **Estado:** Aprobado.  
 **Aprobación:** explícita, 29/12/2026.  
 **Referencias:** [SPEC aprobada](SPEC.md) · [PLAN aprobado](PLAN.md) · [Diseño de Cuenta](../../design/DESIGN.md#cuenta-en-ajustes--f002).  
-**Ejecución:** F002-T01 cerrada el 30/12/2026. Commit de configuración pendiente. F002-T02 y los criterios de aceptación integrados siguen pendientes.
+**Ejecución:** F002-T01 cerrada el 30/12/2026. Configuración verificada en `4d9428e` y cierre documental en `8e70e2e`. F002-T02.1 en curso. Los criterios de aceptación integrados siguen pendientes.
 
 El usuario implementa producción y realiza los commits. El mentor mantiene la documentación, revisa los cambios e implementa y ejecuta las pruebas automatizadas. Tras aprobar este documento, guiar un único paso por turno con objetivo, ubicación, instrucciones, justificación, resultado esperado y validación. Revisar la evidencia antes de continuar. Las rutas nuevas son orientativas y se indican relativas a `app/src/main/java/com/rafario/myhome/` salvo indicación distinta.
 
@@ -49,7 +49,7 @@ El usuario implementa producción y realiza los commits. El mentor mantiene la d
 
 - `kspDebugKotlin` quedó al día y `lintDebug` terminó correctamente con 0 errores y 26 advertencias. El usuario confirmó el arranque y la navegación entre Inicio y Ajustes en Pixel 4 con Android 10 (API 29). El usuario confirmó también el arranque y la navegación entre Inicio y Ajustes en un AVD AOSP ARM64 con Android 11 (`emulator-5556`). Según su comprobación por ADB, `getprop ro.build.version.sdk` devolvió 30 y `pm path com.google.android.gms` no devolvió ninguna ruta. Esta evidencia acredita el arranque local sin Google Play Services en API 30. El acceso OAuth real queda pendiente de T05.4 y T07.
 
-**Punto de commit propuesto.** `build: configure Google authentication dependencies`. Recomendado tras el cierre de T01. Git confirma que `app/google-services.json` existe localmente, está excluido por `.gitignore` y no figura en el índice. F002-T02 permanece sin iniciar.
+**Punto de commit propuesto.** `build: configure Google authentication dependencies`. Recomendado tras el cierre de T01. Git confirma que `app/google-services.json` existe localmente, está excluido por `.gitignore` y no figura en el índice. Los commits `4d9428e` y `8e70e2e` contienen los nueve archivos previstos para este punto de control.
 
 ## F002-T02 — Contratos, observación y restauración de sesión
 
@@ -61,6 +61,64 @@ El usuario implementa producción y realiza los commits. El mentor mantiene la d
 | F002-T02.2 | Adaptar `AuthStateListener` bajo `feature/auth/data/` y aportar el binding Hilt. | Primera emisión, cambios y retirada del observador. Ninguna referencia de Activity en los proveedores. KSP y pruebas de adaptación. |
 | F002-T02.3 | Crear ViewModel de Cuenta bajo `feature/auth/presentation/` y recoger los estados exclusivos de Cuenta dentro del destino Ajustes según su ciclo de vida. Recogerlos en la raíz solo si se documenta una necesidad concreta. | Pruebas de estados independientes, restauración de la observación al volver a Ajustes y conservación del alcance al recrear. |
 | F002-T02.4 | Comprobar qué campos de la sesión conserva Firebase al arrancar en frío sin red, una vez disponible el acceso real de T05.4. | Evidencia de identidad restaurada y ausencia de afirmación de validez remota. Si faltan metadatos, registrar la limitación y revisar la necesidad antes de introducir persistencia adicional. |
+
+Desglose de F002-T02.1, en orden y pendiente de revisión por paso:
+
+1. `F002-T02.1a` Modelar identidad y sesión local en `feature/auth/domain/`. **Cerrada.**
+2. `F002-T02.1b` Modelar operaciones y fallos tipados por separado. **Cerrada.**
+3. `F002-T02.1c` Definir el contrato de observación y operaciones y verificarlo con pruebas JVM. **Cerrada.**
+
+**Evidencia de T02.1a.** Revisión de `AuthProfile.kt` y `AuthSession.kt`: modelos Kotlin puros, UID obligatorio, tres campos de perfil opcionales y sesión local diferenciada de la resolución inicial y de la ausencia de sesión. El usuario comunicó compilación correcta. El agente ejecutó `assembleDebug` y `testDebugUnitTest`: 28 pruebas JVM superadas sin fallos ni omisiones, incluidas las tres de `AuthSessionTest`. CA-05 y CA-07 siguen pendientes de validación integrada.
+
+**Evidencia de T02.1b.** Revisión de `AuthError.kt` y `AuthOperation.kt`: modelos Kotlin puros, operación independiente de la sesión y fallos tipados. El agente ejecutó `assembleDebug` y `testDebugUnitTest`. Pasaron 30 pruebas JVM sin fallos ni omisiones, incluidas las dos de `AuthOperationTest`. La cancelación y las transiciones con SDK se verificarán al conectar el flujo.
+
+**Evidencia de T02.1c y T02.1 — Cerradas.** Revisión de `AuthRepository` y `AuthResult`: observación separada de las mutaciones, resultado tipado, alcance local de la sesión y limpieza del proveedor separada. El agente ejecutó assembleDebug y testDebugUnitTest. Pasaron 32 pruebas JVM sin fallos ni omisiones, incluidas las dos de `AuthResultTest`. El comportamiento del contrato se comprobará con el adaptador.
+
+F002-T02.2 en curso, con revisión individual de estos pasos:
+
+1. `F002-T02.2a` Adaptar la observación de Firebase a un flujo de sesión con retirada del listener. **Cerrada.**
+2. `F002-T02.2b` Integrar la observación en la implementación del contrato y configurar el binding Hilt según el alcance de esta entrega. Las mutaciones efectivas corresponden a T05 y T06.
+3. `F002-T02.2c` Verificar registro, primera emisión, cambios, retirada del listener y generación KSP.
+
+**Evidencia de T02.2a.** Revisión de `FirebaseSessionObserver.kt`: primera emisión desde el listener, mapeo de identidad local y retirada de la misma instancia en `awaitClose`. `assembleDebug`, `assembleDebugAndroidTest` y 32 pruebas JVM superadas. Se añadieron dos pruebas instrumentadas con una instancia Firebase aislada y configurada para el emulador. Cubren la primera emisión, cambios con perfil incompleto y nueva recogida tras cancelación. La retirada exacta se comprobó por revisión de código. La primera ejecución aportada por el usuario en Pixel 10 Android 17 registró 1 superada y 1 fallida. El XML situó el fallo en `useEmulator()`. En Firebase Auth 24.2.0, la configuración del emulador notifica callbacks internos agrupados por clave API. El fixture ya usaba nombres únicos, pero compartía una clave ficticia, lo que notificó un callback asociado a la instancia eliminada. Se aisló la clave ficticia por prueba y se mantuvo el proyecto `demo-myhome-auth` y la cancelación de collectors antes de destruir la instancia. Una repetición alcanzó la llamada de red y detectó el bloqueo HTTP de `10.0.2.2`. Se cambió el endpoint de prueba a `127.0.0.1:9099` con `adb -s emulator-5554 reverse tcp:9099 tcp:9099`. Con Auth Emulator local y `myhomeAuthEmulator=true`, la repetición filtrada en Pixel 10 Android 17 terminó en BUILD SUCCESSFUL. El XML confirmó 2 superadas, 0 fallos y 0 omitidas.
+
+### Repetir las pruebas de FirebaseSessionObserver
+
+La prueba de cambios usa Firebase Auth Emulator, un AVD Android 17 (API 37 o superior) y el loopback del dispositivo. Las pruebas crean una instancia secundaria por caso con nombre y clave ficticia únicos, mantienen el proyecto `demo-myhome-auth` y nunca usan el proyecto MyHome de Spark. El colector termina antes de eliminar su instancia. El caso con red local requiere habilitación explícita mediante el argumento del runner.
+
+En una terminal, crea la configuración temporal y mantén Auth Emulator activo:
+
+```bash
+myhome_auth_config=$(mktemp -d)
+printf '%s\n' '{"emulators":{"auth":{"host":"127.0.0.1","port":9099},"ui":{"enabled":false}}}' > "$myhome_auth_config/firebase.json"
+firebase emulators:start --only auth --project demo-myhome-auth --config "$myhome_auth_config/firebase.json"
+```
+
+En otra terminal, desde la raíz de MyHome, identifica el AVD con `adb devices -l`. Sustituye el valor de ejemplo por su serial. Para la ejecución Gradle, deja ese AVD como único dispositivo activo.
+
+```bash
+myhome_avd=emulator-5554
+adb -s "$myhome_avd" reverse tcp:9099 tcp:9099
+adb -s "$myhome_avd" reverse --list
+./gradlew :app:connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.class=com.rafario.myhome.feature.auth.data.FirebaseSessionObserverTest \
+  -Pandroid.testInstrumentationRunnerArguments.myhomeAuthEmulator=true
+```
+
+El resultado esperado es 2 pruebas superadas y 0 omitidas. Revisar el XML bajo `app/build/outputs/androidTest-results/connected/debug/`. Al terminar, retirar el reenvío con `adb -s "$myhome_avd" reverse --remove tcp:9099` y detener Auth Emulator con Ctrl+C. El loopback evita habilitar HTTP para hosts externos en el manifiesto.
+
+[Ruta de red y configuración del emulador de Auth](https://firebase.google.com/docs/emulator-suite/connect_auth) · [Configuración de seguridad de red de Android](https://developer.android.com/privacy-and-security/security-config#localhost)
+
+F002-T02.2b se revisará en dos pasos:
+
+1. `F002-T02.2b.1` Implementar la delegación de lectura de `AuthRepository` al observador, sin consumidores de las mutaciones. **Cerrada.**
+2. `F002-T02.2b.2` Proveer FirebaseAuth y enlazar el contrato en Hilt con ámbito de aplicación. **Cerrada.**
+
+**Evidencia de T02.2b.1.** `FirebaseAuthRepository` conserva las firmas y devuelve directamente el flujo del observador. Sus dos mutaciones temporales lanzan `NotImplementedError` y la búsqueda en el código de la app no mostró consumidores. El agente confirmó assembleDebug y 32 pruebas JVM sin fallos ni omisiones. La verificación del grafo Hilt y de la observación desde el contrato queda para los siguientes pasos.
+
+**Evidencia de T02.2b.2.** `AuthModule` instala tres proveedores Singleton en `SingletonComponent` y conecta la instancia Firebase predeterminada con el observador y la interfaz `AuthRepository`, sin referencias de actividad. KSP generó las tres factorías y los metadatos de instalación. El componente generado aún carece de una ruta de consumo de Auth, prevista para T02.3. La ejecución sobre el árbol local, que ya incluía movimientos de paquetes de Ajustes, pasó KSP, assembleDebug, assembleDebugAndroidTest y 32 pruebas JVM sin fallos ni omisiones. T02.2c conserva pendiente la validación final de esta integración.
+
+**Punto de commit intermedio recomendado.** `feat: add Firebase authentication session foundation`. Incluir dominio, repositorio, observador, módulo, pruebas de Auth y documentación de seguimiento. Excluir todos los movimientos e imports de Ajustes, incluido el trabajo ya preparado en el índice.
 
 T02.4 es una comprobación diferida y no bloquea la composición ni la conexión del acceso.
 
